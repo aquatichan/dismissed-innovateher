@@ -1,0 +1,17 @@
+.partner-card .card-heading { margin-bottom: 13px; }
+.partner-card .timeline a { flex: 0 1 auto; }
+.partner-card .detail-editor > label + input { margin-bottom: 8px; }
+.instrument-content, .instrument-field legend, .instrument-field > p, .instrument-field > label { white-space: pre-wrap; overflow-wrap: anywhere; }
+.instrument-section { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.instrument-field { min-width: 0; border: 0; margin: 12px 0; padding: 0; }
+.instrument-field > label, .instrument-field legend { display: block; font-size: .9rem; font-weight: 680; margin-bottom: 6px; }
+.instrument-field > p { color: var(--muted); font-size: .8rem; margin: 0 0 6px; }
+.clinician-portal { width: min(100% - 30px, 760px); margin: 26px auto; }
+.portal-header { display: flex; align-items: center; gap: 12px; padding: 0 0 15px; }
+.portal-header h1 { font: 400 2.65rem/.96 var(--display); letter-spacing: -.045em; }
+.portal-header p { margin-top: 4px; font-size: .86rem; color: var(--muted); }
+.portal-controls { align-items: baseline; }
+@media print {
+  .portal-header, .portal-controls { display: none !important; }
+  .clinician-portal { width: auto; margin: 0; }
+}

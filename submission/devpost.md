@@ -1,0 +1,30 @@
+# Dismissed
+
+**Track** — Women’s Health & Wellness  
+**Award consideration** — Best AI Project
+
+## Inspiration
+
+It’s hard to fit months of pelvic or period symptoms into a short appointment. WHO reports an average endometriosis diagnostic delay of 4–12 years. We wanted a way to bring a clearer history into the room, especially when symptoms have interrupted school, sleep, work, or activities. [WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/endometriosis)
+
+## What it does
+
+Start with a note, browser-supported on-device dictation, or a screenshot. Dismissed proposes structured details and shows the original wording behind each one. Confirm, edit, or skip anything. The optional diary and guided history add context. The Patterns screen shows which of your entries match published symptom lists (NICE endometriosis and heavy-bleeding guidance, the 2023 PCOS/PMOS guideline), with your own evidence, the source, and a question to bring. It deliberately shows no risk score, because the best symptom-only endometriosis model reached an AUC of only 0.68, and its authors advised against using it outside surgical patients. Download a one-page visit brief with a pain-by-cycle-day chart, the patterns, and your questions.
+
+## How we built it
+
+A TypeScript Web Worker runs deterministic phrase rules and a trained one-vs-rest logistic regression model. The model uses token and character n-grams and semantic cues. Before classification, context rules abstain on statements that are negated, uncertain, attributed, or hypothetical. The experience uses React, Vite, Lucide, Tesseract WebAssembly for OCR, and jsPDF for export. Service-worker caching supports offline use after setup.
+
+## What we measured
+
+On 59 synthetic development notes, micro-F1 was **61.0%** with rules, **77.6%** with the model, and **89.5%** with both. Hybrid found 34 true labels, made two false-positive guesses, and missed six labels. These are development-set numbers: the notes were written by the team and partly informed the model's cue words. The Model Lab lets judges rerun the comparison, inspect the failures, and try each example in the intake.
+
+A separate Kaggle experiment used 541 clinical records and a shared 135-record holdout. AUROC was 0.884 on structured history proxies and 0.964 after adding labs and ultrasound. The under-25 holdout has only 12 adults and provides no estimate of teen performance. Dismissed uses aggregate results to show how the available features change what a clinical model can learn. [Dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos)
+
+## Challenges and what’s next
+
+Phrases such as “cramps” have meanings outside menstrual health, and the app still misses some paraphrases. We built source tracing, manual correction, and downloadable evidence into the flow. Our next step is to compare the quality of briefs from volunteer testers with a first-visit worksheet using the same fictional stories, then ask a clinician to review the format.
+
+## Assets and credits
+
+OpenAI Codex assisted with research, implementation, and testing. Include the updated demo video and screenshots from this folder, and add the public source link when hosted.

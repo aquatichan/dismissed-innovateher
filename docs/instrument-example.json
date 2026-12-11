@@ -1,0 +1,39 @@
+{
+  "schema": "dismissed-instrument-1",
+  "instrument": "dismissed-example",
+  "version": "1.0",
+  "language": "en",
+  "rightsReference": "Original fictional fixture for this repository",
+  "sourceUrl": "https://example.com",
+  "title": "Fictional instrument test form",
+  "introduction": "Use made-up responses to check option order, conditional items, and export.",
+  "sections": [
+    {
+      "title": "Example section",
+      "items": [
+        {
+          "id": "routine",
+          "kind": "single",
+          "prompt": "Did your usual routine change during the example week?",
+          "choices": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "what-changed",
+          "kind": "text",
+          "prompt": "Describe the change in one sentence.",
+          "when": { "item": "routine", "option": "yes" }
+        },
+        {
+          "id": "days",
+          "kind": "number",
+          "prompt": "How many days did the fictional example cover?",
+          "min": 0,
+          "max": 7
+        }
+      ]
+    }
+  ]
+}

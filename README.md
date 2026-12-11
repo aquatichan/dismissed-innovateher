@@ -1,0 +1,70 @@
+# Dismissed
+
+Dismissed helps teens and young adults organize a recurring period or pelvic symptom history before an appointment. The live demo uses fictional records. It runs locally, with a guided history, dated diary, trends, and a patient-prepared PDF.
+
+## Run and verify
+
+Use Node.js 22.18 or later.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run evaluate
+npm run build
+npm run preview
+```
+
+The production build is in `dist/`. Use HTTPS or localhost for the service worker. The first online production visit primes offline access. OCR assets are cached on first use. Dictation requires a compatible browser and an on-device English language pack. A mobile browser with an available share sheet can share the generated PDF. The desktop fallback downloads the file.
+
+## Try the judging path
+
+1. Open **Symptom note** and choose **Analyze note**. The seeded example includes paraphrases and an uncertain phrase.
+2. Confirm a suggestion. Edit another and expand **Held back for review** to inspect what the extractor abstained on.
+3. Open **Patterns** to see what the fictional record matches, with evidence, sources and the PMOS checklist.
+4. In **Model lab**, compare rules-only, model-only, and hybrid predictions. Open a mismatch or filter the cases by scenario.
+5. Open **Trends** for six months of fictional observations. In **Visit brief**, suggest questions, choose sections and dates, and download the one-page PDF.
+6. In **Evidence → Offline benchmark**, compare how clinical feature access and small subgroup sizes change the interpretation of model results.
+
+## Text extraction
+
+A dedicated browser worker runs the same code as the command-line evaluation. The pipeline preserves exact source spans, checks for negation, uncertainty, attributed statements and hypotheticals, then compares phrase rules with one-vs-rest logistic regression. The model uses token and character n-grams and semantic cues, trained deterministically on 89 hand-written synthetic snippets across ten symptom categories. The 0.66 emission threshold is an engineering choice for the demo and the scores are uncalibrated extraction signals.
+
+The table uses 59 synthetic evaluation notes and micro-averages over ten field labels. **Treat these as development-set numbers, not a blind test:** some of the classifier's hand-built cue words were chosen after seeing these notes, and six cases were written alongside the December category split. A fresh evaluation set written by someone who has not seen the code is the next step.
+
+| Mode | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Rules | 94.7% | 45.0% | 61.0% |
+| Model | 96.3% | 65.0% | 77.6% |
+| Hybrid | 94.4% | 85.0% | 89.5% |
+
+Hybrid produced 34 true positives, two false positives, and six missed labels. It emitted nothing on 14 unsupported notes in this suite. Cases include for example a sports-related leg cramp and spilled paint, which exposed false positives. The model and holdout were built by the project team around a small set of English-language examples. External extraction performance, clinical utility, and performance on other languages remain unmeasured. To inspect all predictions, run `npm run evaluate -- --json`.
+
+User confirmation gates every machine-generated field. Notes and screenshots are processed on-device. The app stores input in memory by default, with optional local resume on the same browser and explicit JSON export and deletion. Local resume is readable by someone with access to that browser profile.
+
+## Patterns, not scores
+
+The **Patterns** screen and the brief match what the user confirmed, answered or logged against published symptom lists, and print the limits beside them. Each pattern shows the user's own evidence, why a clinician may ask, its source, and a question to bring. Nothing estimates a probability.
+
+- Symptom groups follow NICE NG73 rec. 1.3.1 (period pain affecting daily life, deep pain during or after sex, period-related bowel and urinary symptoms) and NICE NG88 for heavy bleeding.
+- Bowel and bladder pain are separate categories. In [Nnoaham et al. 2012](https://doi.org/10.1016/j.fertnstert.2012.04.022), pain on opening the bowels during periods and a history of benign ovarian cysts were the strongest predictors in both phases, while urinary pain in general was not.
+- The study validated its models only in 18–45-year-olds already booked for laparoscopy (any-stage AUC 0.683 without ultrasound) and states the tool "should not be advocated" for self-selected people. That is why Dismissed shows patterns instead of a risk score.
+- The PMOS (formerly PCOS) checklist applies the [2023 guideline's adolescent recommendations](https://doi.org/10.1186/s12916-025-03901-w): irregular cycles judged by years since a first period (first year normal; 1–3 years <21 or >45 days; 3+ years <21 or >35 days; >90 days in any cycle), ultrasound and AMH not used within 8 years of a first period, and one feature in a teen described as possible increased risk with reassessment. Every criterion that needs an exam or test says so.
+- Notes containing fainting or similar wording show urgent-care guidance.
+
+## Clinical research and scope
+
+- The offline [clinical feature experiment](scripts/pcos-benchmark.md) uses a fixed holdout of 135 of 541 Kaggle records. AUROC totals were 0.884 on structured history proxies, 0.893 with labs, and 0.964 with ultrasound added. The under-25 holdout contains 12 adults aged 20–24. The clinical experiment is separate from the note extractor and the published app contains aggregate results only.
+- The 28 guided-history prompts are original appointment-prep wording inspired by research domains. The official WHSS instrument and Oxford’s licensed EHP-30 need instrument review and permission before reproduction. [WHSS study](https://pubmed.ncbi.nlm.nih.gov/22657249/) · [Oxford EHP licensing](https://innovation.ox.ac.uk/licence-details/endometriosis-health-profile-ehp)
+- The evidence library distinguishes adolescent and adult PMOS criteria. Disease scoring, interpreting personal test values, and clinical validation require real clinical review and data. [Adolescent guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC11899933/)
+- Future work includes clinician and volunteer review, multilingual validation, wearable integrations, consented community stories, and an independent review of the relay for clinical deployment. A prospective outcome study depends on a clinical partner. [ESHRE guideline](https://academic.oup.com/hropen/article/2022/2/hoac009/6537540)
+
+## Submission
+
+The [Devpost draft](submission/devpost.md), [demo video](submission/demo.mp4), [intake screenshot](submission/prototype.png), and [model lab screenshot](submission/model-lab.png) are local. Add the source repository link when the code is hosted.
+
+## Partner workflows
+
+These screens are hidden in the judged build because they need the Node relay or licensed questionnaire files. Build with `VITE_PARTNER_FEATURES=true` to show them. Run `VITE_PARTNER_FEATURES=true npm run build && npm start` and open `http://127.0.0.1:4174/` for encrypted cross-device draft transfer and read-only clinician links. Use fictional data in this prototype. [Relay operation and trust model](docs/encrypted-relay.md)
+
+**Questionnaires** links to the official WHSS and EHP-30 sources and renders authorized electronic packages locally. **Clinical review** runs a counterbalanced fictional-vignette exercise, with separate study and practice exports. [Instrument workflow](docs/questionnaires.md) · [Evaluation protocol](docs/clinical-validation.md)

@@ -1,0 +1,256 @@
+{
+  "source": "https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos",
+  "inputSha256": "b663ec9f491be419718e0935eb1c5b6c4923b527282230a73cfc9aca8533f742",
+  "seed": 417,
+  "cohortSize": 541,
+  "cohortPositives": 177,
+  "ageRange": [
+    20,
+    48
+  ],
+  "trainSize": 406,
+  "testSize": 135,
+  "featureSets": {
+    "history": [
+      "Cycle(R/I)",
+      "Cycle length(days)",
+      "hair growth(Y/N)",
+      "Hair loss(Y/N)",
+      "Pimples(Y/N)",
+      "Weight gain(Y/N)",
+      "Skin darkening (Y/N)"
+    ],
+    "labs": [
+      "Cycle(R/I)",
+      "Cycle length(days)",
+      "hair growth(Y/N)",
+      "Hair loss(Y/N)",
+      "Pimples(Y/N)",
+      "Weight gain(Y/N)",
+      "Skin darkening (Y/N)",
+      "AMH(ng/mL)",
+      "FSH(mIU/mL)",
+      "LH(mIU/mL)",
+      "TSH (mIU/L)",
+      "PRL(ng/mL)"
+    ],
+    "imaging": [
+      "Cycle(R/I)",
+      "Cycle length(days)",
+      "hair growth(Y/N)",
+      "Hair loss(Y/N)",
+      "Pimples(Y/N)",
+      "Weight gain(Y/N)",
+      "Skin darkening (Y/N)",
+      "AMH(ng/mL)",
+      "FSH(mIU/mL)",
+      "LH(mIU/mL)",
+      "TSH (mIU/L)",
+      "PRL(ng/mL)",
+      "Follicle No. (L)",
+      "Follicle No. (R)",
+      "Avg. F size (L) (mm)",
+      "Avg. F size (R) (mm)"
+    ]
+  },
+  "groups": {
+    "all": {
+      "models": {
+        "history": {
+          "n": 135,
+          "positives": 44,
+          "auc": 0.8841158841158842,
+          "accuracy": 0.8222222222222222,
+          "sensitivity": 0.6363636363636364,
+          "specificity": 0.9120879120879121,
+          "brier": 0.1230171003461585,
+          "confusion": {
+            "tp": 28,
+            "tn": 83,
+            "fp": 8,
+            "fn": 16
+          },
+          "auc95": [
+            0.8179976273726274,
+            0.9424356893106893
+          ]
+        },
+        "labs": {
+          "n": 135,
+          "positives": 44,
+          "auc": 0.8926073926073926,
+          "accuracy": 0.8222222222222222,
+          "sensitivity": 0.6136363636363636,
+          "specificity": 0.9230769230769231,
+          "brier": 0.11982640663099833,
+          "confusion": {
+            "tp": 27,
+            "tn": 84,
+            "fp": 7,
+            "fn": 17
+          },
+          "auc95": [
+            0.8341595904095903,
+            0.9445679320679321
+          ]
+        },
+        "imaging": {
+          "n": 135,
+          "positives": 44,
+          "auc": 0.9635364635364635,
+          "accuracy": 0.9259259259259259,
+          "sensitivity": 0.8409090909090909,
+          "specificity": 0.967032967032967,
+          "brier": 0.06168209139774599,
+          "confusion": {
+            "tp": 37,
+            "tn": 88,
+            "fp": 3,
+            "fn": 7
+          },
+          "auc95": [
+            0.9153221778221778,
+            0.993006993006993
+          ]
+        }
+      },
+      "imagingVsHistoryAucDelta": 0.07942057942057934,
+      "imagingVsHistoryAucDelta95": [
+        0.032199050949051,
+        0.13301386113886118
+      ]
+    },
+    "under25": {
+      "models": {
+        "history": {
+          "n": 12,
+          "positives": 6,
+          "auc": 0.9166666666666666,
+          "accuracy": 0.9166666666666666,
+          "sensitivity": 0.8333333333333334,
+          "specificity": 1.0,
+          "brier": 0.10349822591055391,
+          "confusion": {
+            "tp": 5,
+            "tn": 6,
+            "fp": 0,
+            "fn": 1
+          },
+          "auc95": [
+            0.7222222222222222,
+            1.0
+          ]
+        },
+        "labs": {
+          "n": 12,
+          "positives": 6,
+          "auc": 0.9166666666666666,
+          "accuracy": 0.9166666666666666,
+          "sensitivity": 0.8333333333333334,
+          "specificity": 1.0,
+          "brier": 0.09336914120193708,
+          "confusion": {
+            "tp": 5,
+            "tn": 6,
+            "fp": 0,
+            "fn": 1
+          },
+          "auc95": [
+            0.7222222222222222,
+            1.0
+          ]
+        },
+        "imaging": {
+          "n": 12,
+          "positives": 6,
+          "auc": 1.0,
+          "accuracy": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "brier": 0.05021898493888663,
+          "confusion": {
+            "tp": 6,
+            "tn": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "auc95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "imagingVsHistoryAucDelta": 0.08333333333333337,
+      "imagingVsHistoryAucDelta95": [
+        0.0,
+        0.2777777777777778
+      ]
+    },
+    "age25plus": {
+      "models": {
+        "history": {
+          "n": 123,
+          "positives": 38,
+          "auc": 0.8761609907120743,
+          "accuracy": 0.8130081300813008,
+          "sensitivity": 0.6052631578947368,
+          "specificity": 0.9058823529411765,
+          "brier": 0.1249213807789004,
+          "confusion": {
+            "tp": 23,
+            "tn": 77,
+            "fp": 8,
+            "fn": 15
+          },
+          "auc95": [
+            0.7976741486068112,
+            0.935766253869969
+          ]
+        },
+        "labs": {
+          "n": 123,
+          "positives": 38,
+          "auc": 0.8845201238390092,
+          "accuracy": 0.8130081300813008,
+          "sensitivity": 0.5789473684210527,
+          "specificity": 0.9176470588235294,
+          "brier": 0.12240760325822385,
+          "confusion": {
+            "tp": 22,
+            "tn": 78,
+            "fp": 7,
+            "fn": 16
+          },
+          "auc95": [
+            0.8170201238390093,
+            0.9383978328173375
+          ]
+        },
+        "imaging": {
+          "n": 123,
+          "positives": 38,
+          "auc": 0.9606811145510836,
+          "accuracy": 0.9186991869918699,
+          "sensitivity": 0.8157894736842105,
+          "specificity": 0.9647058823529412,
+          "brier": 0.06280044324739081,
+          "confusion": {
+            "tp": 31,
+            "tn": 82,
+            "fp": 3,
+            "fn": 7
+          },
+          "auc95": [
+            0.9086609907120743,
+            0.9938157894736842
+          ]
+        }
+      },
+      "imagingVsHistoryAucDelta": 0.08452012383900931,
+      "imagingVsHistoryAucDelta95": [
+        0.0366756965944272,
+        0.1444311145510835
+      ]
+    }
+  }
+}

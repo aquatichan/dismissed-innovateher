@@ -1,0 +1,74 @@
+import { useEffect, useState } from 'react';
+import { Activity, Braces, FlaskConical, Layers3, ShieldCheck } from 'lucide-react';
+import { challengeCases, evaluateExtraction, modelInfo, type ExtractionMode } from './extraction/index';
+import { requestEvaluation } from './extraction/client';
+import { symptomKinds } from './model';
+
+const modes: { id: ExtractionMode; name: string }[] = [
+  { id: 'rules', name: 'Rules only' }, { id: 'model', name: 'Model only' }, { id: 'hybrid', name: 'Hybrid' },
+];
+const pct = (n: number) => (n * 100).toFixed(1) + '%';
+const category = (id: string) => symptomKinds.find(item => item.id === id)?.label ?? id;
+
+export function ModelLab({ onTry }: { onTry: (note: string) => void }) {
+  const [report, setReport] = useState<ReturnType<typeof evaluateExtraction>>();
+  const [mode, setMode] = useState<ExtractionMode>('hybrid');
+  const [errorsOnly, setErrorsOnly] = useState(true);
+  const [slice, setSlice] = useState('all');
+
+  useEffect(() => {
+    let active = true;
+    requestEvaluation().then(result => { if (active) setReport(result); });
+    return () => { active = false; };
+  }, []);
+
+  return <div className="editing-column">
+    <section className="card lab-intro">
+      <div className="card-heading"><span className="section-icon"><FlaskConical size={20} /></span><div>
+        <h2>How the AI reads a note</h2><p>Run three extractors against the same {challengeCases.length} synthetic development notes. Some cue words were chosen after seeing them, so treat scores as optimistic.</p>
+      </div></div>
+      <div className="pipeline">
+        <div><Braces size={17} /><strong>Segment</strong><span>Keep literal text spans and their offsets.</span></div>
+        <div><ShieldCheck size={17} /><strong>Abstain</strong><span>Hold back uncertain, negated and attributed text.</span></div>
+        <div><Layers3 size={17} /><strong>Classify</strong><span>Combine phrase rules with a trained local model.</span></div>
+        <div><Activity size={17} /><strong>Confirm</strong><span>Require a person to approve every suggested field.</span></div>
+      </div>
+      <p className="research-note">{modelInfo.algorithm} with {modelInfo.features}. Trained on {modelInfo.examples} synthetic snippets across {modelInfo.classes} labels for {modelInfo.epochs} epochs. Model emission threshold {modelInfo.threshold}. Scores rank extraction evidence.</p>
+    </section>
+    <section className="card model-results">
+      <div className="card-heading"><div><h2>Development-set extraction results</h2><p>Micro-averaged across labels. Measures text extraction on in-house synthetic examples.</p></div></div>
+      {report ? <>
+        <div className="month-summary"><table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+          <tbody>{modes.map(item => {
+            const row = report.modes[item.id];
+            return <tr key={item.id} className={mode === item.id ? 'selected' : ''}><th scope="row"><button type="button" onClick={() => setMode(item.id)} aria-pressed={mode === item.id}>{item.name}</button></th><td>{pct(row.precision)}</td><td>{pct(row.recall)}</td><td>{pct(row.f1)}</td></tr>;
+          })}</tbody>
+        </table></div>
+        <p className="research-note">{report.modes[mode].tp} true positives · {report.modes[mode].fp} false positives · {report.modes[mode].fn} false negatives · {report.modes[mode].unsafeCases}/{report.modes[mode].slices.unsupported.count} unsupported notes with emissions</p>
+        <details className="history-group">
+          <summary>Performance by scenario</summary>
+          <div className="month-summary"><table>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Cases</th><th scope="col">Exact match</th><th scope="col">False positives</th></tr></thead>
+            <tbody>{Object.entries(report.modes[mode].slices).map(([key, row]) => <tr key={key}><th scope="row">{key}</th><td>{row.count}</td><td>{pct(row.exactMatch)}</td><td>{row.fp}</td></tr>)}</tbody>
+          </table></div>
+        </details>
+        <label className="mode-control">Test cases <select value={slice} onChange={event => setSlice(event.target.value)}>
+          <option value="all">All scenarios</option>
+          {Object.keys(report.modes[mode].slices).map(value => <option value={value} key={value}>{value}</option>)}
+        </select></label>
+        <label className="check-option"><input type="checkbox" checked={errorsOnly} onChange={event => setErrorsOnly(event.target.checked)} /> Show mismatches only</label>
+        <div className="evaluation-cases">
+          {report.modes[mode].rows.filter(row => (slice === 'all' || row.slice === slice) && (!errorsOnly || !row.exact)).map(row => <details className="history-group" key={row.id}>
+            <summary><q>{row.note}</q><span>{row.slice}</span></summary>
+            <div className="case-detail">
+              <p><strong>Expected</strong> {row.expected.map(category).join(', ') || 'Empty'}</p>
+              <p><strong>Emitted</strong> {row.predicted.map(category).join(', ') || 'Empty'}</p>
+              <button className="button quiet" type="button" onClick={() => onTry(row.note)}>Try in intake</button>
+            </div>
+          </details>)}
+        </div>
+      </> : <p className="status" role="status">Running the held-out evaluation…</p>}
+    </section>
+  </div>;
+}
