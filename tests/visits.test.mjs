@@ -28,3 +28,13 @@ test('stored visits are validated', () => {
   assert.equal(parseVisits([{ ...exampleVisits[0], date: '2026-02-31' }]), null);
   assert.equal(parseVisits([{ ...exampleVisits[0], said: 'x'.repeat(141) }]), null);
 });
+
+test('support notes never repeat until every note has been shown', async () => {
+  const { createNoteBag, supportNotes } = await import('../src/supportNotes.ts');
+  const next = createNoteBag();
+  const first = Array.from({ length: supportNotes.length }, next);
+  assert.equal(new Set(first).size, supportNotes.length);
+  const second = next();
+  assert.notEqual(second, first.at(-1));
+  assert.ok(supportNotes.length >= 40);
+});

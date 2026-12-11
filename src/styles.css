@@ -11,12 +11,12 @@
 :root {
   /* Neutral chrome, the logo's magenta as the one accent. The visit brief stays sober paper
      because a clinician reads it. */
-  --bg: #f7f5f6;
+  --bg: #fbf3f6;
   --card: #ffffff;
-  --raised: #f2eef0;
+  --raised: #f7ecf1;
   --paper: #fffefc;
-  --line: rgba(38, 26, 34, .09);
-  --line-strong: rgba(38, 26, 34, .16);
+  --line: rgba(84, 30, 60, .09);
+  --line-strong: rgba(84, 30, 60, .17);
   --text: #261a22;
   --text-2: #5a4b54;
   --text-3: #73646d;
@@ -55,7 +55,9 @@
 
   font: 400 15px/1.47 var(--sans);
   color: var(--text);
-  background: var(--bg);
+  background: var(--bg) radial-gradient(1100px 520px at 85% -10%, #f6e4f6 0%, transparent 60%) no-repeat fixed,
+              var(--bg) radial-gradient(900px 480px at -10% 0%, #fde3ec 0%, transparent 60%) no-repeat fixed;
+  background-color: var(--bg);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }

@@ -2,6 +2,7 @@ import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { shortDate, saveEntry, type DiaryEntry, type YesNo } from './model';
 import { Chips } from './Chips';
+import { TeddyBear } from './Garden';
 
 type Props = { entries: DiaryEntry[]; onChange: (entries: DiaryEntry[]) => void; onLoadExample: () => void };
 const emptyEntry: DiaryEntry = { date: '', pain: null, cycleDay: null, bleeding: '', bowel: '', bladder: '', sex: '', impact: '' };
@@ -88,6 +89,7 @@ export function Diary({ entries, onChange, onLoadExample }: Props) {
         <div><h2>Diary timeline</h2><p>{entries.length ? entries.length + (entries.length === 1 ? ' day logged' : ' days logged') : 'Add a dated entry to start your timeline.'}</p></div>
         {!entries.length && <button className="button quiet" type="button" onClick={() => { onLoadExample(); setStatus('Example entries added.'); }}>Load example entries</button>}
       </div>
+      {!entries.length && <div className="empty-bear"><TeddyBear size={64} /><p>Your first entry will appear here</p></div>}
       {entries.length > 0 && <>
         <p className="timeline-note">Only logged dates are shown. Days between entries may have no observations.</p>
         <ul className="timeline">

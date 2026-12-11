@@ -5,6 +5,7 @@ import { dismissals } from './dismissals';
 import { sources } from './patternRules';
 import { emptyVisit, heardLabel, summarizeVisits, visitNextLimit, visitOutcomes, visitSaidLimit, visitTried, visitWho, type Visit } from './visitLog';
 import { shortDate } from './model';
+import { TeddyBear } from './Garden';
 
 type Props = { visits: Visit[]; questions: string[]; onChange: (visits: Visit[]) => void; onAsk: (question: string) => void; onNavigate: (screen: 'dismissals') => void };
 export const referralQuestion = 'What I have tried has not helped enough. Can we talk about referral to a specialist?';
@@ -44,6 +45,10 @@ export function Visits({ visits, questions, onChange, onAsk, onNavigate }: Props
   }
 
   return <>
+    {summary.count === 0 && <section className="card empty-state">
+      <TeddyBear size={72} />
+      <div><h2>No visits logged yet</h2><p>After your next appointment, add what you were told and what was tried. Over time it shows what has and hasn’t helped.</p></div>
+    </section>}
     {summary.count > 0 && <section className="card visit-summary" aria-labelledby="visit-summary-title">
       <h2 id="visit-summary-title" className="visually-hidden">Your visits so far</h2>
       <div className="visit-stats">

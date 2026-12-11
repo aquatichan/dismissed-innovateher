@@ -166,10 +166,12 @@
 .icon-button svg { width: 16px; height: 16px; }
 
 /* Home: text on the left, the translation card as the moment on the right */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px; margin-bottom: 24px; padding: 32px; background: var(--card); border: 1px solid var(--line); }
-.home-copy h2 { font: 500 28px/1.2 var(--serif); letter-spacing: -.01em; max-width: 24ch; text-wrap: balance; }
+.home-hero { display: grid; justify-items: center; gap: 28px; margin-bottom: 24px; padding: 40px 32px 32px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.home-copy { display: grid; justify-items: center; }
+.home-hero .translation { width: min(100%, 760px); text-align: left; }
+.home-copy h2 { font: 500 32px/1.15 var(--serif); letter-spacing: -.01em; max-width: 22ch; text-wrap: balance; }
 .home-copy > p { margin-top: 12px; max-width: 52ch; color: var(--text-2); }
-.home-stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; }
+.home-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 20px; }
 .home-stats button:not(.button) { display: inline-flex; align-items: baseline; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: 13px; transition: color 150ms var(--ease); }
 .home-stats button:not(.button):hover { color: var(--text); }
 .home-stats strong { color: var(--text); font: 500 15px/1 var(--mono); font-variant-numeric: tabular-nums; }
@@ -190,7 +192,7 @@
 .translation-reads strong::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--kind); transform: translateY(-1px); }
 .translation-more { padding: 8px 0 12px; border-top: 1px solid var(--line); color: var(--text-3); font: 400 12px/16px var(--mono); }
 
-.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 12px 12px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text); font-size: 14px; }
+.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding: 12px 12px 12px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text); font-size: 14px; }
 .example-banner .button { flex: none; min-height: 36px; }
 
 /* Cycle ring (Trends) */
@@ -265,7 +267,6 @@
 .visit-tag.outcome.bad { color: var(--danger); }
 .visit-next { color: var(--text-3); font-size: 13px; }
 
-@media (max-width: 1100px) { .home-hero { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .home-hero { padding: 20px; gap: 20px; }
   .home-copy h2 { font-size: 22px; }
@@ -279,3 +280,48 @@
   .ring-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 }
 @media print { .home-hero, .quick-exit, .example-banner { display: none !important; } }
+
+/* Centred page heads, one vertical rhythm: 24 between blocks, 16 inside a column */
+.workspace-title { flex-direction: column; align-items: center; justify-content: center; gap: 16px; margin-bottom: 32px; text-align: center; }
+.workspace-title p { margin-inline: auto; }
+.site-footer { justify-content: center; text-align: center; }
+
+/* Empty states with a teddy bear */
+.empty-state { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; }
+.empty-state p { margin-top: 4px; color: var(--text-2); font-size: 14px; max-width: 56ch; }
+.empty-bear { display: grid; justify-items: center; gap: 8px; padding: 24px 0 8px; color: var(--text-3); font-size: 13px; }
+.teddy { display: block; flex: none; }
+
+/* Lilies, orchids and a teddy bear in the bottom-left, behind everything */
+.app-layout, .site-footer { position: relative; z-index: 1; }
+.garden { position: fixed; left: 8px; bottom: 0; z-index: 0; width: 280px; height: 300px; pointer-events: none; }
+.garden svg { position: absolute; left: 0; bottom: 0; }
+.garden-teddy { position: absolute; left: 112px; bottom: 16px; }
+@media (max-width: 1179px), (max-height: 819px) { .garden { display: none; } }
+
+/* Support letter */
+.letter-dock { position: fixed; right: 24px; bottom: 24px; z-index: 4; display: grid; justify-items: end; gap: 12px; }
+.letter-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--card); color: var(--accent-ink); font-size: 14px; font-weight: 500; box-shadow: 0 4px 16px rgba(84, 30, 60, .10); transition: background-color 150ms var(--ease); }
+.letter-button:hover { background: var(--accent-soft); }
+.letter { position: relative; width: min(340px, calc(100vw - 48px)); padding: 24px 24px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); border-top: 3px solid var(--accent); box-shadow: 0 16px 40px rgba(84, 30, 60, .16); animation: letter-in 200ms var(--ease); }
+.letter-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; }
+.letter-to { font: 400 15px/1 var(--serif); color: var(--text-2); }
+.letter-body { display: block; width: 100%; min-height: 96px; margin-top: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.letter-note { display: block; font: 400 20px/28px var(--serif); color: var(--text); animation: note-in 240ms var(--ease); }
+.letter-sign { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 12px; color: var(--text-2); font: 400 15px/1 var(--serif); }
+.letter-sign span { color: var(--accent-ink); }
+.letter-sign svg { color: var(--accent); }
+.letter-hint { margin-top: 12px; color: var(--text-3); font: 400 11px/16px var(--mono); text-align: center; }
+.letter-help { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 12px; line-height: 18px; }
+@keyframes letter-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes note-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .letter-dock { right: 12px; bottom: 12px; }
+  .letter-button { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 22px; }
+  .letter-button .letter-label { display: none; }
+  .empty-state { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .workspace-title { margin-bottom: 24px; }
+  .home-copy h2 { font-size: 24px; }
+}
+@media print { .garden, .letter-dock, .empty-bear { display: none !important; } }
+.site-footer { margin-bottom: 88px; }
