@@ -27,7 +27,7 @@ export function createBriefPdf(sections: Section[], footer: string, chart: Chart
   }
 
   document.setProperties({ title: 'Patient-prepared visit brief', creator: 'Dismissed demo' });
-  document.setTextColor('#6A264B').setFontSize(10).setFont('helvetica', 'bold').text('DISMISSED / FICTIONAL DEMO', margin, 52);
+  document.setTextColor('#6F666C').setFontSize(9).setFont('courier', 'normal').text('Dismissed · fictional demo', margin, 52);
   document.setTextColor('#231E28').setFontSize(29).setFont('times', 'bold').text('Patient-prepared visit brief', margin, 90);
   document.setFont('helvetica', 'normal').setFontSize(10).text('For discussion at your appointment', margin, 111);
 
@@ -35,7 +35,7 @@ export function createBriefPdf(sections: Section[], footer: string, chart: Chart
   for (const section of rows) {
     document.setDrawColor('#D9CDD5').line(margin, y, margin + width, y);
     y += 15;
-    document.setTextColor('#6A264B').setFont('helvetica', 'bold').setFontSize(10).text(section.heading, margin, y);
+    document.setTextColor('#7A2E4F').setFont('helvetica', 'bold').setFontSize(10).text(section.heading, margin, y);
     y += 15;
     document.setTextColor('#231E28').setFont('helvetica', 'normal').setFontSize(fontSize);
     for (const line of section.wrapped) {
@@ -63,7 +63,7 @@ function drawChart(document: jsPDF, points: ChartPoint[], left: number, top: num
   for (const day of [1, Math.round((1 + maxDay) / 2), maxDay]) document.text('Day ' + day, left + x(day), top + height - 4, { align: 'center' });
   document.setFillColor('#B88AA3');
   for (const point of points) document.circle(left + x(point.cycleDay), top + y(point.pain), 1.8, 'F');
-  document.setDrawColor('#6A264B').setLineWidth(1.4);
+  document.setDrawColor('#7A2E4F').setLineWidth(1.4);
   for (let index = 1; index < means.length; index++) {
     document.line(left + x(means[index - 1].day), top + y(means[index - 1].mean), left + x(means[index].day), top + y(means[index].mean));
   }

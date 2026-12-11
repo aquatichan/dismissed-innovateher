@@ -45,7 +45,7 @@ export function Instruments() {
 
   return <div className="editing-column">
     <section className="card partner-card">
-      <div className="card-heading"><span className="section-icon"><FileText size={20} /></span><div><h2>Official questionnaire sources</h2><p>Open the instrument publisher’s copy or load an authorized electronic version from this device.</p></div></div>
+      <div className="card-heading"><div><h2>Official questionnaire sources</h2><p>Open the instrument publisher’s copy or load an authorized electronic version from this device.</p></div></div>
       <ul className="timeline">
         {sources.map(source => <li key={source.name}><div><strong>{source.name}</strong><p className="research-note">{source.authority}</p></div>
           <a className="button quiet" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>

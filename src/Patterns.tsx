@@ -28,14 +28,14 @@ export function Patterns({ details, answers, diary, onNavigate }: Props) {
 
   return <div className="editing-column">
     <section className="card limits-panel" aria-labelledby="limits-title">
-      <div className="card-heading"><span className="section-icon"><Scale size={20} aria-hidden="true" /></span>
+      <div className="card-heading">
         <div><h2 id="limits-title">What this page can and can’t tell you</h2><p>{limitsStatement}</p></div>
       </div>
       <div className="research-links"><Cite source={sources.nnoaham} /><Cite source={sources.nice} /></div>
     </section>
 
     <section className="card" aria-labelledby="patterns-title">
-      <div className="card-heading"><span className="section-icon"><ListChecks size={20} aria-hidden="true" /></span>
+      <div className="card-heading">
         <div><h2 id="patterns-title">Patterns to discuss</h2><p>{patterns.length ? patterns.length + ' patterns matched from your confirmed details, guided history and diary.' : 'No patterns yet. Confirm details from a note, answer guided history prompts or log diary days.'}</p></div>
       </div>
       {!patterns.length && <div className="action-row">

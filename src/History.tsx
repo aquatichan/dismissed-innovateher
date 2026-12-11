@@ -53,7 +53,7 @@ export function History({ answers, onAnswer, simple }: { answers: HistoryAnswers
   const guideItem = historyItems.find(([key]) => !answers[key]?.trim() && !skipped.includes(key));
   return <section className="card history-panel">
     <div className="card-heading">
-      <span className="section-icon"><BookOpen size={21} /></span>
+      
       <div><h2>Guided history</h2><p>Think about the past three months. Skip any question you prefer to discuss in person.</p></div>
     </div>
     <div className="history-summary"><span>{answered} of {historyItems.length} answered</span><progress value={answered} max={historyItems.length} aria-label="History progress" /></div>

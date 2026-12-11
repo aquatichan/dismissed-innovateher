@@ -25,7 +25,7 @@ export function ValidationReview() {
 
   return <div className="editing-column">
     <section className="card partner-card">
-      <div className="card-heading"><span className="section-icon"><ClipboardCheck size={21} /></span><div>
+      <div className="card-heading"><div>
         <h2>Clinician vignette review</h2><p>Protocol {protocol} · {reviewCases.length} fictional cases · two formats per case</p>
       </div></div>
       <p className="research-note">Use a reviewer code assigned by the study coordinator. This exercise captures clarity, fidelity, safety concerns, and review time. Responses stay in this tab until you export them.</p>

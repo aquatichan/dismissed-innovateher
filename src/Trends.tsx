@@ -28,7 +28,7 @@ export function Trends({ diary, answers }: { diary: DiaryEntry[]; answers: Histo
 
   return <div className="editing-column">
     <section className="card trends-panel">
-      <div className="card-heading"><span className="section-icon"><ChartNoAxesCombined size={21} /></span>
+      <div className="card-heading">
         <div><h2>Symptoms over time</h2><p>{diary.length} days logged · {answeredCount(answers)}/{historyItems.length} history prompts answered</p></div>
       </div>
       {visible.length ? <>
@@ -58,7 +58,7 @@ export function Trends({ diary, answers }: { diary: DiaryEntry[]; answers: Histo
       </div>}
     </section>
     <section className="card">
-      <div className="card-heading"><span className="section-icon"><CalendarDays size={20} /></span><div><h2>Log calendar</h2><p>Marked dates have a diary entry.</p></div></div>
+      <div className="card-heading"><div><h2>Log calendar</h2><p>Marked dates have a diary entry.</p></div></div>
       <div className="calendar-control"><button type="button" className="icon-button" aria-label="Previous month" onClick={() => shiftMonth(-1)}><ChevronLeft size={18} /></button><strong aria-live="polite">{monthName}</strong><button type="button" className="icon-button" aria-label="Next month" onClick={() => shiftMonth(1)}><ChevronRight size={18} /></button></div>
       <div className="calendar-grid">
         {weekdayNames.map(name => <span className="weekday" key={name}>{name}</span>)}

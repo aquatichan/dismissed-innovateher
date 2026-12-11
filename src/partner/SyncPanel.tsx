@@ -58,7 +58,7 @@ export function SyncPanel({ draft, options, onRestore }: { draft: Draft; options
 
   return <div className="editing-column">
     <section className="card partner-card">
-      <div className="card-heading"><span className="section-icon"><Cloud size={21} /></span><div>
+      <div className="card-heading"><div>
         <h2>Encrypted draft vault</h2><p>Keep a version of your fictional draft on the relay. Only your recovery code can decrypt it.</p>
       </div></div>
       {!connection ? <>

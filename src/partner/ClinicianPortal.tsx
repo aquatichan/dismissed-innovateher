@@ -37,7 +37,7 @@ export function ClinicianPortal({ invite }: { invite: Keys | null }) {
 
   return <main className="clinician-portal">
     <header className="portal-header">
-      <span className="section-icon"><FileText size={23} /></span>
+      
       <div><h1>Clinician view</h1><p>Patient-prepared visit brief · fictional demo</p></div>
     </header>
     {!plaintext ? <section className="card">
@@ -48,7 +48,7 @@ export function ClinicianPortal({ invite }: { invite: Keys | null }) {
       <p className="status" role="status">{status}</p>
     </section> : <>
       <article className="paper" id="visit-paper" aria-labelledby="portal-paper-title">
-        <header className="paper-header"><p className="paper-origin">DISMISSED / FICTIONAL DEMO</p><h3 id="portal-paper-title">Patient-prepared visit brief</h3>
+        <header className="paper-header"><p className="paper-origin">Dismissed · fictional demo</p><h3 id="portal-paper-title">Patient-prepared visit brief</h3>
           <p>Prepared {new Date(plaintext.data.prepared).toLocaleDateString()}</p></header>
         {plaintext.data.sections.map((section, index) => <section className="paper-section" key={index}>
           <h4>{section.heading}</h4>{section.lines.map((line, index) => <p key={index}>{line}</p>)}

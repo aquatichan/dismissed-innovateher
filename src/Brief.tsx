@@ -99,8 +99,8 @@ export function Brief({ onEdit, ...input }: BriefInput & { onEdit?: () => void }
     </div>
     <article className="paper" id="visit-paper" aria-labelledby="paper-title">
       <header className="paper-header">
-        <p className="paper-origin">DISMISSED <span aria-hidden="true">/</span> FICTIONAL DEMO</p>
-        <h3 id="paper-title">Patient-prepared<br />visit brief</h3>
+        <p className="paper-origin">Dismissed <span aria-hidden="true">·</span> fictional demo</p>
+        <h3 id="paper-title">Patient-prepared visit brief</h3>
         <p>For discussion at your appointment</p>
       </header>
       {!readiness && <section className="paper-section"><h4>Main concern</h4><p>Add a main concern or confirm a detail to get started.</p></section>}

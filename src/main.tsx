@@ -25,18 +25,18 @@ import './workspace.css';
 import './partner/partner.css';
 
 const screens = [
-  { id: 'note', label: 'Symptom note', description: 'Turn your words into details you can check and edit.', Icon: PenLine },
-  { id: 'history', label: 'Guided history', description: 'Fill in any details you want to talk through at your visit.', Icon: BookOpen },
-  { id: 'diary', label: 'Diary', description: 'Log a date and what you noticed.', Icon: CalendarDays },
-  { id: 'trends', label: 'Trends', description: 'See the patterns in the days you logged.', Icon: ChartNoAxesCombined },
-  { id: 'patterns', label: 'Patterns', description: 'What your entries match in published guidelines, with the limits printed alongside.', Icon: ListChecks },
-  { id: 'brief', label: 'Visit brief', description: 'Choose what to bring to your appointment.', Icon: FileText },
-  { id: 'lab', label: 'Model lab', description: 'Inspect the extractor, rerun the benchmark and try its mistakes.', Icon: FlaskConical },
-  { id: 'evidence', label: 'Evidence', description: 'Read the guidelines, published findings and offline research.', Icon: ScanText },
-  { id: 'data', label: 'Data controls', description: 'Manage this browser’s copy of your fictional demo data.', Icon: Database },
-  { id: 'sync', label: 'Secure sync', description: 'Move your encrypted draft between devices and share a read-only visit brief.', Icon: Cloud },
-  { id: 'instruments', label: 'Questionnaires', description: 'Find official sources and open authorized electronic forms locally.', Icon: ClipboardCheck },
-  { id: 'review', label: 'Clinical review', description: 'Compare fictional visit materials using the clinician review protocol.', Icon: FileText },
+  { id: 'note', label: 'Symptom note', description: 'Turn your words into details you can check and edit', Icon: PenLine },
+  { id: 'history', label: 'Guided history', description: 'Fill in any details you want to talk through at your visit', Icon: BookOpen },
+  { id: 'diary', label: 'Diary', description: 'Log a date and what you noticed', Icon: CalendarDays },
+  { id: 'trends', label: 'Trends', description: 'See the patterns in the days you logged', Icon: ChartNoAxesCombined },
+  { id: 'patterns', label: 'Patterns', description: 'What your entries match in published guidelines, with the limits printed alongside', Icon: ListChecks },
+  { id: 'brief', label: 'Visit brief', description: 'Choose what to bring to your appointment', Icon: FileText },
+  { id: 'lab', label: 'Model lab', description: 'Inspect the extractor, rerun the benchmark and try its mistakes', Icon: FlaskConical },
+  { id: 'evidence', label: 'Evidence', description: 'Read the guidelines, published findings and offline research', Icon: ScanText },
+  { id: 'data', label: 'Data controls', description: 'Manage this browser’s copy of your fictional demo data', Icon: Database },
+  { id: 'sync', label: 'Secure sync', description: 'Move your encrypted draft between devices and share a read-only visit brief', Icon: Cloud },
+  { id: 'instruments', label: 'Questionnaires', description: 'Find official sources and open authorized electronic forms locally', Icon: ClipboardCheck },
+  { id: 'review', label: 'Clinical review', description: 'Compare fictional visit materials using the clinician review protocol', Icon: FileText },
 ] as const;
 
 // Relay-backed and research-only screens need the Node server or licensed material, so the
@@ -228,7 +228,7 @@ function App() {
           {screen === 'note' && <>
             <section className="card note-card">
               <div className="card-heading">
-                <span className="section-icon"><PenLine size={20} aria-hidden="true" /></span>
+                
                 <div><h2>In your own words</h2><p>What happened, when did it happen, and what did it interrupt?</p></div>
               </div>
               <div className="note-field">
@@ -337,7 +337,7 @@ function App() {
             setNoteChanged(Boolean(next.note.trim()));
           }} /></div>}
           {screen === 'data' && <section className="card data-panel">
-            <div className="card-heading"><span className="section-icon"><LockKeyhole size={20} /></span><div><h2>This device</h2><p>Only use fictional notes in this prototype.</p></div></div>
+            <div className="card-heading"><div><h2>This device</h2><p>Only use fictional notes in this prototype.</p></div></div>
             <label className="check-option"><input type="checkbox" checked={remember} onChange={event => {
               const checked = event.target.checked;
               if (!writeDraft(checked ? draft : null)) { setStorageMessage('The browser blocked that storage change.'); return; }
@@ -357,7 +357,7 @@ function App() {
 
           {screen === 'brief' && <><section className="card">
             <div className="card-heading">
-              <span className="section-icon"><FileText size={20} aria-hidden="true" /></span>
+              
               <div><h2>Make the brief yours</h2><p>Decide what you want to lead with and what you want to ask.</p></div>
             </div>
             <div className="brief-editor">

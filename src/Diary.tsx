@@ -55,7 +55,7 @@ export function Diary({ entries, onChange, onLoadExample }: Props) {
   return <>
     <section className="card">
       <div className="card-heading">
-        <span className="section-icon"><CalendarDays size={20} aria-hidden="true" /></span>
+        
         <div><h2>{originalDate ? 'Edit a diary entry' : 'Add a diary entry'}</h2><p>One entry per day. Leave any field you’re unsure about blank.</p></div>
       </div>
       <form onSubmit={submit} className="diary-form">
