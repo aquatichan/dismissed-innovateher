@@ -30,17 +30,19 @@ The production build is in `dist/`. Use HTTPS or localhost for the service worke
 
 A dedicated browser worker runs the same code as the command-line evaluation. The pipeline preserves exact source spans, checks for negation, uncertainty, attributed statements and hypotheticals, then compares phrase rules with one-vs-rest logistic regression. The model uses token and character n-grams and semantic cues, trained deterministically on 89 hand-written synthetic snippets across ten symptom categories. The 0.66 emission threshold is an engineering choice for the demo and the scores are uncalibrated extraction signals.
 
-**Blind held-out set (the number to quote).** 72 notes written by a separate agent that never saw the classifier, rules or vocabulary, frozen before the first run (`src/extraction/blind-cases.json`, SHA-256 `da79d29f…`, checked by a test). Micro-averaged over ten labels:
+**Blind held-out set 2 (the number to quote).** 80 notes written by a fresh agent with no access to the code, frozen after the last extractor change (`src/extraction/blind-cases-2.json`, SHA-256 `5327752b…`, checked by a test) and run once. Micro-averaged over ten labels:
 
 | Mode | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
-| Rules | 87.9% | 40.8% | 55.8% |
-| Model | 76.0% | 26.8% | 39.6% |
-| Hybrid | 79.6% | 54.9% | 65.0% |
+| Rules | 95.5% | 68.1% | 79.5% |
+| Model | 80.0% | 21.3% | 33.6% |
+| Hybrid | 93.1% | 71.3% | 80.7% |
 
-The extractor is conservative: 13 of 14 denied, attributed, hypothetical or uncertain notes produced nothing, and 9 of 12 off-topic controls were clean. Recall is the weakness, especially for pain relief not helping (0 of 4), cycle irregularity (2 of 8) and daily impact (3 of 8). Every suggestion still needs the user's confirmation, and anything missed can be added by hand. Run `npm run evaluate -- --blind`.
+13 of 16 denied, attributed, hypothetical or uncertain notes produced nothing, and 10 of 12 off-topic controls were clean. Recall by category: impact 10/11, bowel 6/7, bladder 6/7, timing 10/12, bleeding 7/9, sex 5/7, androgen 5/7, pain 11/18, cycle 5/9, and pain relief not helping 2/7, which is still the weakest. The logistic model adds little on top of the rules on unseen text; most of the lift comes from rules plus the abstention checks. Every suggestion needs the user's confirmation, and anything missed can be added by hand. Run `npm run evaluate -- --blind`.
 
-**Development set.** 59 notes used while building, where some cue words were chosen after seeing the notes. Hybrid scores 89.5% F1 here. The 24-point gap to the blind set is the overfitting this split was designed to expose.
+**How we got here.** Blind set 1 (72 notes) scored 65.0% F1 on its single run. We then studied its errors and widened the phrasing for relief, cycle, impact and pain, fixed negation handling, and tightened the other-person check. That made set 1 development data (it now scores 83.1%, `--blind-1`), so we commissioned set 2 to measure the change honestly.
+
+**Development set.** 59 notes used while building, where some cue words were chosen after seeing the notes. Hybrid scores 89.5% F1 here.
 
 Any change made after looking at blind-set errors turns it into a development set, so improved numbers need a new blind set.
 

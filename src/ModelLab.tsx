@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Activity, Braces, FlaskConical, Layers3, ShieldCheck } from 'lucide-react';
-import { blindCases, challengeCases, evaluateExtraction, modelInfo, type EvaluationSet, type ExtractionMode } from './extraction/index';
+import { blindCases, blindCases2, challengeCases, evaluateExtraction, modelInfo, type EvaluationSet, type ExtractionMode } from './extraction/index';
 import { requestEvaluation } from './extraction/client';
 import { symptomKinds } from './model';
 
@@ -28,7 +28,7 @@ export function ModelLab({ onTry }: { onTry: (note: string) => void }) {
   return <div className="editing-column">
     <section className="card lab-intro">
       <div className="card-heading"><div>
-        <h2>How the AI reads a note</h2><p>Compare three extractors on {blindCases.length} blind notes written without seeing the model, or on the {challengeCases.length} development notes used while building it.</p>
+        <h2>How the AI reads a note</h2><p>Compare three extractors on {blindCases2.length} blind notes written without seeing the model, or on notes that were used while building it.</p>
       </div></div>
       <div className="pipeline">
         <div><Braces size={17} /><strong>Segment</strong><span>Keep literal text spans and their offsets.</span></div>
@@ -39,9 +39,10 @@ export function ModelLab({ onTry }: { onTry: (note: string) => void }) {
       <p className="research-note">{modelInfo.algorithm} with {modelInfo.features}. Trained on {modelInfo.examples} synthetic snippets across {modelInfo.classes} labels for {modelInfo.epochs} epochs. Model emission threshold {modelInfo.threshold}. Scores rank extraction evidence.</p>
     </section>
     <section className="card model-results">
-      <div className="card-heading"><div><h2>Extraction results</h2><p>{set === 'blind' ? 'Blind held-out set, frozen before its first run. This is the number to quote.' : 'Development set. Some cue words were chosen after seeing these notes, so scores are optimistic.'} Micro-averaged across labels.</p></div></div>
+      <div className="card-heading"><div><h2>Extraction results</h2><p>{set === 'blind' ? 'Blind held-out set 2, frozen before its first run. This is the number to quote.' : set === 'blind-1' ? 'Blind set 1 was run once, then its mistakes were studied, so it now counts as development data.' : 'Development set. Some cue words were chosen after seeing these notes, so scores are optimistic.'} Micro-averaged across labels.</p></div></div>
       <div className="research-nav" role="group" aria-label="Evaluation set">
-        <button type="button" aria-current={set === 'blind' ? 'page' : undefined} onClick={() => setSet('blind')}>Blind held-out · {blindCases.length}</button>
+        <button type="button" aria-current={set === 'blind' ? 'page' : undefined} onClick={() => setSet('blind')}>Blind held-out · {blindCases2.length}</button>
+        <button type="button" aria-current={set === 'blind-1' ? 'page' : undefined} onClick={() => setSet('blind-1')}>Retired blind set 1 · {blindCases.length}</button>
         <button type="button" aria-current={set === 'development' ? 'page' : undefined} onClick={() => setSet('development')}>Development · {challengeCases.length}</button>
       </div>
       {report ? <>

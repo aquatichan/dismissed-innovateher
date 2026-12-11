@@ -1,11 +1,14 @@
 import { assertedNegations, symptomRules, urgentPattern, type Detail, type Suggestion, type SymptomKind } from '../model.ts';
 import { challengeCases, type ChallengeCase, type ChallengeSlice } from './corpus.ts';
 import { blindCases } from './blind.ts';
+import { blindCases2 } from './blind2.ts';
 import { classify, modelTraining } from './classifier.ts';
 
 export { challengeCases } from './corpus.ts';
 export { blindCases } from './blind.ts';
-export type EvaluationSet = 'development' | 'blind';
+export { blindCases2 } from './blind2.ts';
+// 'blind' is the current held-out set. 'blind-1' was retired after its errors were inspected.
+export type EvaluationSet = 'development' | 'blind-1' | 'blind';
 
 export type ExtractionMode = 'hybrid' | 'rules' | 'model';
 export type ExtractionSuggestion = Suggestion & {
@@ -178,7 +181,7 @@ function evaluateMode(mode: ExtractionMode, cases: readonly ChallengeCase[]) {
 }
 
 export function evaluateExtraction(set: EvaluationSet = 'development') {
-  const cases = set === 'blind' ? blindCases : challengeCases;
+  const cases = set === 'blind' ? blindCases2 : set === 'blind-1' ? blindCases : challengeCases;
   return {
     set,
     sampleCount: cases.length,

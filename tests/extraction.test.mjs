@@ -70,7 +70,19 @@ test('blind set is frozen: module matches the hashed JSON and stays separate fro
   const normalized = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const seen = new Set([...trainingExamples.map(([note]) => normalized(note)), ...challengeCases.map(item => normalized(item.note))]);
   assert.ok(blindCases.every(item => !seen.has(normalized(item.note))));
-  const blind = evaluateExtraction('blind');
-  assert.equal(blind.sampleCount, 72);
-  assert.ok(blind.modes.hybrid.f1 > blind.modes.rules.f1);
+  assert.equal(evaluateExtraction('blind-1').sampleCount, 72);
+});
+
+test('blind set 2 is frozen, hashed and disjoint from every earlier set', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createHash } = await import('node:crypto');
+  const raw = readFileSync(new URL('../src/extraction/blind-cases-2.json', import.meta.url));
+  assert.equal(createHash('sha256').update(raw).digest('hex'), '5327752b82c3987530eaa315246fbdd2bb5f1a6fe747d40cf7c5484919fc8511');
+  const { blindCases2 } = await import('../src/extraction/blind2.ts');
+  const { blindCases } = await import('../src/extraction/blind.ts');
+  assert.deepEqual(blindCases2, JSON.parse(raw.toString()));
+  const normalized = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const seen = new Set([...trainingExamples, ...challengeCases.map(item => [item.note]), ...blindCases.map(item => [item.note])].map(([note]) => normalized(note)));
+  assert.ok(blindCases2.every(item => !seen.has(normalized(item.note))));
+  assert.equal(evaluateExtraction('blind').sampleCount, 80);
 });
