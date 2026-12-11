@@ -34,10 +34,10 @@ const rules: readonly [SymptomKind, RegExp][] = symptomRules.map(([kind, , patte
 
 const blockers: readonly [Abstention['code'], RegExp, string][] = [
   ['quoted', /["“”‘]|\b(?:form|note|article|message|website|app) (?:says?|asks?|mentions?)\b/i, 'Quoted or referenced wording needs your confirmation.'],
-  ['other-person', /\b(?:my|a) (?:sister|brother|sibling|friend|roommate|mom|mother|parent|dad|father|aunt|cousin)\b|\b(?:she|he|they) (?:has|had|gets?|miss(?:es|ed)?|says?|tells?)\b/i, 'This may describe someone else.'],
+  ['other-person', /^(?:so |and |also |plus )?(?:my|a|her|his) (?:little |big |older |younger |best )?(?:sister|brother|sibling|friend|roommate|mom|mum|mother|parent|dad|father|aunt|cousin|gf|bf|girlfriend|boyfriend|bestie|bff|teammate)\b|\b(?:my|a|her|his) (?:little |big |older |younger |best )?(?:sister|brother|sibling|friend|roommate|mom|mum|mother|parent|dad|father|aunt|cousin|gf|bf|girlfriend|boyfriend|bestie|bff|teammate)(?:['’]s)? (?:has|had|have|gets?|got|says?|said|thinks?|told|also|too|is|was|periods?|cramps?|acne|hair|doctor|always|never|used)\b|\b(?:she|he|they) (?:has|had|gets?|got|miss(?:es|ed)?|says?|said|tells?|told|is|was|bleeds?)\b|\bhers\b|\b(?:her|his) (?:periods?|cramps?|cycle|acne|pain)\b/i, 'This may describe someone else.'],
   ['hypothetical', /\b(?:if i had|if i get|what if|imagine|hypothetically|suppose)\b/i, 'This describes a possible situation.'],
   ['uncertain', /\?|\b(?:maybe|might|perhaps|unsure|wonder(?:ing)?|cannot remember|can['’]t remember|don['’]t know|not sure|whether|could be)\b/i, 'The wording is uncertain or asks a question.'],
-  ['negated', /\b(?:no|not|never|neither|nor|none|den(?:y|ied|ies)|used to)\b|\b\w+n['’]t\b/i, 'Negated or past-only wording needs your confirmation.'],
+  ['negated', /\b(?:no|not|never|neither|nor|none|den(?:y|ied|ies)|used to|dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|cant|couldnt|wont|wouldnt|shouldnt)\b|\b\w+n['’]t\b/i, 'Negated or past-only wording needs your confirmation.'],
 ];
 
 const threshold = 0.66;
@@ -102,7 +102,10 @@ export function extractSymptoms(note: string, confirmed: readonly Detail[] = [],
       abstentions.push({ ...clause, code: blocked[0], reason: blocked[2] });
       continue;
     }
-    const ruleFinds = mode !== 'model' ? rules.flatMap(([kind, pattern]) => {
+    // When only an asserted negation lifted the blocker, emit just the kinds it asserts.
+    const negated = asserted.length > 0 && blockers.find(([code]) => code === 'negated')![1].test(clause.source);
+    const allowed = negated ? new Set<SymptomKind>(asserted.flatMap(([kind]) => kind === 'relief' ? [kind, 'pain' as const] : [kind])) : null;
+    const ruleFinds = mode !== 'model' ? rules.filter(([kind]) => !allowed || allowed.has(kind)).flatMap(([kind, pattern]) => {
       const value = clause.source.match(pattern)?.[0];
       return value ? [{ ...clause, kind, value, method: 'rule' as const, score: null, evidence: [value] }] : [];
     }) : [];
