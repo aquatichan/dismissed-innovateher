@@ -54,6 +54,8 @@ A dedicated browser worker runs the same code as the command-line evaluation. Th
 
 Any change made after looking at blind-set errors turns it into a development set, so improved numbers need a new blind set.
 
+After set 2 was run, a final scan with hand-written probe notes (not taken from set 2) fixed a few holes: “ibuprofen helps” no longer reads as relief failing, “can’t do gym” counts as impact, notes attributed to TikTok or Google and already-resolved pain are held back, and fever or a possible pregnancy with pain raises the urgent card. Re-running set 2 now gives 81.4% F1, but that run is no longer blind, so 80.7% above stays the number to quote.
+
 Cases include for example a sports-related leg cramp and spilled paint, which exposed false positives. The model and holdout were built by the project team around a small set of English-language examples. External extraction performance, clinical utility, and performance on other languages remain unmeasured. To inspect all predictions, run `npm run evaluate -- --json`.
 
 User confirmation gates every machine-generated field. Notes and screenshots are processed on-device. The app stores input in memory by default, with optional local resume on the same browser and explicit JSON export and deletion. Local resume is readable by someone with access to that browser profile.

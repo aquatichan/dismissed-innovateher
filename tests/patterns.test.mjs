@@ -63,3 +63,24 @@ test('every dismissal card is sourced and its question fits a brief question fie
   }
   assert.deepEqual(Object.keys(clinicalReading).sort(), symptomKinds.map(kind => kind.id).sort());
 });
+
+test('extractor holes found in the last scan stay closed', () => {
+  const kinds = note => extractSymptoms(note).suggestions.map(item => item.kind);
+  // “helps” must not become pain relief failing
+  assert.ok(!kinds('I get really bad cramps but ibuprofen helps').includes('relief'));
+  // can't-do-an-activity is daily impact, not an abstention
+  assert.ok(kinds('cramps so bad i cant do gym').includes('impact'));
+  // attributed to a source, or already resolved: held back
+  assert.deepEqual(kinds('tiktok says endo causes pain during sex'), []);
+  assert.deepEqual(kinds('my cramps are fine now'), []);
+  assert.ok(kinds('periods are 2 weeks late and i have pain on one side').includes('cycle'));
+  assert.ok(kinds('my periods are so painful').includes('pain'));
+  // urgent: fever or possible pregnancy with pain, even when phrased as a question
+  assert.equal(extractSymptoms('cramps and a fever of 39').urgent.length, 1);
+  assert.equal(extractSymptoms('could i be pregnant and have sharp pain on one side?').urgent.length, 1);
+  assert.equal(extractSymptoms('I am not pregnant but my cramps hurt').urgent.length, 0);
+  // crisis wording gets support lines, negated wording does not
+  assert.equal(extractSymptoms('i feel like hurting myself').crisis.length, 1);
+  assert.equal(extractSymptoms('I dont want to be here anymore').crisis.length, 1);
+  assert.equal(extractSymptoms('I dont want to hurt myself').crisis.length, 0);
+});

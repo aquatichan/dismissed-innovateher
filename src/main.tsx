@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AlertTriangle, LogOut, Stethoscope, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
+import { AlertTriangle, LogOut, Stethoscope, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, Heart, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
 import { Brief, initialBriefOptions } from './Brief';
 import { Diary } from './Diary';
 import { History, answeredCount, historyItems } from './History';
@@ -331,7 +331,11 @@ function App() {
               <p className="status" role="status">{status}</p>
               {analysis && analysis.urgent.length > 0 && <div className="callout urgent-callout" role="alert">
                 <strong><AlertTriangle size={16} aria-hidden="true" /> This may need urgent care</strong>
-                <p>You wrote <q>{analysis.urgent[0].source}</q>. If pain is severe or getting worse, or you have fainted or are bleeding very heavily, get urgent care now rather than waiting for an appointment.</p>
+                <p>You wrote <q>{analysis.urgent[0].source}</q>. If pain is severe or getting worse, or you have fainted, are bleeding very heavily, have a fever, or might be pregnant, get urgent care now rather than waiting for an appointment.</p>
+              </div>}
+              {analysis && analysis.crisis.length > 0 && <div className="callout support-callout" role="alert">
+                <strong><Heart size={16} aria-hidden="true" /> You don’t have to carry this alone</strong>
+                <p>If you’re thinking about hurting yourself, please talk to someone now. In the US call or text <strong>988</strong>. In the UK and Ireland, Samaritans: <strong>116 123</strong>. Under 19 in the UK, Childline: <strong>0800 1111</strong>. In an emergency, call your local emergency number.</p>
               </div>}
               {visibleDetails.length > 0 && <ul className="detail-list">
                 {visibleDetails.map(({ id, label, detail, suggestion }) => <li className="detail-row" data-kind={id} key={id}>

@@ -1,4 +1,4 @@
-import { assertedNegations, symptomRules, urgentPattern, type Detail, type Suggestion, type SymptomKind } from '../model.ts';
+import { assertedNegations, crisisDirect, crisisIndirect, symptomRules, urgentCombo, urgentPattern, type Detail, type Suggestion, type SymptomKind } from '../model.ts';
 import { challengeCases, type ChallengeCase, type ChallengeSlice } from './corpus.ts';
 import { blindCases } from './blind.ts';
 import { blindCases2 } from './blind2.ts';
@@ -30,17 +30,18 @@ export type ExtractionResult = {
   suggestions: ExtractionSuggestion[];
   abstentions: Abstention[];
   urgent: UrgentFlag[];
+  crisis: UrgentFlag[];
   elapsedMs: number;
 };
 
 const rules: readonly [SymptomKind, RegExp][] = symptomRules.map(([kind, , pattern]) => [kind, pattern]);
 
 const blockers: readonly [Abstention['code'], RegExp, string][] = [
-  ['quoted', /["“”‘]|\b(?:form|note|article|message|website|app) (?:says?|asks?|mentions?)\b/i, 'Quoted or referenced wording needs your confirmation.'],
+  ['quoted', /["“”‘]|\b(?:form|note|article|message|website|app|tiktok|reddit|google|youtube|instagram|internet|video|blog|forum|post) (?:says?|said|asks?|mentions?|claims?)\b/i, 'Quoted or referenced wording needs your confirmation.'],
   ['other-person', /^(?:so |and |also |plus )?(?:my|a|her|his) (?:little |big |older |younger |best )?(?:sister|brother|sibling|friend|roommate|mom|mum|mother|parent|dad|father|aunt|cousin|gf|bf|girlfriend|boyfriend|bestie|bff|teammate)\b|\b(?:my|a|her|his) (?:little |big |older |younger |best )?(?:sister|brother|sibling|friend|roommate|mom|mum|mother|parent|dad|father|aunt|cousin|gf|bf|girlfriend|boyfriend|bestie|bff|teammate)(?:['’]s)? (?:has|had|have|gets?|got|says?|said|thinks?|told|also|too|is|was|periods?|cramps?|acne|hair|doctor|always|never|used)\b|\b(?:she|he|they) (?:has|had|gets?|got|miss(?:es|ed)?|says?|said|tells?|told|is|was|bleeds?)\b|\bhers\b|\b(?:her|his) (?:periods?|cramps?|cycle|acne|pain)\b/i, 'This may describe someone else.'],
   ['hypothetical', /\b(?:if i had|if i get|what if|imagine|hypothetically|suppose)\b/i, 'This describes a possible situation.'],
   ['uncertain', /\?|\b(?:maybe|might|perhaps|unsure|wonder(?:ing)?|cannot remember|can['’]t remember|don['’]t know|not sure|whether|could be)\b/i, 'The wording is uncertain or asks a question.'],
-  ['negated', /\b(?:no|not|never|neither|nor|none|den(?:y|ied|ies)|used to|dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|cant|couldnt|wont|wouldnt|shouldnt)\b|\b\w+n['’]t\b/i, 'Negated or past-only wording needs your confirmation.'],
+  ['negated', /\b(?:no|not|never|neither|nor|none|den(?:y|ied|ies)|used to|dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|cant|couldnt|wont|wouldnt|shouldnt)\b|\b\w+n['’]t\b|\b(?:fine|better|gone|okay|ok|good|fixed|resolved) now\b|\b(?:went|goes|gone) away\b/i, 'Negated or past-only wording needs your confirmation.'],
 ];
 
 const threshold = 0.66;
@@ -97,10 +98,14 @@ export function extractSymptoms(note: string, confirmed: readonly Detail[] = [],
   const suggestions = new Map<SymptomKind, ExtractionSuggestion>();
   const abstentions: Abstention[] = [];
   const urgent: UrgentFlag[] = [];
+  const crisis: UrgentFlag[] = [];
   for (const clause of getClauses(note)) {
     const asserted = assertedNegations.filter(([, pattern]) => pattern.test(clause.source));
     const blocked = blockers.find(([code, pattern]) => !(code === 'negated' && asserted.length) && pattern.test(clause.source));
-    if (!blocked && urgentPattern.test(clause.source)) urgent.push({ source: clause.source, start: clause.start, end: clause.end });
+    const flag = { source: clause.source, start: clause.start, end: clause.end };
+    if (crisisIndirect.test(clause.source) || (crisisDirect.test(clause.source) && blocked?.[0] !== 'negated')) crisis.push(flag);
+    // A possible pregnancy is stated with a question or a maybe, so uncertainty does not hide it.
+    if ((!blocked && urgentPattern.test(clause.source)) || ((!blocked || blocked[0] === 'uncertain') && urgentCombo.test(clause.source))) urgent.push({ source: clause.source, start: clause.start, end: clause.end });
     if (blocked) {
       abstentions.push({ ...clause, code: blocked[0], reason: blocked[2] });
       continue;
@@ -116,6 +121,8 @@ export function extractSymptoms(note: string, confirmed: readonly Detail[] = [],
     const modelAllowed = !asserted.length;
     const modelFinds = mode !== 'rules' && modelAllowed && clause.source.length <= maxSourceLength
       ? classify(clause.source).filter(candidate => candidate.score >= threshold && candidate.evidence.length > 0)
+          // The model has no polarity, so “ibuprofen helps” must not read as pain relief failing.
+          .filter(candidate => !(candidate.kind === 'relief' && /\b(?:helps?|helped|works?|worked)\b/i.test(clause.source)))
           .map(candidate => ({ ...clause, ...candidate, value: clause.source, method: 'model' as const }))
       : [];
     for (const candidate of [...ruleFinds, ...modelFinds]) {
@@ -133,6 +140,7 @@ export function extractSymptoms(note: string, confirmed: readonly Detail[] = [],
     suggestions: [...suggestions.values()].sort((a, b) => a.start - b.start),
     abstentions,
     urgent,
+    crisis,
     elapsedMs: performance.now() - started,
   };
 }

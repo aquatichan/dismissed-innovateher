@@ -85,7 +85,7 @@ export function Patterns({ details, answers, diary, onNavigate }: Props) {
 
     <section className="card research-urgent" aria-labelledby="urgent-title">
       <h2 id="urgent-title"><AlertTriangle size={18} aria-hidden="true" /> Don’t wait for an appointment if…</h2>
-      <p>Pelvic pain is severe or getting worse, or comes with fainting or very heavy bleeding. Get urgent care, and ask a trusted adult to help if you can.</p>
+      <p>Pelvic pain is severe or getting worse, or comes with fainting, very heavy bleeding, a high temperature, or a possible pregnancy. Get urgent care, and ask a trusted adult to help if you can.</p>
       <Cite source={sources.nhs} />
     </section>
   </div>;

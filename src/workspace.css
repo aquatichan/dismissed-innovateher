@@ -13,7 +13,9 @@
 .callout p { margin-top: 4px; color: var(--text-2); }
 .urgent-callout { background: var(--danger-soft); color: var(--danger); }
 .urgent-callout p { color: var(--danger); }
-.urgent-callout strong { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.support-callout { background: var(--accent-soft); color: var(--accent-ink); }
+.support-callout p { color: var(--accent-ink); }
+.urgent-callout strong, .support-callout strong { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 
 /* Disclosure groups */
 .history-group { margin-top: 8px; border-top: 1px solid var(--line); }
