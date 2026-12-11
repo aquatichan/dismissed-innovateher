@@ -1,5 +1,5 @@
 import type { Detail } from '../model';
-import { evaluateExtraction, extractSymptoms, type ExtractionMode } from './index.ts';
+import { evaluateExtraction, extractSymptoms, type EvaluationSet, type ExtractionMode } from './index.ts';
 import type { WorkerRequest, WorkerResponse } from './worker.ts';
 
 type PendingRequest = (response: WorkerResponse | null) => void;
@@ -62,10 +62,10 @@ export function requestExtraction(note: string, confirmed: readonly Detail[] = [
   );
 }
 
-export function requestEvaluation() {
+export function requestEvaluation(set: EvaluationSet = 'development') {
   return request(
-    { id: ++nextId, type: 'evaluate' },
+    { id: ++nextId, type: 'evaluate', set },
     response => response?.type === 'evaluate' ? response.result : undefined,
-    evaluateExtraction,
+    () => evaluateExtraction(set),
   );
 }

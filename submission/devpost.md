@@ -17,7 +17,7 @@ A TypeScript Web Worker runs deterministic phrase rules and a trained one-vs-res
 
 ## What we measured
 
-On 59 synthetic development notes, micro-F1 was **61.0%** with rules, **77.6%** with the model, and **89.5%** with both. Hybrid found 34 true labels, made two false-positive guesses, and missed six labels. These are development-set numbers: the notes were written by the team and partly informed the model's cue words. The Model Lab lets judges rerun the comparison, inspect the failures, and try each example in the intake.
+We tested on a blind set of 72 notes written by a separate AI agent that never saw the model, rules or vocabulary, frozen before the first run. Hybrid extraction reached **65.0% micro-F1** (79.6% precision, 54.9% recall), against **89.5%** on the development notes we built with. We report the lower number. The extractor is cautious: it stayed silent on 13 of 14 denied, attributed or uncertain notes, and every suggestion needs the user's confirmation. The Model Lab lets judges switch between the blind and development sets, inspect the failures, and try each example in the intake.
 
 A separate Kaggle experiment used 541 clinical records and a shared 135-record holdout. AUROC was 0.884 on structured history proxies and 0.964 after adding labs and ultrasound. The under-25 holdout has only 12 adults and provides no estimate of teen performance. Dismissed uses aggregate results to show how the available features change what a clinical model can learn. [Dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos)
 

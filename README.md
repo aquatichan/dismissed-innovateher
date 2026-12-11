@@ -30,15 +30,21 @@ The production build is in `dist/`. Use HTTPS or localhost for the service worke
 
 A dedicated browser worker runs the same code as the command-line evaluation. The pipeline preserves exact source spans, checks for negation, uncertainty, attributed statements and hypotheticals, then compares phrase rules with one-vs-rest logistic regression. The model uses token and character n-grams and semantic cues, trained deterministically on 89 hand-written synthetic snippets across ten symptom categories. The 0.66 emission threshold is an engineering choice for the demo and the scores are uncalibrated extraction signals.
 
-The table uses 59 synthetic evaluation notes and micro-averages over ten field labels. **Treat these as development-set numbers, not a blind test:** some of the classifier's hand-built cue words were chosen after seeing these notes, and six cases were written alongside the December category split. A fresh evaluation set written by someone who has not seen the code is the next step.
+**Blind held-out set (the number to quote).** 72 notes written by a separate agent that never saw the classifier, rules or vocabulary, frozen before the first run (`src/extraction/blind-cases.json`, SHA-256 `da79d29f…`, checked by a test). Micro-averaged over ten labels:
 
 | Mode | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
-| Rules | 94.7% | 45.0% | 61.0% |
-| Model | 96.3% | 65.0% | 77.6% |
-| Hybrid | 94.4% | 85.0% | 89.5% |
+| Rules | 87.9% | 40.8% | 55.8% |
+| Model | 76.0% | 26.8% | 39.6% |
+| Hybrid | 79.6% | 54.9% | 65.0% |
 
-Hybrid produced 34 true positives, two false positives, and six missed labels. It emitted nothing on 14 unsupported notes in this suite. Cases include for example a sports-related leg cramp and spilled paint, which exposed false positives. The model and holdout were built by the project team around a small set of English-language examples. External extraction performance, clinical utility, and performance on other languages remain unmeasured. To inspect all predictions, run `npm run evaluate -- --json`.
+The extractor is conservative: 13 of 14 denied, attributed, hypothetical or uncertain notes produced nothing, and 9 of 12 off-topic controls were clean. Recall is the weakness, especially for pain relief not helping (0 of 4), cycle irregularity (2 of 8) and daily impact (3 of 8). Every suggestion still needs the user's confirmation, and anything missed can be added by hand. Run `npm run evaluate -- --blind`.
+
+**Development set.** 59 notes used while building, where some cue words were chosen after seeing the notes. Hybrid scores 89.5% F1 here. The 24-point gap to the blind set is the overfitting this split was designed to expose.
+
+Any change made after looking at blind-set errors turns it into a development set, so improved numbers need a new blind set.
+
+Cases include for example a sports-related leg cramp and spilled paint, which exposed false positives. The model and holdout were built by the project team around a small set of English-language examples. External extraction performance, clinical utility, and performance on other languages remain unmeasured. To inspect all predictions, run `npm run evaluate -- --json`.
 
 User confirmation gates every machine-generated field. Notes and screenshots are processed on-device. The app stores input in memory by default, with optional local resume on the same browser and explicit JSON export and deletion. Local resume is readable by someone with access to that browser profile.
 

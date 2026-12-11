@@ -94,7 +94,7 @@ export const trainingExamples: readonly TrainingExample[] = [
   ['My partner picked me up from practice', []],
 ];
 
-export type ChallengeSlice = 'direct' | 'paraphrase' | 'mixed' | 'unsupported' | 'control';
+export type ChallengeSlice = 'direct' | 'paraphrase' | 'mixed' | 'unsupported' | 'control' | 'positive' | 'hard-negative';
 export type ChallengeCase = {
   id: string;
   note: string;

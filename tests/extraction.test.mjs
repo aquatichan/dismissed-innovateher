@@ -59,3 +59,18 @@ test('request client provides the same results when a worker is unavailable', as
   assert.deepEqual(result.suggestions, extractSymptoms(note).suggestions);
   assert.deepEqual(await requestEvaluation(), evaluateExtraction());
 });
+
+test('blind set is frozen: module matches the hashed JSON and stays separate from training and development', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createHash } = await import('node:crypto');
+  const raw = readFileSync(new URL('../src/extraction/blind-cases.json', import.meta.url));
+  assert.equal(createHash('sha256').update(raw).digest('hex'), 'da79d29fefa70b78252a00129c960b2a853891966fc8f67b901b996e7a00d55e');
+  const { blindCases } = await import('../src/extraction/blind.ts');
+  assert.deepEqual(blindCases, JSON.parse(raw.toString()));
+  const normalized = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const seen = new Set([...trainingExamples.map(([note]) => normalized(note)), ...challengeCases.map(item => normalized(item.note))]);
+  assert.ok(blindCases.every(item => !seen.has(normalized(item.note))));
+  const blind = evaluateExtraction('blind');
+  assert.equal(blind.sampleCount, 72);
+  assert.ok(blind.modes.hybrid.f1 > blind.modes.rules.f1);
+});

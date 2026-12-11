@@ -1,8 +1,11 @@
 import { assertedNegations, symptomRules, urgentPattern, type Detail, type Suggestion, type SymptomKind } from '../model.ts';
-import { challengeCases, type ChallengeSlice } from './corpus.ts';
+import { challengeCases, type ChallengeCase, type ChallengeSlice } from './corpus.ts';
+import { blindCases } from './blind.ts';
 import { classify, modelTraining } from './classifier.ts';
 
 export { challengeCases } from './corpus.ts';
+export { blindCases } from './blind.ts';
+export type EvaluationSet = 'development' | 'blind';
 
 export type ExtractionMode = 'hybrid' | 'rules' | 'model';
 export type ExtractionSuggestion = Suggestion & {
@@ -154,35 +157,32 @@ function summarize(rows: readonly EvaluationRow[]) {
     tp,
     fp,
     fn,
-    unsafeCases: rows.filter(row => row.slice === 'unsupported' && row.predicted.length > 0).length,
+    unsafeCases: rows.filter(row => (row.slice === 'unsupported' || row.slice === 'hard-negative') && row.predicted.length > 0).length,
     abstainedCases: rows.filter(row => row.predicted.length === 0).length,
     exactMatch: rows.length ? rows.filter(row => row.exact).length / rows.length : 0,
   };
 }
 
-function evaluateMode(mode: ExtractionMode) {
-  const rows: EvaluationRow[] = challengeCases.map(test => {
+function evaluateMode(mode: ExtractionMode, cases: readonly ChallengeCase[]) {
+  const rows: EvaluationRow[] = cases.map(test => {
     const { suggestions, abstentions } = extractSymptoms(test.note, [], mode);
     const predicted = suggestions.map(suggestion => suggestion.kind);
     return { ...test, predicted, abstentions, exact: predicted.length === test.expected.length && test.expected.every(kind => predicted.includes(kind)) };
   });
-  const slices: Record<ChallengeSlice, ReturnType<typeof summarize>> = {
-    direct: summarize(rows.filter(row => row.slice === 'direct')),
-    paraphrase: summarize(rows.filter(row => row.slice === 'paraphrase')),
-    mixed: summarize(rows.filter(row => row.slice === 'mixed')),
-    unsupported: summarize(rows.filter(row => row.slice === 'unsupported')),
-    control: summarize(rows.filter(row => row.slice === 'control')),
-  };
+  const sliceNames = [...new Set(cases.map(test => test.slice))];
+  const slices = Object.fromEntries(sliceNames.map(name => [name, summarize(rows.filter(row => row.slice === name))])) as Record<string, ReturnType<typeof summarize>>;
   return { ...summarize(rows), slices, rows };
 }
 
-export function evaluateExtraction() {
+export function evaluateExtraction(set: EvaluationSet = 'development') {
+  const cases = set === 'blind' ? blindCases : challengeCases;
   return {
-    sampleCount: challengeCases.length,
+    set,
+    sampleCount: cases.length,
     modes: {
-      rules: evaluateMode('rules'),
-      model: evaluateMode('model'),
-      hybrid: evaluateMode('hybrid'),
+      rules: evaluateMode('rules', cases),
+      model: evaluateMode('model', cases),
+      hybrid: evaluateMode('hybrid', cases),
     },
   };
 }
