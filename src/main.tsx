@@ -12,7 +12,7 @@ import { LocalVoice } from './LocalVoice';
 import { ImageImport } from './ImageImport';
 import { Translation } from './Translation';
 import { WhenTheySay } from './WhenTheySay';
-import { Visits } from './Visits';
+import { Visits } from './Visits.tsx';
 import { ModelLab } from './ModelLab';
 import { SyncPanel } from './partner/SyncPanel';
 import { ClinicianPortal } from './partner/ClinicianPortal';
