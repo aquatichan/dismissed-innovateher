@@ -152,7 +152,7 @@
    Signature: mono receipt tags that name the source. Chrome stays neutral and quiet. */
 .site-header { position: sticky; top: 0; z-index: 2; }
 .brand { display: inline-flex; align-items: center; gap: 0; font-size: 22px; }
-.brand-mark { display: block; width: 32px; height: 32px; margin-right: 10px; border-radius: 8px; }
+.brand-mark { display: block; width: 32px; height: 32px; margin-right: 10px; }
 .demo-label > span { background: var(--accent); }
 .site-header .reset-button, .quick-exit { min-height: 36px; }
 .quick-exit { white-space: nowrap; background: var(--text); color: #fff; }
