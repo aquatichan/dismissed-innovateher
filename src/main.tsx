@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AlertTriangle, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
+import { AlertTriangle, LogOut, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
 import { Brief, initialBriefOptions } from './Brief';
 import { Diary } from './Diary';
 import { History, answeredCount, historyItems } from './History';
@@ -10,6 +10,8 @@ import { Research } from './Research';
 import { Patterns } from './Patterns';
 import { LocalVoice } from './LocalVoice';
 import { ImageImport } from './ImageImport';
+import { CycleRing } from './CycleRing';
+import { chartPoints } from './patternRules';
 import { ModelLab } from './ModelLab';
 import { SyncPanel } from './partner/SyncPanel';
 import { ClinicianPortal } from './partner/ClinicianPortal';
@@ -53,6 +55,11 @@ function today() {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part, index) => String(part).padStart(index ? 2 : 4, '0')).join('-');
 }
 
+// Leaves for a neutral page and replaces this history entry, for when someone walks in.
+function quickExit() {
+  window.location.replace('https://www.bbc.co.uk/weather');
+}
+
 function App() {
   const [screen, setScreen] = useState<Screen>('note');
   const [visited, setVisited] = useState<Screen[]>([]);
@@ -83,6 +90,18 @@ function App() {
   function setField<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft(current => ({ ...current, [key]: value }));
   }
+
+  useEffect(() => {
+    let last = 0;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      const now = Date.now();
+      if (now - last < 600) quickExit();
+      last = now;
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     if (remember && !writeDraft(draft)) setStorageMessage('This browser is blocking local storage. Your draft stays in this tab.');
@@ -197,6 +216,9 @@ function App() {
         <button className="button reset-button" type="button" onClick={() => confirmReset('blank')}>
           <RotateCcw size={15} aria-hidden="true" /> Start fresh
         </button>
+        <button className="button quick-exit" type="button" title="Leave quickly (Esc twice)" onClick={quickExit}>
+          <LogOut size={15} aria-hidden="true" /> Quick exit
+        </button>
       </div>
     </header>
 
@@ -217,11 +239,18 @@ function App() {
         <div><h1>{activeScreen.label}</h1><p>{activeScreen.description}</p></div>
         {screen === 'note' && <button className="button title-cta" type="button" onClick={() => navigate('lab')}><FlaskConical size={18} /> Model lab <ArrowRight size={16} /></button>}
       </header>
-      {screen === 'note' && !simple && <div className="sample-metrics" aria-label="Demo record summary">
-        <button type="button" onClick={() => navigate('trends')}><CalendarDays size={19} /><span><strong>{diary.length}</strong> days logged</span></button>
-        <button type="button" onClick={() => navigate('history')}><BookOpen size={19} /><span><strong>{answeredCount(answers)}/{historyItems.length}</strong> history prompts</span></button>
-        <button type="button" onClick={() => navigate('brief')}><Check size={19} /><span><strong>{details.length}</strong> confirmed details</span></button>
-      </div>}
+      {screen === 'note' && !simple && <section className="home-hero" aria-label="Your record so far">
+        <CycleRing points={chartPoints(diary)} />
+        <div className="home-copy">
+          <h2>Your pain is real, and it’s worth writing down</h2>
+          <p>Write what happened in your own words. Dismissed turns it into a one-page brief you can hand to a doctor, nurse or school nurse.</p>
+          <div className="home-stats">
+            <button type="button" onClick={() => navigate('diary')}><strong>{diary.length}</strong> days logged</button>
+            <button type="button" onClick={() => navigate('history')}><strong>{answeredCount(answers)}/{historyItems.length}</strong> history prompts</button>
+            <button type="button" onClick={() => navigate('brief')}><strong>{details.length}</strong> confirmed details</button>
+          </div>
+        </div>
+      </section>}
       {reminder && screen === 'diary' && !diary.some(entry => entry.date === today()) && <p className="daily-reminder">Diary reminder · If you noticed something today, add a dated entry.</p>}
       <div className={'workspace' + (showBrief ? '' : ' workspace-wide')}>
         <div className="editing-column">
@@ -259,7 +288,7 @@ function App() {
                 <p>You wrote <q>{analysis.urgent[0].source}</q>. If pain is severe or getting worse, or you have fainted or are bleeding very heavily, get urgent care now rather than waiting for an appointment.</p>
               </div>}
               {visibleDetails.length > 0 && <ul className="detail-list">
-                {visibleDetails.map(({ id, label, detail, suggestion }) => <li className="detail-row" key={id}>
+                {visibleDetails.map(({ id, label, detail, suggestion }) => <li className="detail-row" data-kind={id} key={id}>
                   <div className="detail-content">
                     <strong>{label}</strong>
                     <p>{detail?.value ?? suggestion?.value}</p>

@@ -1,10 +1,13 @@
 import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
-import { shortDate, saveEntry, type DiaryEntry } from './model';
+import { shortDate, saveEntry, type DiaryEntry, type YesNo } from './model';
+import { Chips } from './Chips';
 
 type Props = { entries: DiaryEntry[]; onChange: (entries: DiaryEntry[]) => void; onLoadExample: () => void };
 const emptyEntry: DiaryEntry = { date: '', pain: null, cycleDay: null, bleeding: '', bowel: '', bladder: '', sex: '', impact: '' };
-const yesNo = <><option value="">Not recorded</option><option>Yes</option><option>No</option></>;
+const yesNo = ['Yes', 'No'] as const;
+const bleedingLevels = ['None', 'Light', 'Moderate', 'Heavy'] as const;
+const painLevels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const;
 
 export function Diary({ entries, onChange, onLoadExample }: Props) {
   const [draft, setDraft] = useState(emptyEntry);
@@ -62,16 +65,16 @@ export function Diary({ entries, onChange, onLoadExample }: Props) {
         <div className="form-grid">
           <label>Date <input ref={dateRef} type="date" min="0001-01-01" max="9999-12-31" required value={draft.date} onChange={event => update('date', event.target.value)} /></label>
           <label>Cycle day <input type="number" min="1" max={Number.MAX_SAFE_INTEGER} step="1" value={draft.cycleDay ?? ''} onChange={event => update('cycleDay', event.target.value ? event.target.valueAsNumber : null)} placeholder="Optional" /></label>
-          <label>Pain (0–10) <input type="number" min="0" max="10" step="1" value={draft.pain ?? ''} onChange={event => update('pain', event.target.value ? event.target.valueAsNumber : null)} placeholder="Optional" /></label>
-          <label>Bleeding <select value={draft.bleeding} onChange={event => update('bleeding', event.target.value as DiaryEntry['bleeding'])}>
-            <option value="">Not recorded</option><option>None</option><option>Light</option><option>Moderate</option><option>Heavy</option>
-          </select></label>
-          <label>Pain when pooing <select value={draft.bowel} onChange={event => update('bowel', event.target.value as DiaryEntry['bowel'])}>{yesNo}</select></label>
-          <label>Pain when peeing <select value={draft.bladder ?? ''} onChange={event => update('bladder', event.target.value as DiaryEntry['bowel'])}>{yesNo}</select></label>
-          <label>Pain during or after sex <select value={draft.sex ?? ''} onChange={event => update('sex', event.target.value as DiaryEntry['bowel'])}>{yesNo}</select></label>
           <label>Daily impact <input value={draft.impact} maxLength={80} onChange={event => update('impact', event.target.value)} placeholder="e.g. Left practice early" /></label>
         </div>
-        <p className="research-note">Pain scale: 0 means no pain and 10 the worst you can imagine. Describe anything you had to stop or miss. Skip the sex question if it doesn’t apply.</p>
+        <div className="chip-fields">
+          <Chips legend="Worst pain that day (0 none, 10 worst you can imagine)" name="pain" value={draft.pain === null ? '' : String(draft.pain) as typeof painLevels[number]} options={painLevels} onChange={value => update('pain', value === '' ? null : Number(value))} />
+          <Chips legend="Bleeding" name="bleeding" value={draft.bleeding} options={bleedingLevels} onChange={value => update('bleeding', value)} />
+          <Chips legend="Pain when pooing" name="bowel" value={draft.bowel} options={yesNo} onChange={value => update('bowel', value as YesNo)} />
+          <Chips legend="Pain when peeing" name="bladder" value={draft.bladder ?? ''} options={yesNo} onChange={value => update('bladder', value as YesNo)} />
+          <Chips legend="Pain during or after sex" name="sex" value={draft.sex ?? ''} options={yesNo} onChange={value => update('sex', value as YesNo)} />
+        </div>
+        <p className="research-note">Tap a choice again to clear it. Skip anything that doesn’t apply, including the sex question.</p>
         <label className="diary-notes">Optional notes<textarea value={draft.notes ?? ''} maxLength={140} rows={2} onChange={event => update('notes', event.target.value)} placeholder="Anything else you want to remember?" /></label>
         <div className="action-row">
           <button className="button primary" type="submit"><Plus size={16} aria-hidden="true" /> {originalDate ? 'Save changes' : 'Add entry'}</button>

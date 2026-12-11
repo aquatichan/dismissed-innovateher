@@ -43,7 +43,7 @@ export function Patterns({ details, answers, diary, onNavigate }: Props) {
         <button type="button" className="button quiet" onClick={() => onNavigate('diary')}>Log a diary day</button>
       </div>}
       <ul className="pattern-list">
-        {patterns.map(pattern => <li key={pattern.id} className="pattern">
+        {patterns.map(pattern => <li key={pattern.id} className="pattern" data-kind={pattern.id}>
           <h3>{pattern.title}</h3>
           <ul className="pattern-evidence">{pattern.evidence.map(line => <li key={line}>{line}</li>)}</ul>
           <details>

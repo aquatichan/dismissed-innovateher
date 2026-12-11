@@ -173,7 +173,7 @@ function Benchmark() {
         </table>
       </div>
       <p><strong>Paired AUROC change from history to all features:</strong> {delta >= 0 ? '+' : ''}{fixed(delta)} (95% interval {fixed(low)} to {fixed(high)}).</p>
-      <p className="research-caveat">The source covers ages {ageMin}–{ageMax}. The under-25 sample has {results.groups.under25.models.history.n} people and includes zero teens. Its small size and single holdout limit any conclusions about age-related performance. Ultrasound findings also contribute to clinical diagnosis, so adding them can make the original labels easier to reproduce. The history fields are structured clinical proxies, with no free-text diary input.</p>
+      <p className="research-caveat">The source covers ages {ageMin}–{ageMax}. The under-25 sample has {results.groups.under25.models.history.n} people and includes zero teens. Its small size and single holdout limit any conclusions about age-related performance. Ultrasound findings also contribute to clinical diagnosis, so adding them can make the original labels easier to reproduce. The history fields are structured clinical proxies, with no free-text diary input. The history features include irregular cycles and excess hair, which are themselves diagnostic criteria, so part of the history AUROC is built into the labels rather than learned.</p>
       {group === 'under25' && <p>Resampling a tiny group with perfectly ranked predictions can yield a zero-width AUROC interval, even when performance on a new group is uncertain.</p>}
       <details className="research-method">
         <summary><ChevronRight size={16} aria-hidden="true" /> Method and feature list</summary>

@@ -9,24 +9,42 @@
 /* Dismissed — tokens. Direction: steady, candid, on her side. World: the paper you bring to an
    appointment. Moments: the visit brief sheet and the pain-by-cycle chart. Signature: mono receipts. */
 :root {
-  --bg: #f6f5f3;
+  /* Friendlier pass: blush and lilac surfaces, a brighter berry accent, rounder shapes.
+     The visit brief stays sober paper because a clinician reads it. */
+  --bg: #fbf3f6;
   --card: #ffffff;
-  --raised: #f0eeeb;
+  --raised: #f7ecf1;
   --paper: #fffefb;
-  --line: rgba(31, 27, 30, .09);
-  --line-strong: rgba(31, 27, 30, .16);
-  --text: #1f1b1e;
-  --text-2: #564e54;
-  --text-3: #6f666c;
-  --accent: #7a2e4f;
-  --accent-hover: #63233f;
-  --accent-soft: #f4eaef;
-  --danger: #8f2328;
-  --danger-soft: #fbeceb;
+  --line: rgba(84, 30, 60, .09);
+  --line-strong: rgba(84, 30, 60, .17);
+  --text: #2a1a24;
+  --text-2: #5d4855;
+  --text-3: #75606c;
+  --accent: #b0306a;
+  --accent-hover: #93255a;
+  --accent-ink: #9a2860;
+  --accent-soft: #fbe6ef;
+  --lilac: #8a6fd8;
+  --lilac-soft: #efeafd;
+  --danger: #a3262d;
+  --danger-soft: #fdecec;
+  --radius: 20px;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* One colour per symptom type, used as dots and soft tints */
+  --k-pain: #d9467f;
+  --k-timing: #8a6fd8;
+  --k-bleeding: #c8323c;
+  --k-bowel: #c98a1c;
+  --k-bladder: #2f8fc4;
+  --k-sex: #a24bb5;
+  --k-relief: #1f9a8a;
+  --k-impact: #e0683a;
+  --k-cycle: #6a5fd0;
+  --k-androgen: #4f9a45;
 
   /* Aliases for older component rules */
   --ink: var(--text);
@@ -38,7 +56,9 @@
 
   font: 400 15px/1.47 var(--sans);
   color: var(--text);
-  background: var(--bg);
+  background: var(--bg) radial-gradient(1200px 520px at 85% -10%, #f3e3fb 0%, transparent 60%) no-repeat fixed,
+              var(--bg) radial-gradient(900px 480px at -10% 0%, #fde3ec 0%, transparent 60%) no-repeat fixed;
+  background-color: var(--bg);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }

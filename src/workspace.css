@@ -145,3 +145,81 @@
   .detail-row { flex-wrap: wrap; }
   .detail-actions { margin-left: auto; }
 }
+
+/* ---------- Friendlier pass ---------- */
+.site-header { background: rgba(255, 255, 255, .78); backdrop-filter: saturate(1.2) blur(10px); position: sticky; top: 0; z-index: 2; }
+.brand { font-size: 24px; }
+.demo-label > span { background: var(--lilac); }
+.quick-exit { white-space: nowrap; background: var(--text); color: #fff; border-radius: 999px; min-height: 36px; padding-inline: 14px; }
+.quick-exit:hover { background: #000; }
+.site-header .reset-button, .site-header .quick-exit { border-radius: 999px; min-height: 36px; }
+.site-header .reset-button + .quick-exit { margin-left: 0; }
+
+.card, .home-hero { border-radius: var(--radius); border-color: transparent; box-shadow: 0 1px 2px rgba(84, 30, 60, .04), 0 8px 24px rgba(84, 30, 60, .05); }
+.button { border-radius: 999px; }
+.primary { box-shadow: 0 4px 12px rgba(176, 48, 106, .22); }
+.icon-button { border-radius: 999px; }
+textarea, input, select { border-radius: 12px; }
+.note-field textarea { border-radius: 16px; background: #fffafc; }
+
+.nav-button { border-radius: 999px; min-height: 40px; padding-inline: 14px; }
+.nav-button.active { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); box-shadow: none; }
+.nav-button.active svg { color: var(--accent); }
+.nav-button:hover:not(.active) { background: rgba(255, 255, 255, .7); }
+
+.workspace-title h1 { font-weight: 500; }
+
+/* Home hero: the cycle ring is the one bright moment */
+.home-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; margin-bottom: 24px; padding: 24px 32px; background: linear-gradient(135deg, #fff 0%, #fff7fa 55%, #f6f0ff 100%); }
+.home-copy h2 { font: 500 26px/1.2 var(--serif); letter-spacing: -.01em; max-width: 34ch; text-wrap: balance; }
+.home-copy > p { margin-top: 8px; max-width: 56ch; color: var(--text-2); }
+.home-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.home-stats button { display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--text-2); font-size: 13px; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
+.home-stats button:hover { border-color: var(--accent); background: #fff; }
+.home-stats strong { color: var(--accent-ink); font: 600 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+
+.cycle-ring { position: relative; margin: 0; width: 168px; height: 168px; }
+.cycle-ring svg { display: block; }
+.ring-track, .ring-day { fill: none; stroke-width: 14; stroke-linecap: round; }
+.ring-track { stroke: #f1e6ec; }
+.ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
+.ring-center span { color: var(--text-3); font-size: 11px; line-height: 14px; }
+.ring-center strong { font: 500 26px/1.05 var(--serif); color: var(--text); }
+
+/* Symptom colours */
+[data-kind] { --kind: var(--accent); }
+[data-kind="pain"], [data-kind="pain-impact"] { --kind: var(--k-pain); }
+[data-kind="timing"] { --kind: var(--k-timing); }
+[data-kind="bleeding"], [data-kind="heavy"] { --kind: var(--k-bleeding); }
+[data-kind="bowel"] { --kind: var(--k-bowel); }
+[data-kind="bladder"] { --kind: var(--k-bladder); }
+[data-kind="sex"] { --kind: var(--k-sex); }
+[data-kind="relief"] { --kind: var(--k-relief); }
+[data-kind="impact"] { --kind: var(--k-impact); }
+[data-kind="cycle"] { --kind: var(--k-cycle); }
+[data-kind="androgen"] { --kind: var(--k-androgen); }
+[data-kind="cysts"] { --kind: var(--k-timing); }
+.detail-row .detail-content strong { display: inline-flex; align-items: center; gap: 8px; }
+.detail-row .detail-content strong::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--kind); flex: none; }
+.pattern[data-kind] { border-left: 4px solid var(--kind); }
+.confirm-button { border-radius: 999px; }
+
+/* Tap-to-pick chips */
+.chip-fields { display: grid; gap: 12px; margin-top: 16px; }
+.chips { margin: 0; padding: 0; border: 0; min-width: 0; }
+.chips legend { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 36px; min-width: 40px; justify-content: center; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--text-2); font-size: 14px; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
+.chip:hover { border-color: var(--accent); color: var(--text); }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; min-height: 0; cursor: pointer; }
+.chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .home-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 20px; gap: 16px; }
+  .home-copy h2 { font-size: 22px; margin-inline: auto; }
+  .home-stats { justify-content: center; }
+  .quick-exit { padding-inline: 12px; margin-left: auto; }
+  .site-header .reset-button { display: none; }
+}
+@media print { .home-hero, .quick-exit { display: none !important; } }

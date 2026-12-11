@@ -8,7 +8,7 @@ import { daysBetween, type Detail, type DiaryEntry, type SymptomKind } from './m
 
 export type Source = { label: string; url: string };
 export const sources = {
-  nice: { label: 'NICE NG73 endometriosis guideline, rec. 1.3.1', url: 'https://www.nice.org.uk/guidance/ng73/chapter/Recommendations' },
+  nice: { label: 'NICE NG73 endometriosis guideline', url: 'https://www.nice.org.uk/guidance/ng73/chapter/Recommendations' },
   niceHmb: { label: 'NICE NG88 heavy menstrual bleeding', url: 'https://www.nice.org.uk/guidance/ng88/chapter/Recommendations' },
   nnoaham: { label: 'Nnoaham et al. 2012, Fertil Steril', url: 'https://doi.org/10.1016/j.fertnstert.2012.04.022' },
   pmos: { label: '2023 International PCOS Guideline (adolescent recommendations)', url: 'https://doi.org/10.1186/s12916-025-03901-w' },
