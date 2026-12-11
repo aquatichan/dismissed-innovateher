@@ -292,18 +292,18 @@
 .empty-bear { display: grid; justify-items: center; gap: 8px; padding: 24px 0 8px; color: var(--text-3); font-size: 13px; }
 .teddy { display: block; flex: none; }
 
-/* Lilies, orchids and a teddy bear in the bottom-left, behind everything */
+/* Lilies, orchids and a teddy bear, standing on the letter button in the bottom-left */
 .app-layout, .site-footer { position: relative; z-index: 1; }
-.garden { position: fixed; left: 8px; bottom: 0; z-index: 0; width: 280px; height: 300px; pointer-events: none; }
-.garden svg { position: absolute; left: 0; bottom: 0; }
-.garden-teddy { position: absolute; left: 112px; bottom: 16px; }
-@media (max-width: 1179px), (max-height: 819px) { .garden { display: none; } }
+.garden { position: relative; width: 248px; height: 266px; pointer-events: none; }
+.garden > svg:not(.teddy) { position: absolute; left: 0; bottom: 0; width: 248px; height: 266px; }
+.garden .garden-teddy { position: absolute; left: 96px; bottom: 0; width: 84px; height: 98px; }
+@media (max-width: 1179px), (max-height: 859px) { .garden { display: none; } }
 
 /* Support letter */
-.letter-dock { position: fixed; right: 24px; bottom: 24px; z-index: 4; display: grid; justify-items: end; gap: 12px; }
-.letter-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--card); color: var(--accent-ink); font-size: 14px; font-weight: 500; box-shadow: 0 4px 16px rgba(84, 30, 60, .10); transition: background-color 150ms var(--ease); }
+.letter-dock { position: fixed; left: 24px; bottom: 16px; z-index: 4; display: grid; justify-items: start; }
+.letter-button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 248px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-top: 3px solid #8fbf9a; border-radius: 4px 4px 12px 12px; background: var(--card); color: var(--accent-ink); font-size: 14px; font-weight: 500; box-shadow: 0 4px 16px rgba(84, 30, 60, .10); transition: background-color 150ms var(--ease); }
 .letter-button:hover { background: var(--accent-soft); }
-.letter { position: relative; width: min(340px, calc(100vw - 48px)); padding: 24px 24px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); border-top: 3px solid var(--accent); box-shadow: 0 16px 40px rgba(84, 30, 60, .16); animation: letter-in 200ms var(--ease); }
+.letter { position: absolute; left: calc(100% + 16px); bottom: 0; width: min(340px, calc(100vw - 48px)); padding: 24px 24px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); border-top: 3px solid var(--accent); box-shadow: 0 16px 40px rgba(84, 30, 60, .16); animation: letter-in 200ms var(--ease); }
 .letter-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; }
 .letter-to { font: 400 15px/1 var(--serif); color: var(--text-2); }
 .letter-body { display: block; width: 100%; min-height: 96px; margin-top: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
@@ -316,7 +316,8 @@
 @keyframes letter-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes note-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {
-  .letter-dock { right: 12px; bottom: 12px; }
+  .letter-dock { left: 12px; bottom: 12px; }
+  .letter { left: 0; bottom: calc(100% + 12px); }
   .letter-button { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 22px; }
   .letter-button .letter-label { display: none; }
   .empty-state { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -325,3 +326,10 @@
 }
 @media print { .garden, .letter-dock, .empty-bear { display: none !important; } }
 .site-footer { margin-bottom: 88px; }
+@media (max-width: 1179px), (max-height: 859px) {
+  .letter-button { width: auto; border-top-width: 1px; border-top-color: var(--line-strong); border-radius: 20px; }
+  .letter { left: 0; bottom: calc(100% + 12px); }
+}
+@media (max-width: 640px) {
+  .letter-button { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; }
+}

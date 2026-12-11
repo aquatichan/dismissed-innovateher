@@ -13,7 +13,6 @@ import { ImageImport } from './ImageImport';
 import { Translation } from './Translation';
 import { WhenTheySay } from './WhenTheySay';
 import { Visits } from './Visits.tsx';
-import { Garden } from './Garden';
 import { SupportLetter } from './SupportLetter';
 import { ModelLab } from './ModelLab';
 import { SyncPanel } from './partner/SyncPanel';
@@ -483,7 +482,6 @@ function App() {
       </div>
     </main>
 
-    <Garden />
     <SupportLetter />
     <footer className="site-footer shell">
       <LockKeyhole size={15} aria-hidden="true" />
