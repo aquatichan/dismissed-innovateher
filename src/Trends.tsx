@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { CalendarDays, ChartNoAxesCombined, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { shortDate, type DiaryEntry } from './model';
 import { answeredCount, historyItems, type HistoryAnswers } from './History';
+import { CycleRing } from './CycleRing';
+import { chartPoints } from './patternRules';
 
 const ratio = (entries: DiaryEntry[], key: 'bowel' | 'bladder') => entries.some(entry => entry[key]) ? entries.filter(entry => entry[key] === 'Yes').length + '/' + entries.filter(entry => entry[key]).length : '—';
 const weekdayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -27,6 +29,10 @@ export function Trends({ diary, answers }: { diary: DiaryEntry[]; answers: Histo
   const months = [...new Set(diary.map(entry => entry.date.slice(0, 7)))];
 
   return <div className="editing-column">
+    <section className="card ring-card">
+      <CycleRing points={chartPoints(diary)} />
+      <div><h2>Your cycle at a glance</h2><p>Each segment is one day of your cycle, starting with day 1 at the top. Darker means a higher average pain rating on that day. It shows when pain tends to happen, which is often the first thing a clinician asks.</p></div>
+    </section>
     <section className="card trends-panel">
       <div className="card-heading">
         <div><h2>Symptoms over time</h2><p>{diary.length} days logged · {answeredCount(answers)}/{historyItems.length} history prompts answered</p></div>

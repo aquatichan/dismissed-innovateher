@@ -21,10 +21,14 @@ The production build is in `dist/`. Use HTTPS or localhost for the service worke
 
 1. On **Symptom note**, choose **See an example first**, then **Analyze note**. The example includes paraphrases and an uncertain phrase.
 2. Confirm a suggestion. Edit another and expand **Held back for review** to inspect what the extractor abstained on.
-3. Open **Patterns** to see what the example record matches, with evidence, sources and the PMOS checklist.
+3. Open **When they say…** and add a question to the brief. Open **Patterns** to see what the example record matches, with evidence, sources and the PMOS checklist.
 4. In **Model lab**, compare rules-only, model-only, and hybrid predictions. Open a mismatch or filter the cases by scenario.
 5. Open **Trends** for six months of example observations. In **Visit brief**, suggest questions, choose sections and dates, and download the one-page PDF.
 6. In **Evidence → Offline benchmark**, compare how clinical feature access and small subgroup sizes change the interpretation of model results.
+
+## Words to clinical language, and “When they say…”
+
+The home screen pairs each confirmed detail (or three labelled examples when empty) with the guideline phrase a clinician would use and its source (`src/dismissals.ts`, `clinicalReading`). **When they say…** lists eight common dismissals with what NICE NG73, NICE NG88 and the 2023 PCOS/PMOS guideline say, and a question that can be added to the brief. Cards that match the person's confirmed details are sorted first. A test checks every card is sourced and every question fits the brief's 120-character field.
 
 ## Text extraction
 

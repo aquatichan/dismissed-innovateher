@@ -10,8 +10,8 @@ import { Research } from './Research';
 import { Patterns } from './Patterns';
 import { LocalVoice } from './LocalVoice';
 import { ImageImport } from './ImageImport';
-import { CycleRing } from './CycleRing';
-import { chartPoints } from './patternRules';
+import { Translation } from './Translation';
+import { WhenTheySay } from './WhenTheySay';
 import { ModelLab } from './ModelLab';
 import { SyncPanel } from './partner/SyncPanel';
 import { ClinicianPortal } from './partner/ClinicianPortal';
@@ -28,6 +28,7 @@ import './partner/partner.css';
 
 const screens = [
   { id: 'note', label: 'Symptom note', description: 'Turn your words into details you can check and edit', Icon: PenLine },
+  { id: 'dismissals', label: 'When they say…', description: 'What to say when you’re told it’s normal, with what the guidance actually says', Icon: MessageSquareQuote },
   { id: 'history', label: 'Guided history', description: 'Fill in any details you want to talk through at your visit', Icon: BookOpen },
   { id: 'diary', label: 'Diary', description: 'Log a date and what you noticed', Icon: CalendarDays },
   { id: 'trends', label: 'Trends', description: 'See the patterns in the days you logged', Icon: ChartNoAxesCombined },
@@ -88,7 +89,7 @@ function App() {
   const generation = useRef(0);
   const activeScreen = screens.find(item => item.id === screen) ?? screens[0];
   const isEmpty = !note.trim() && !details.length && !diary.length && !Object.values(answers).some(value => value.trim());
-  const showBrief = ['note', 'history', 'diary', 'trends', 'patterns', 'brief'].includes(screen);
+  const showBrief = ['note', 'dismissals', 'history', 'diary', 'trends', 'patterns', 'brief'].includes(screen);
 
   function setField<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft(current => ({ ...current, [key]: value }));
@@ -277,10 +278,9 @@ function App() {
         <button type="button" className="button primary" onClick={leaveExample}>Back to my own</button>
       </div>}
       {screen === 'note' && !simple && <section className="home-hero" aria-label="Your record so far">
-        <CycleRing points={chartPoints(diary)} />
         <div className="home-copy">
-          <h2>Your pain is real, and it’s worth writing down</h2>
-          <p>Write what happened in your own words. Dismissed turns it into a one-page brief you can hand to a doctor, nurse or school nurse.</p>
+          <h2>Your words, in the language your doctor uses</h2>
+          <p>Write what happened the way you’d say it. Dismissed shows how a clinician reads it, names the guideline that says so, and builds a one-page brief to bring.</p>
           {isEmpty && !example ? <div className="home-stats home-start">
             <button type="button" className="button primary" onClick={() => document.getElementById('note')?.focus()}>Write your first note</button>
             <button type="button" className="button quiet" onClick={() => confirmReset('example')}>See an example first</button>
@@ -289,7 +289,9 @@ function App() {
             <button type="button" onClick={() => navigate('history')}><strong>{answeredCount(answers)}/{historyItems.length}</strong> history prompts</button>
             <button type="button" onClick={() => navigate('brief')}><strong>{details.length}</strong> confirmed details</button>
           </div>}
+          <button type="button" className="hero-link" onClick={() => navigate('dismissals')}>Been told it’s normal? See what to say <ArrowRight size={14} aria-hidden="true" /></button>
         </div>
+        <Translation details={details} />
       </section>}
       {reminder && screen === 'diary' && !diary.some(entry => entry.date === today()) && <p className="daily-reminder">Diary reminder · If you noticed something today, add a dated entry.</p>}
       <div className={'workspace' + (showBrief ? '' : ' workspace-wide')}>
@@ -385,6 +387,10 @@ function App() {
             </section>
           </>}
 
+          {screen === 'dismissals' && <WhenTheySay details={details} questions={questions} onAsk={question => {
+            const index = questions.findIndex(value => !value.trim());
+            if (index >= 0) setQuestion(index, question);
+          }} />}
           {screen === 'history' && <History answers={answers} onAnswer={(key, value) => setDraft(current => ({ ...current, answers: { ...current.answers, [key]: value } }))} simple={simple} />}
           {screen === 'diary' && <Diary entries={diary} onChange={value => setField('diary', value)} onLoadExample={() => setField('diary', exampleDiary)} />}
           {screen === 'trends' && <Trends diary={diary} answers={answers} />}

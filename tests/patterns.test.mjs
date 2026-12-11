@@ -53,3 +53,13 @@ test('extractor keeps symptoms phrased as negations and flags urgent wording', (
   assert.equal(extractSymptoms('I passed out at school from period pain.').urgent.length, 1);
   assert.equal(extractSymptoms('My friend passed out at practice.').urgent.length, 0);
 });
+
+test('every dismissal card is sourced and its question fits a brief question field', async () => {
+  const { dismissals, clinicalReading } = await import('../src/dismissals.ts');
+  const { questionLimit, symptomKinds } = await import('../src/model.ts');
+  for (const item of dismissals) {
+    assert.ok(item.sources.length > 0, item.id);
+    assert.ok(item.ask.length <= questionLimit, item.id + ' ask is ' + item.ask.length + ' chars');
+  }
+  assert.deepEqual(Object.keys(clinicalReading).sort(), symptomKinds.map(kind => kind.id).sort());
+});
