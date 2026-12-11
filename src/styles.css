@@ -9,26 +9,25 @@
 /* Dismissed — tokens. Direction: steady, candid, on her side. World: the paper you bring to an
    appointment. Moments: the visit brief sheet and the pain-by-cycle chart. Signature: mono receipts. */
 :root {
-  /* Friendlier pass: blush and lilac surfaces, a brighter berry accent, rounder shapes.
-     The visit brief stays sober paper because a clinician reads it. */
-  --bg: #fbf3f6;
+  /* Neutral chrome, the logo's magenta as the one accent. The visit brief stays sober paper
+     because a clinician reads it. */
+  --bg: #f7f5f6;
   --card: #ffffff;
-  --raised: #f7ecf1;
-  --paper: #fffefb;
-  --line: rgba(84, 30, 60, .09);
-  --line-strong: rgba(84, 30, 60, .17);
-  --text: #2a1a24;
-  --text-2: #5d4855;
-  --text-3: #75606c;
-  --accent: #b0306a;
-  --accent-hover: #93255a;
-  --accent-ink: #9a2860;
-  --accent-soft: #fbe6ef;
-  --lilac: #8a6fd8;
-  --lilac-soft: #efeafd;
+  --raised: #f2eef0;
+  --paper: #fffefc;
+  --line: rgba(38, 26, 34, .09);
+  --line-strong: rgba(38, 26, 34, .16);
+  --text: #261a22;
+  --text-2: #5a4b54;
+  --text-3: #73646d;
+  /* From the logo: magenta for action, plum for hover and accent text */
+  --accent: #b30b5c;
+  --accent-hover: #790957;
+  --accent-ink: #8c0d55;
+  --accent-soft: #f8e7ef;
   --danger: #a3262d;
   --danger-soft: #fdecec;
-  --radius: 20px;
+  --radius: 16px;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -56,9 +55,7 @@
 
   font: 400 15px/1.47 var(--sans);
   color: var(--text);
-  background: var(--bg) radial-gradient(1200px 520px at 85% -10%, #f3e3fb 0%, transparent 60%) no-repeat fixed,
-              var(--bg) radial-gradient(900px 480px at -10% 0%, #fde3ec 0%, transparent 60%) no-repeat fixed;
-  background-color: var(--bg);
+  background: var(--bg);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }

@@ -146,54 +146,72 @@
   .detail-actions { margin-left: auto; }
 }
 
-/* ---------- Friendlier pass ---------- */
-.site-header { background: rgba(255, 255, 255, .78); backdrop-filter: saturate(1.2) blur(10px); position: sticky; top: 0; z-index: 2; }
-.brand { font-size: 24px; }
-.demo-label > span { background: var(--lilac); }
-.quick-exit { white-space: nowrap; background: var(--text); color: #fff; border-radius: 999px; min-height: 36px; padding-inline: 14px; }
+/* ---------- Brand layer ----------
+   Direction: candid, warm, on her side. World: the paper you bring into a clinic room, in the
+   logo's magenta and plum. Moments: the words-to-clinical-language card and the paper brief.
+   Signature: mono receipt tags that name the source. Chrome stays neutral and quiet. */
+.site-header { position: sticky; top: 0; z-index: 2; }
+.brand { display: inline-flex; align-items: center; gap: 0; font-size: 22px; }
+.brand-mark { display: block; width: 32px; height: 32px; margin-right: 10px; border-radius: 8px; }
+.demo-label > span { background: var(--accent); }
+.site-header .reset-button, .quick-exit { min-height: 36px; }
+.quick-exit { white-space: nowrap; background: var(--text); color: #fff; }
 .quick-exit:hover { background: #000; }
-.site-header .reset-button, .site-header .quick-exit { border-radius: 999px; min-height: 36px; }
 .site-header .reset-button + .quick-exit { margin-left: 0; }
 
-.card, .home-hero { border-radius: var(--radius); border-color: transparent; box-shadow: 0 1px 2px rgba(84, 30, 60, .04), 0 8px 24px rgba(84, 30, 60, .05); }
-.button { border-radius: 999px; }
-.primary { box-shadow: 0 4px 12px rgba(176, 48, 106, .22); }
-.icon-button { border-radius: 999px; }
-textarea, input, select { border-radius: 12px; }
-.note-field textarea { border-radius: 16px; background: #fffafc; }
-
-.nav-button { border-radius: 999px; min-height: 40px; padding-inline: 14px; }
-.nav-button.active { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); box-shadow: none; }
-.nav-button.active svg { color: var(--accent); }
-.nav-button:hover:not(.active) { background: rgba(255, 255, 255, .7); }
-
+.card, .home-hero { border-radius: var(--radius); box-shadow: 0 1px 2px rgba(38, 26, 34, .04); }
 .workspace-title h1 { font-weight: 500; }
+.button svg, .nav-button svg { width: 16px; height: 16px; }
+.nav-button svg { width: 18px; height: 18px; }
+.icon-button svg { width: 16px; height: 16px; }
 
-/* Home hero: the cycle ring is the one bright moment */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px; margin-bottom: 24px; padding: 24px 32px; background: linear-gradient(135deg, #fff 0%, #fff7fa 55%, #f6f0ff 100%); }
-.home-copy h2 { font: 500 26px/1.2 var(--serif); letter-spacing: -.01em; max-width: 34ch; text-wrap: balance; }
-.home-copy > p { margin-top: 8px; max-width: 56ch; color: var(--text-2); }
-.home-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.home-stats button:not(.button) { display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--text-2); font-size: 13px; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
-.home-stats button:not(.button):hover { border-color: var(--accent); background: #fff; }
-.home-stats strong { color: var(--accent-ink); font: 600 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+/* Home: text on the left, the translation card as the moment on the right */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px; margin-bottom: 24px; padding: 32px; background: var(--card); border: 1px solid var(--line); }
+.home-copy h2 { font: 500 28px/1.2 var(--serif); letter-spacing: -.01em; max-width: 24ch; text-wrap: balance; }
+.home-copy > p { margin-top: 12px; max-width: 52ch; color: var(--text-2); }
+.home-stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; }
+.home-stats button:not(.button) { display: inline-flex; align-items: baseline; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: 13px; transition: color 150ms var(--ease); }
+.home-stats button:not(.button):hover { color: var(--text); }
+.home-stats strong { color: var(--text); font: 500 15px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.home-start { gap: 8px; }
+.hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 0; border: 0; background: none; color: var(--accent-ink); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(179, 11, 92, .35); }
+.hero-link:hover { text-decoration-color: currentColor; }
 
+/* Translation: her words → how a clinician reads them */
+.translation { min-width: 0; padding: 8px 20px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(38, 26, 34, .04), 0 12px 32px rgba(38, 26, 34, .06); }
+.translation-head { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.2fr); gap: 16px; padding: 12px 0 8px; color: var(--text-3); font: 400 11px/16px var(--mono); }
+.translation-head span:last-child { grid-column: 3; }
+.translation ul { margin: 0; padding: 0; list-style: none; }
+.translation li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.2fr); align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.translation-said { color: var(--text-2); font: 400 16px/1.35 var(--serif); overflow-wrap: anywhere; }
+.translation-arrow { color: var(--text-3); }
+.translation-reads { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.translation-reads strong { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.translation-reads strong::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--kind); transform: translateY(-1px); }
+.translation-more { padding: 8px 0 12px; border-top: 1px solid var(--line); color: var(--text-3); font: 400 12px/16px var(--mono); }
+
+.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 12px 12px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text); font-size: 14px; }
+.example-banner .button { flex: none; min-height: 36px; }
+
+/* Cycle ring (Trends) */
 .cycle-ring { margin: 0; display: grid; justify-items: center; gap: 8px; }
 .ring-frame { position: relative; }
 .cycle-ring svg { display: block; overflow: visible; }
 .ring-track, .ring-day { fill: none; stroke-width: 12; stroke-linecap: butt; }
-.ring-track { stroke: #f2e9ee; }
-.ring-mark { fill: var(--text-3); font: 500 10px/1 var(--mono); }
+.ring-track { stroke: #efe9ec; }
+.ring-mark { fill: var(--text-3); font: 400 10px/1 var(--mono); }
 .ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
-.ring-center span { color: var(--text-3); font-size: 11px; line-height: 14px; }
+.ring-center span { color: var(--text-3); font-size: 11px; line-height: 16px; }
 .ring-center strong { font: 500 24px/1.1 var(--serif); color: var(--text); }
-.ring-key { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 11px; }
+.ring-key { display: flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 11px; }
 .ring-key i { display: block; width: 48px; height: 6px; border-radius: 3px; }
+.ring-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.ring-card p { margin-top: 4px; color: var(--text-2); font-size: 14px; max-width: 56ch; }
 
-/* Symptom colours */
-[data-kind] { --kind: var(--accent); }
+/* Symptom categories: a small dot, never a stripe */
+[data-kind] { --kind: var(--text-3); }
 [data-kind="pain"], [data-kind="pain-impact"] { --kind: var(--k-pain); }
-[data-kind="timing"] { --kind: var(--k-timing); }
+[data-kind="timing"], [data-kind="cysts"] { --kind: var(--k-timing); }
 [data-kind="bleeding"], [data-kind="heavy"] { --kind: var(--k-bleeding); }
 [data-kind="bowel"] { --kind: var(--k-bowel); }
 [data-kind="bladder"] { --kind: var(--k-bladder); }
@@ -202,92 +220,62 @@ textarea, input, select { border-radius: 12px; }
 [data-kind="impact"] { --kind: var(--k-impact); }
 [data-kind="cycle"] { --kind: var(--k-cycle); }
 [data-kind="androgen"] { --kind: var(--k-androgen); }
-[data-kind="cysts"] { --kind: var(--k-timing); }
-.detail-row .detail-content strong { display: inline-flex; align-items: center; gap: 8px; }
-.detail-row .detail-content strong::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--kind); flex: none; }
-.pattern[data-kind] { border-left: 4px solid var(--kind); }
-.confirm-button { border-radius: 999px; }
+.detail-row .detail-content strong, .pattern[data-kind] > h3 { display: inline-flex; align-items: baseline; gap: 8px; }
+.detail-row .detail-content strong::before, .pattern[data-kind] > h3::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--kind); transform: translateY(-1px); }
 
-/* Tap-to-pick chips */
-.chip-fields { display: grid; gap: 12px; margin-top: 16px; }
+/* Tap-to-pick chips: the one place a full pill fits */
+.chip-fields { display: grid; gap: 16px; margin-top: 16px; }
 .chips { margin: 0; padding: 0; border: 0; min-width: 0; }
-.chips legend { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { position: relative; display: inline-flex; align-items: center; min-height: 36px; min-width: 40px; justify-content: center; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--text-2); font-size: 14px; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
-.chip:hover { border-color: var(--accent); color: var(--text); }
+.chips legend { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--card); color: var(--text-2); font-size: 14px; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
+.chip:hover { border-color: rgba(38, 26, 34, .32); color: var(--text); }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; min-height: 0; cursor: pointer; }
 .chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
 .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-@media (max-width: 640px) {
-  .home-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 20px; gap: 16px; }
-  .home-copy h2 { font-size: 22px; margin-inline: auto; }
-  .home-stats { justify-content: center; }
-  .quick-exit { padding-inline: 12px; margin-left: auto; }
-  .site-header .reset-button { display: none; }
-}
-@media print { .home-hero, .quick-exit { display: none !important; } }
-.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 12px 12px 20px; border-radius: 16px; background: var(--lilac-soft); color: var(--text); font-size: 14px; }
-.example-banner .button { flex: none; min-height: 36px; }
-.home-start .button { min-height: 40px; }
-@media (max-width: 640px) { .example-banner { flex-direction: column; align-items: stretch; text-align: left; } }
-
-/* Translation: her words → how a clinician reads them */
-.translation { min-width: 0; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, .85); border: 1px solid var(--line); }
-.translation-head { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.2fr); gap: 12px; padding: 0 4px 8px; color: var(--text-3); font: 400 11px/16px var(--mono); }
-.translation-head span:last-child { grid-column: 3; }
-.translation ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.translation li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.2fr); align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #fff; border-left: 4px solid var(--kind); box-shadow: 0 1px 2px rgba(84, 30, 60, .05); }
-.translation-said { color: var(--text-2); font: 400 15px/1.35 var(--serif); overflow-wrap: anywhere; }
-.translation-arrow { color: var(--text-3); }
-.translation-reads { display: grid; gap: 6px; justify-items: start; min-width: 0; }
-.translation-reads strong { font-size: 14px; font-weight: 500; line-height: 1.3; }
-.translation-reads .research-source { font-size: 10.5px; }
-.translation-more { margin-top: 8px; color: var(--text-3); font-size: 12px; }
-.hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 0; border: 0; background: none; color: var(--accent-ink); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(176, 48, 106, .35); }
-.hero-link:hover { text-decoration-color: currentColor; }
-
 /* When they say… */
 .dismissal-intro p { color: var(--text-2); max-width: 70ch; }
 .dismissal-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.dismissal { border-left: 4px solid var(--kind, var(--lilac)); }
-.dismissal-said { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
+.dismissal-said { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 8px; }
 .dismissal-said h2 { font: 500 24px/1.2 var(--serif); }
-.dismissal-match { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 500; }
+.dismissal-match { color: var(--accent-ink); font: 400 12px/16px var(--mono); }
 .dismissal > p { color: var(--text-2); max-width: 72ch; }
-.dismissal-ask { display: grid; gap: 4px; margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--raised); }
+.dismissal-ask { display: grid; gap: 4px; margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--raised); }
 .dismissal-ask span { color: var(--text-3); font: 400 11px/16px var(--mono); }
 .dismissal-ask q { font-weight: 500; }
-.dismissal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.dismissal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
 .dismissal-foot .research-links { margin: 0; }
 
-.ring-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
-.ring-card p { margin-top: 4px; color: var(--text-2); font-size: 14px; max-width: 56ch; }
-
-@media (max-width: 1100px) { .home-hero { grid-template-columns: 1fr; } }
-@media (max-width: 640px) {
-  .translation li, .translation-head { grid-template-columns: 1fr; gap: 6px; }
-  .translation-head { display: none; }
-  .translation-arrow { transform: rotate(90deg); }
-  .ring-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .home-copy { text-align: center; }
-}
-
 /* Visits */
-.visit-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.visit-stats div { display: grid; gap: 2px; padding: 12px 16px; border-radius: 12px; background: var(--raised); }
-.visit-stats strong { font: 500 28px/1 var(--serif); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.visit-stats { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.visit-stats div { display: grid; gap: 4px; }
+.visit-stats strong { font: 500 32px/1 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
 .visit-stats span { color: var(--text-2); font-size: 13px; }
-.visit-callout { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--lilac-soft); }
+.visit-callout { margin-top: 20px; padding: 16px; border-radius: 8px; background: var(--raised); }
 .visit-callout p { color: var(--text); font-size: 14px; }
 .visit-timeline { margin: 16px 0 0; padding: 0; list-style: none; }
 .visit-timeline li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.visit-main { min-width: 0; display: grid; gap: 6px; }
-.visit-main strong { font-size: 14px; font-weight: 500; }
+.visit-main { min-width: 0; display: grid; gap: 8px; }
+.visit-main strong { font: 500 13px/20px var(--mono); font-variant-numeric: tabular-nums; }
 .visit-said { color: var(--text-2); font: 400 15px/1.35 var(--serif); }
-.visit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.visit-tag { padding: 2px 10px; border-radius: 999px; background: var(--raised); color: var(--text-2); font-size: 12px; }
-.visit-tag.heard { background: var(--accent-soft); color: var(--accent-ink); }
-.visit-tag.outcome.bad { background: #fdecea; color: #9a2f22; }
+.visit-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.visit-tag { padding: 2px 8px; border-radius: 4px; background: var(--raised); color: var(--text-2); font-size: 12px; line-height: 20px; }
+.visit-tag.heard { color: var(--accent-ink); }
+.visit-tag.outcome.bad { color: var(--danger); }
 .visit-next { color: var(--text-3); font-size: 13px; }
-@media (max-width: 640px) { .visit-stats { grid-template-columns: 1fr; } }
+
+@media (max-width: 1100px) { .home-hero { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .home-hero { padding: 20px; gap: 20px; }
+  .home-copy h2 { font-size: 22px; }
+  .quick-exit { padding-inline: 12px; margin-left: auto; }
+  .site-header .reset-button { display: none; }
+  .example-banner { flex-direction: column; align-items: stretch; }
+  .translation { padding: 4px 16px; }
+  .translation li, .translation-head { grid-template-columns: 1fr; gap: 8px; }
+  .translation-head { display: none; }
+  .translation-arrow { transform: rotate(90deg); }
+  .ring-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+@media print { .home-hero, .quick-exit, .example-banner { display: none !important; } }

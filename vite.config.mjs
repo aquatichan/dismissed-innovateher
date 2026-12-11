@@ -27,7 +27,7 @@ export default defineConfig({
       const version = assets.find(name => /index-.*\.js$/.test(name)) ?? assets.join('|');
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: `
 const cacheName = 'dismissed-app-' + ${JSON.stringify(version)};
-const shell = ${JSON.stringify(['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', ...assets.map(name => './' + name)])};
+const shell = ${JSON.stringify(['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', ...assets.map(name => './' + name)])};
 const ocr = new Set(${JSON.stringify(Object.keys(ocrFiles).map(name => name.slice(1)))});
 const root = new URL('./', self.location.href);
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell))));

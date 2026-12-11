@@ -23,6 +23,7 @@ import { blankDraft, buildQuestions, downloadFile, exampleDraft, readDraft, read
 import { requestExtraction } from './extraction/client';
 import type { ExtractionMode, ExtractionResult, ExtractionSuggestion } from './extraction/index';
 import { detailLimit, exampleDiary, noteLimit, questionLimit, symptomKinds, type Detail, type SymptomKind } from './model';
+import logoMark from './logo-mark.png';
 import './styles.css';
 import './workspace.css';
 import './partner/partner.css';
@@ -243,7 +244,7 @@ function App() {
     <header className="site-header">
       <div className="shell header-inner">
         <button className="brand" type="button" aria-label="Dismissed home" onClick={() => navigate('note', false)}>
-          <span className="brand-icon"><MessageSquareQuote size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+          <img className="brand-mark" src={logoMark} alt="" width={32} height={32} />
           Dismissed<span className="brand-period" aria-hidden="true">.</span>
         </button>
         <span className="demo-label"><span aria-hidden="true" /> {example ? 'Example' : remember ? 'Saved on this device' : 'Not saved'}</span>
