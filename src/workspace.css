@@ -174,17 +174,21 @@ textarea, input, select { border-radius: 12px; }
 .home-copy h2 { font: 500 26px/1.2 var(--serif); letter-spacing: -.01em; max-width: 34ch; text-wrap: balance; }
 .home-copy > p { margin-top: 8px; max-width: 56ch; color: var(--text-2); }
 .home-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.home-stats button { display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--text-2); font-size: 13px; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
-.home-stats button:hover { border-color: var(--accent); background: #fff; }
+.home-stats button:not(.button) { display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--text-2); font-size: 13px; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
+.home-stats button:not(.button):hover { border-color: var(--accent); background: #fff; }
 .home-stats strong { color: var(--accent-ink); font: 600 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
 
-.cycle-ring { position: relative; margin: 0; width: 168px; height: 168px; }
-.cycle-ring svg { display: block; }
-.ring-track, .ring-day { fill: none; stroke-width: 14; stroke-linecap: round; }
-.ring-track { stroke: #f1e6ec; }
+.cycle-ring { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.ring-frame { position: relative; }
+.cycle-ring svg { display: block; overflow: visible; }
+.ring-track, .ring-day { fill: none; stroke-width: 12; stroke-linecap: butt; }
+.ring-track { stroke: #f2e9ee; }
+.ring-mark { fill: var(--text-3); font: 500 10px/1 var(--mono); }
 .ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
 .ring-center span { color: var(--text-3); font-size: 11px; line-height: 14px; }
-.ring-center strong { font: 500 26px/1.05 var(--serif); color: var(--text); }
+.ring-center strong { font: 500 24px/1.1 var(--serif); color: var(--text); }
+.ring-key { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 11px; }
+.ring-key i { display: block; width: 48px; height: 6px; border-radius: 3px; }
 
 /* Symptom colours */
 [data-kind] { --kind: var(--accent); }
@@ -223,3 +227,7 @@ textarea, input, select { border-radius: 12px; }
   .site-header .reset-button { display: none; }
 }
 @media print { .home-hero, .quick-exit { display: none !important; } }
+.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 12px 12px 20px; border-radius: 16px; background: var(--lilac-soft); color: var(--text); font-size: 14px; }
+.example-banner .button { flex: none; min-height: 36px; }
+.home-start .button { min-height: 40px; }
+@media (max-width: 640px) { .example-banner { flex-direction: column; align-items: stretch; text-align: left; } }

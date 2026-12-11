@@ -13,6 +13,15 @@ export type Draft = {
 };
 
 export const draftKey = 'dismissed.demo.v2';
+const saveOffKey = 'dismissed.save-off';
+
+// Saving to this browser is on unless the person turned it off.
+export function readSavePreference() {
+  try { return localStorage.getItem(saveOffKey) !== '1'; } catch { return false; }
+}
+export function writeSavePreference(on: boolean) {
+  try { on ? localStorage.removeItem(saveOffKey) : localStorage.setItem(saveOffKey, '1'); return true; } catch { return false; }
+}
 export const exampleDraft: Draft = {
   note: 'It feels like a deep ache below my belly button. It eases as soon as my period finishes. I keep soaking right through a pad. It feels like burning every time I pass urine. I left soccer training early. Maybe I missed school?',
   concern: 'Recurring pelvic pain and changes during my period.',

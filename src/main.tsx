@@ -18,7 +18,7 @@ import { ClinicianPortal } from './partner/ClinicianPortal';
 import { Instruments } from './partner/Instruments';
 import { ValidationReview } from './partner/ValidationReview';
 import { parseKeys } from './partner/crypto';
-import { blankDraft, buildQuestions, downloadFile, exampleDraft, readDraft, writeDraft, type Draft } from './data';
+import { blankDraft, buildQuestions, downloadFile, exampleDraft, readDraft, readSavePreference, writeDraft, writeSavePreference, type Draft } from './data';
 import { requestExtraction } from './extraction/client';
 import type { ExtractionMode, ExtractionResult, ExtractionSuggestion } from './extraction/index';
 import { detailLimit, exampleDiary, noteLimit, questionLimit, symptomKinds, type Detail, type SymptomKind } from './model';
@@ -35,7 +35,7 @@ const screens = [
   { id: 'brief', label: 'Visit brief', description: 'Choose what to bring to your appointment', Icon: FileText },
   { id: 'lab', label: 'Model lab', description: 'Inspect the extractor, rerun the benchmark and try its mistakes', Icon: FlaskConical },
   { id: 'evidence', label: 'Evidence', description: 'Read the guidelines, published findings and offline research', Icon: ScanText },
-  { id: 'data', label: 'Data controls', description: 'Manage this browser’s copy of your fictional demo data', Icon: Database },
+  { id: 'data', label: 'Your data', description: 'Everything stays on this device. Choose what is saved, export it or delete it', Icon: Database },
   { id: 'sync', label: 'Secure sync', description: 'Move your encrypted draft between devices and share a read-only visit brief', Icon: Cloud },
   { id: 'instruments', label: 'Questionnaires', description: 'Find official sources and open authorized electronic forms locally', Icon: ClipboardCheck },
   { id: 'review', label: 'Clinical review', description: 'Compare fictional visit materials using the clinician review protocol', Icon: FileText },
@@ -65,9 +65,10 @@ function App() {
   const [visited, setVisited] = useState<Screen[]>([]);
   const [draftEpoch, setDraftEpoch] = useState(0);
   const [savedDraft] = useState(readDraft);
-  const [draft, setDraft] = useState<Draft>(savedDraft ?? exampleDraft);
+  const [draft, setDraft] = useState<Draft>(savedDraft ?? blankDraft);
+  const [example, setExample] = useState(false);
   const { note, concern, details, questions, diary, answers, prep } = draft;
-  const [remember, setRemember] = useState(Boolean(savedDraft));
+  const [remember, setRemember] = useState(readSavePreference);
   const [storageMessage, setStorageMessage] = useState('');
   const [simple, setSimple] = useState(false);
   const [reminder, setReminder] = useState(false);
@@ -83,8 +84,10 @@ function App() {
   const reviewHeading = useRef<HTMLHeadingElement>(null);
   const resetDialog = useRef<HTMLDialogElement>(null);
   const intent = useRef<'blank' | 'example'>('blank');
+  const [resetIntent, setResetIntent] = useState<'blank' | 'example'>('blank');
   const generation = useRef(0);
   const activeScreen = screens.find(item => item.id === screen) ?? screens[0];
+  const isEmpty = !note.trim() && !details.length && !diary.length && !Object.values(answers).some(value => value.trim());
   const showBrief = ['note', 'history', 'diary', 'trends', 'patterns', 'brief'].includes(screen);
 
   function setField<K extends keyof Draft>(key: K, value: Draft[K]) {
@@ -104,8 +107,8 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (remember && !writeDraft(draft)) setStorageMessage('This browser is blocking local storage. Your draft stays in this tab.');
-  }, [draft, remember]);
+    if (remember && !example && !writeDraft(draft)) setStorageMessage('This browser is blocking local storage. Your draft stays in this tab.');
+  }, [draft, remember, example]);
 
   function navigate(next: Screen, scroll = true) {
     setScreen(next);
@@ -168,11 +171,10 @@ function App() {
     reviewHeading.current?.focus();
   }
 
-  function resetDraft() {
+  function replaceDraft(next: Draft) {
     generation.current++;
     setDraftEpoch(current => current + 1);
-    const loadExample = intent.current === 'example';
-    setDraft(loadExample ? exampleDraft : blankDraft);
+    setDraft(next);
     setSuggestions([]);
     setAnalysis(null);
     setOptions(initialBriefOptions);
@@ -180,10 +182,36 @@ function App() {
     setEditor(null);
     setStatus('');
     setNoteChanged(false);
-    if (!loadExample) {
-      setRemember(false);
-      setStorageMessage(writeDraft(null) ? '' : 'This browser blocked local deletion.');
-    }
+  }
+
+  // The example never overwrites what is saved; leaving it brings the saved draft back.
+  function enterExample() {
+    replaceDraft(exampleDraft);
+    setExample(true);
+    setScreen('note');
+    resetDialog.current?.close();
+  }
+
+  function leaveExample() {
+    replaceDraft((remember && readDraft()) || blankDraft);
+    setExample(false);
+    setScreen('note');
+  }
+
+  function resetDraft() {
+    if (intent.current === 'example') { enterExample(); return; }
+    generation.current++;
+    setDraftEpoch(current => current + 1);
+    setExample(false);
+    setDraft(blankDraft);
+    setSuggestions([]);
+    setAnalysis(null);
+    setOptions(initialBriefOptions);
+    setProcessing(false);
+    setEditor(null);
+    setStatus('');
+    setNoteChanged(false);
+    setStorageMessage(writeDraft(null) ? '' : 'This browser blocked local deletion.');
     setScreen('note');
     resetDialog.current?.close();
     requestAnimationFrame(() => document.getElementById('note')?.focus());
@@ -191,6 +219,9 @@ function App() {
 
   function confirmReset(next: 'blank' | 'example') {
     intent.current = next;
+    setResetIntent(next);
+    // Nothing is lost when the draft is already saved, so the example opens straight away.
+    if (next === 'example' && (example || remember || isEmpty)) { enterExample(); return; }
     resetDialog.current?.showModal();
   }
 
@@ -212,10 +243,12 @@ function App() {
           <span className="brand-icon"><MessageSquareQuote size={21} strokeWidth={1.8} aria-hidden="true" /></span>
           Dismissed<span className="brand-period" aria-hidden="true">.</span>
         </button>
-        <span className="demo-label"><span aria-hidden="true" /> Fictional demo</span>
-        <button className="button reset-button" type="button" onClick={() => confirmReset('blank')}>
+        <span className="demo-label"><span aria-hidden="true" /> {example ? 'Example' : remember ? 'Saved on this device' : 'Not saved'}</span>
+        {example ? <button className="button reset-button" type="button" onClick={leaveExample}>
+          <RotateCcw size={15} aria-hidden="true" /> Leave example
+        </button> : <button className="button reset-button" type="button" onClick={() => confirmReset('blank')}>
           <RotateCcw size={15} aria-hidden="true" /> Start fresh
-        </button>
+        </button>}
         <button className="button quick-exit" type="button" title="Leave quickly (Esc twice)" onClick={quickExit}>
           <LogOut size={15} aria-hidden="true" /> Quick exit
         </button>
@@ -231,7 +264,7 @@ function App() {
             </button>
           )}
         </nav>
-        <p className="privacy-rail"><LockKeyhole size={15} /> {remember ? 'Saving to this browser' : 'This tab only'}</p>
+        <p className="privacy-rail"><LockKeyhole size={15} /> {example ? 'Example, not saved' : remember ? 'Private, saved on this device' : 'Private, this tab only'}</p>
       </div>
 
       <div className="app-content" id="workspace" ref={workspace} tabIndex={-1}>
@@ -239,16 +272,23 @@ function App() {
         <div><h1>{activeScreen.label}</h1><p>{activeScreen.description}</p></div>
         {screen === 'note' && <button className="button title-cta" type="button" onClick={() => navigate('lab')}><FlaskConical size={18} /> Model lab <ArrowRight size={16} /></button>}
       </header>
+      {example && <div className="example-banner" role="status">
+        <p><strong>You’re looking at an example.</strong> These are made-up notes from a 16-year-old. Nothing you change here is saved.</p>
+        <button type="button" className="button primary" onClick={leaveExample}>Back to my own</button>
+      </div>}
       {screen === 'note' && !simple && <section className="home-hero" aria-label="Your record so far">
         <CycleRing points={chartPoints(diary)} />
         <div className="home-copy">
           <h2>Your pain is real, and it’s worth writing down</h2>
           <p>Write what happened in your own words. Dismissed turns it into a one-page brief you can hand to a doctor, nurse or school nurse.</p>
-          <div className="home-stats">
+          {isEmpty && !example ? <div className="home-stats home-start">
+            <button type="button" className="button primary" onClick={() => document.getElementById('note')?.focus()}>Write your first note</button>
+            <button type="button" className="button quiet" onClick={() => confirmReset('example')}>See an example first</button>
+          </div> : <div className="home-stats">
             <button type="button" onClick={() => navigate('diary')}><strong>{diary.length}</strong> days logged</button>
             <button type="button" onClick={() => navigate('history')}><strong>{answeredCount(answers)}/{historyItems.length}</strong> history prompts</button>
             <button type="button" onClick={() => navigate('brief')}><strong>{details.length}</strong> confirmed details</button>
-          </div>
+          </div>}
         </div>
       </section>}
       {reminder && screen === 'diary' && !diary.some(entry => entry.date === today()) && <p className="daily-reminder">Diary reminder · If you noticed something today, add a dated entry.</p>}
@@ -366,20 +406,20 @@ function App() {
             setNoteChanged(Boolean(next.note.trim()));
           }} /></div>}
           {screen === 'data' && <section className="card data-panel">
-            <div className="card-heading"><div><h2>This device</h2><p>Only use fictional notes in this prototype.</p></div></div>
+            <div className="card-heading"><div><h2>This device</h2><p>Your notes, diary and brief are stored only in this browser. Dismissed has no account and sends nothing to a server.</p></div></div>
             <label className="check-option"><input type="checkbox" checked={remember} onChange={event => {
               const checked = event.target.checked;
-              if (!writeDraft(checked ? draft : null)) { setStorageMessage('The browser blocked that storage change.'); return; }
+              if (!writeDraft(checked && !example ? draft : null) || !writeSavePreference(checked)) { setStorageMessage('The browser blocked that storage change.'); return; }
               setRemember(checked);
-              setStorageMessage(checked ? 'This demo will resume in this browser.' : 'The saved copy has been cleared.');
+              setStorageMessage(checked ? 'Your draft will be here next time you open Dismissed in this browser.' : 'The saved copy has been deleted. Your draft now lasts until you close this tab.');
             }} /> Save and resume on this browser</label>
             <label className="check-option"><input type="checkbox" checked={simple} onChange={event => setSimple(event.target.checked)} /> Plain-language mode</label>
             <label className="check-option"><input type="checkbox" checked={reminder} onChange={event => setReminder(event.target.checked)} /> Show a daily reminder when I open Diary</label>
-            <p className="research-note">A saved draft is readable by people with access to this browser profile. Use this tab only on a shared device.</p>
+            <p className="research-note">Anyone who can open this browser profile can open a saved draft. On a shared or checked device, turn saving off and use Quick exit (or press Esc twice) to leave fast. Dictation, if you choose your browser’s service, is the one thing that leaves the device.</p>
             <div className="action-row">
-              <button className="button primary" type="button" onClick={() => downloadFile(new Blob([JSON.stringify({ ...draft, fictional: true, schemaVersion: 2 }, null, 2)], { type: 'application/json' }), 'dismissed-demo-data.json')}>Export demo data</button>
-              <button className="button quiet" type="button" onClick={() => confirmReset('blank')}>Delete draft</button>
-              <button className="button quiet" type="button" onClick={() => confirmReset('example')}>Reload fictional example</button>
+              <button className="button primary" type="button" onClick={() => downloadFile(new Blob([JSON.stringify({ ...draft, schemaVersion: 2 }, null, 2)], { type: 'application/json' }), 'dismissed-data.json')}>Export my data</button>
+              <button className="button quiet" type="button" onClick={() => confirmReset('blank')}>Delete everything</button>
+              <button className="button quiet" type="button" onClick={() => confirmReset('example')}>Explore an example</button>
             </div>
             <p className="status" role="status">{storageMessage}</p>
           </section>}
@@ -429,15 +469,15 @@ function App() {
 
     <footer className="site-footer shell">
       <LockKeyhole size={15} aria-hidden="true" />
-      <p>Fictional demo for appointment preparation. {remember ? 'A copy is saved in this browser.' : 'Refresh to clear this session.'}</p>
+      <p>Appointment preparation, not a diagnosis. {example ? 'You are viewing an example.' : remember ? 'Saved only on this device.' : 'Not saved. Closing this tab clears it.'}</p>
     </footer>
 
     <dialog ref={resetDialog} className="reset-dialog" aria-labelledby="reset-title">
-      <h2 id="reset-title">Replace this draft?</h2>
-      <p>Your current note, diary and brief will be cleared.</p>
+      <h2 id="reset-title">{resetIntent === 'example' ? 'Open the example?' : 'Delete everything?'}</h2>
+      <p>{resetIntent === 'example' ? 'Saving is off, so your current draft will be lost when the example opens.' : 'Your note, diary, history answers and brief will be deleted from this device.'}</p>
       <div className="action-row">
         <button className="button quiet" type="button" autoFocus onClick={() => resetDialog.current?.close()}>Cancel</button>
-        <button className="button primary" type="button" onClick={resetDraft}>Replace draft</button>
+        <button className="button primary" type="button" onClick={resetDraft}>{resetIntent === 'example' ? 'Open example' : 'Delete'}</button>
       </div>
     </dialog>
   </>;

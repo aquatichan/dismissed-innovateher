@@ -86,7 +86,7 @@ export function Diary({ entries, onChange, onLoadExample }: Props) {
     <section className="card">
       <div className="card-heading">
         <div><h2>Diary timeline</h2><p>{entries.length ? entries.length + (entries.length === 1 ? ' day logged' : ' days logged') : 'Add a dated entry to start your timeline.'}</p></div>
-        {!entries.length && <button className="button quiet" type="button" onClick={() => { onLoadExample(); setStatus('Fictional diary added.'); }}>Load example entries</button>}
+        {!entries.length && <button className="button quiet" type="button" onClick={() => { onLoadExample(); setStatus('Example entries added.'); }}>Load example entries</button>}
       </div>
       {entries.length > 0 && <>
         <p className="timeline-note">Only logged dates are shown. Days between entries may have no observations.</p>

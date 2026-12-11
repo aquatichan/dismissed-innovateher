@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Dismissed | Appointment prep",
   "short_name": "Dismissed",
-  "description": "Organize a fictional symptom history for a clinic visit.",
+  "description": "Turn period and pelvic pain notes into a one-page visit brief.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

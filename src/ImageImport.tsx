@@ -12,7 +12,7 @@ export function ImageImport({ onText }: { onText: (text: string) => void }) {
     return () => { mounted.current = false; };
   }, []);
   return <>
-    <input className="visually-hidden" tabIndex={-1} aria-label="Upload fictional screenshot" ref={fileInput} type="file" accept="image/png,image/jpeg,image/webp" onChange={async event => {
+    <input className="visually-hidden" tabIndex={-1} aria-label="Upload a screenshot of your notes" ref={fileInput} type="file" accept="image/png,image/jpeg,image/webp" onChange={async event => {
       const file = event.target.files?.[0];
       event.target.value = '';
       if (!file) return;

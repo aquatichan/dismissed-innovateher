@@ -1,6 +1,6 @@
 # Dismissed
 
-Dismissed helps teens and young adults organize a recurring period or pelvic symptom history before an appointment. The live demo uses fictional records. It runs locally, with a guided history, dated diary, trends, and a patient-prepared PDF.
+Dismissed helps teens and young adults organize a recurring period or pelvic symptom history before an appointment. It opens empty and saves to the browser's local storage, with no account and nothing sent to a server. An example record (made-up notes from a 16-year-old) is one tap away and never overwrites your own. It runs locally, with a guided history, dated diary, trends, and a patient-prepared PDF.
 
 ## Run and verify
 
@@ -15,15 +15,15 @@ npm run build
 npm run preview
 ```
 
-The production build is in `dist/`. Use HTTPS or localhost for the service worker. The first online production visit primes offline access. OCR assets are cached on first use. Dictation requires a compatible browser and an on-device English language pack. A mobile browser with an available share sheet can share the generated PDF. The desktop fallback downloads the file.
+The production build is in `dist/`. Use HTTPS or localhost for the service worker. The first online production visit primes offline access. OCR assets are cached on first use. Dictation uses an on-device English pack where the browser offers one; otherwise the person can opt in to the browser's own speech service, which is labelled as leaving the device. A mobile browser with an available share sheet can share the generated PDF. The desktop fallback downloads the file.
 
 ## Try the judging path
 
-1. Open **Symptom note** and choose **Analyze note**. The seeded example includes paraphrases and an uncertain phrase.
+1. On **Symptom note**, choose **See an example first**, then **Analyze note**. The example includes paraphrases and an uncertain phrase.
 2. Confirm a suggestion. Edit another and expand **Held back for review** to inspect what the extractor abstained on.
-3. Open **Patterns** to see what the fictional record matches, with evidence, sources and the PMOS checklist.
+3. Open **Patterns** to see what the example record matches, with evidence, sources and the PMOS checklist.
 4. In **Model lab**, compare rules-only, model-only, and hybrid predictions. Open a mismatch or filter the cases by scenario.
-5. Open **Trends** for six months of fictional observations. In **Visit brief**, suggest questions, choose sections and dates, and download the one-page PDF.
+5. Open **Trends** for six months of example observations. In **Visit brief**, suggest questions, choose sections and dates, and download the one-page PDF.
 6. In **Evidence → Offline benchmark**, compare how clinical feature access and small subgroup sizes change the interpretation of model results.
 
 ## Text extraction

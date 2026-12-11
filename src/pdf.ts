@@ -26,8 +26,8 @@ export function createBriefPdf(sections: Section[], footer: string, chart: Chart
     rows = fitted(fontSize);
   }
 
-  document.setProperties({ title: 'Patient-prepared visit brief', creator: 'Dismissed demo' });
-  document.setTextColor('#6F666C').setFontSize(9).setFont('courier', 'normal').text('Dismissed · fictional demo', margin, 52);
+  document.setProperties({ title: 'Patient-prepared visit brief', creator: 'Dismissed' });
+  document.setTextColor('#6F666C').setFontSize(9).setFont('courier', 'normal').text('Dismissed · prepared by the patient', margin, 52);
   document.setTextColor('#231E28').setFontSize(29).setFont('times', 'bold').text('Patient-prepared visit brief', margin, 90);
   document.setFont('helvetica', 'normal').setFontSize(10).text('For discussion at your appointment', margin, 111);
 
