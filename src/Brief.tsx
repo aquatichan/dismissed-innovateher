@@ -5,26 +5,29 @@ import { answeredCount, historyItems, type HistoryAnswers } from './History';
 import { shortDate, symptomKinds, type Detail, type DiaryEntry } from './model';
 import { chartPoints, findPatterns, shortLimits, type ChartPoint } from './patternRules';
 import { PainChart } from './PainChart';
+import { visitBriefLines, type Visit } from './visitLog';
 
-export type BriefOptions = { details: boolean; diary: boolean; notes: boolean; patterns: boolean; chart: boolean; from: string; to: string };
-export const initialBriefOptions: BriefOptions = { details: true, diary: true, notes: false, patterns: true, chart: true, from: '', to: '' };
+export type BriefOptions = { visits: boolean; details: boolean; diary: boolean; notes: boolean; patterns: boolean; chart: boolean; from: string; to: string };
+export const initialBriefOptions: BriefOptions = { visits: true, details: true, diary: true, notes: false, patterns: true, chart: true, from: '', to: '' };
 export type BriefInput = {
   concern: string;
   details: Detail[];
   diary: DiaryEntry[];
   questions: string[];
   answers: HistoryAnswers;
+  visits?: Visit[];
   options: BriefOptions;
 };
 
-export function summarizeBrief({ concern, details, diary, questions, answers, options }: BriefInput) {
+export function summarizeBrief({ concern, details, diary, questions, answers, visits = [], options }: BriefInput) {
+  const visitLines = options.visits ? visitBriefLines(visits) : [];
   const entries = options.diary ? diary.filter(entry => (!options.from || entry.date >= options.from) && (!options.to || entry.date <= options.to)) : [];
   const reported = options.details ? symptomKinds.flatMap(({ id, label }) => {
     const detail = details.find(item => item.kind === id);
     return detail ? [{ label, value: detail.value }] : [];
   }) : [];
   const asked = questions.map(question => question.trim()).filter(Boolean);
-  const readiness = concern.trim() || reported.length || entries.length || asked.length || (options.details && answeredCount(answers));
+  const readiness = concern.trim() || visitLines.length || reported.length || entries.length || asked.length || (options.details && answeredCount(answers));
   const rated = entries.flatMap(entry => entry.pain === null ? [] : [entry.pain]);
   const impactDays = entries.filter(entry => entry.impact).length;
   const answered = (key: 'bowel' | 'bladder' | 'sex', label: string) => {
@@ -54,6 +57,7 @@ export function summarizeBrief({ concern, details, diary, questions, answers, op
   const chart: ChartPoint[] = options.diary && options.chart ? chartPoints(entries) : [];
   const sections = [
     { heading: 'Main concern', lines: concern.trim() ? [concern.trim()] : [] },
+    { heading: 'Previous visits', lines: visitLines },
     { heading: 'Patterns to discuss', lines: patternLines },
     { heading: 'Recalled symptoms and impact', lines: reported.map(item => item.label + ' · ' + item.value) },
     { heading: 'Guided history', lines: notableHistory },

@@ -14,16 +14,30 @@ export function createBriefPdf(sections: Section[], footer: string, chart: Chart
     return sections.map(section => ({ ...section, wrapped: section.lines.flatMap(line => {
       const text = document.splitTextToSize(line.replace(/\s+/g, ' '), width) as string[];
       return text.length ? text : [''];
-    }) }));
+    }), trimmed: false }));
   };
 
-  const chartHeight = chart.length > 1 ? 118 : 0;
-  // Compact long, bounded input while keeping a readable one-page handoff.
+  // Body runs from y=132 to the footer at 728 (section rule 15 + heading 15 + gap 3 = 33 each).
+  const budget = 728 - 132 - 8;
+  const measure = (rows: ReturnType<typeof fitted>, size: number, chartSpace: number) =>
+    rows.reduce((height, row) => height + 33 + row.wrapped.length * (size + 3), 0) + chartSpace;
+  let chartHeight = chart.length > 1 ? 118 : 0;
   let fontSize = 11;
   let rows = fitted(fontSize);
-  while (fontSize > 8 && rows.reduce((height, row) => height + 25 + row.wrapped.length * (fontSize + 3), 0) + chartHeight > 560) {
+  while (fontSize > 8 && measure(rows, fontSize, chartHeight) > budget) {
     fontSize--;
     rows = fitted(fontSize);
+  }
+  // Still too long at the smallest size: drop the chart, then trim the longest sections.
+  if (chartHeight && measure(rows, fontSize, chartHeight) > budget) {
+    const room = budget - measure(rows, fontSize, 0);
+    chartHeight = room >= 72 ? Math.floor(room) : 0;
+  }
+  while (measure(rows, fontSize, chartHeight) > budget) {
+    const longest = rows.reduce((best, row) => row.wrapped.length > best.wrapped.length ? row : best);
+    if (longest.wrapped.length <= 2) break;
+    longest.wrapped = [...longest.wrapped.slice(0, longest.wrapped.length - (longest.trimmed ? 2 : 1)), '… more in the app'];
+    longest.trimmed = true;
   }
 
   document.setProperties({ title: 'Patient-prepared visit brief', creator: 'Dismissed' });

@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AlertTriangle, LogOut, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
+import { AlertTriangle, LogOut, Stethoscope, ArrowRight, AudioLines, ListChecks, BookOpen, CalendarDays, ChartNoAxesCombined, Check, ClipboardCheck, Cloud, Database, FileText, FlaskConical, LockKeyhole, MessageSquareQuote, PenLine, Plus, RotateCcw, ScanText, X } from 'lucide-react';
 import { Brief, initialBriefOptions } from './Brief';
 import { Diary } from './Diary';
 import { History, answeredCount, historyItems } from './History';
@@ -12,6 +12,7 @@ import { LocalVoice } from './LocalVoice';
 import { ImageImport } from './ImageImport';
 import { Translation } from './Translation';
 import { WhenTheySay } from './WhenTheySay';
+import { Visits } from './Visits';
 import { ModelLab } from './ModelLab';
 import { SyncPanel } from './partner/SyncPanel';
 import { ClinicianPortal } from './partner/ClinicianPortal';
@@ -29,6 +30,7 @@ import './partner/partner.css';
 const screens = [
   { id: 'note', label: 'Symptom note', description: 'Turn your words into details you can check and edit', Icon: PenLine },
   { id: 'dismissals', label: 'When they say…', description: 'What to say when you’re told it’s normal, with what the guidance actually says', Icon: MessageSquareQuote },
+  { id: 'visits', label: 'Visits', description: 'What you were told and what was tried, so each appointment starts where the last one ended', Icon: Stethoscope },
   { id: 'history', label: 'Guided history', description: 'Fill in any details you want to talk through at your visit', Icon: BookOpen },
   { id: 'diary', label: 'Diary', description: 'Log a date and what you noticed', Icon: CalendarDays },
   { id: 'trends', label: 'Trends', description: 'See the patterns in the days you logged', Icon: ChartNoAxesCombined },
@@ -68,7 +70,7 @@ function App() {
   const [savedDraft] = useState(readDraft);
   const [draft, setDraft] = useState<Draft>(savedDraft ?? blankDraft);
   const [example, setExample] = useState(false);
-  const { note, concern, details, questions, diary, answers, prep } = draft;
+  const { note, concern, details, questions, diary, answers, prep, visits } = draft;
   const [remember, setRemember] = useState(readSavePreference);
   const [storageMessage, setStorageMessage] = useState('');
   const [simple, setSimple] = useState(false);
@@ -88,8 +90,8 @@ function App() {
   const [resetIntent, setResetIntent] = useState<'blank' | 'example'>('blank');
   const generation = useRef(0);
   const activeScreen = screens.find(item => item.id === screen) ?? screens[0];
-  const isEmpty = !note.trim() && !details.length && !diary.length && !Object.values(answers).some(value => value.trim());
-  const showBrief = ['note', 'dismissals', 'history', 'diary', 'trends', 'patterns', 'brief'].includes(screen);
+  const isEmpty = !note.trim() && !details.length && !diary.length && !visits.length && !Object.values(answers).some(value => value.trim());
+  const showBrief = ['note', 'dismissals', 'visits', 'history', 'diary', 'trends', 'patterns', 'brief'].includes(screen);
 
   function setField<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft(current => ({ ...current, [key]: value }));
@@ -391,6 +393,10 @@ function App() {
             const index = questions.findIndex(value => !value.trim());
             if (index >= 0) setQuestion(index, question);
           }} />}
+          {screen === 'visits' && <Visits visits={visits} questions={questions} onChange={value => setField('visits', value)} onNavigate={next => navigate(next)} onAsk={question => {
+            const index = questions.findIndex(value => !value.trim());
+            if (index >= 0) setQuestion(index, question);
+          }} />}
           {screen === 'history' && <History answers={answers} onAnswer={(key, value) => setDraft(current => ({ ...current, answers: { ...current.answers, [key]: value } }))} simple={simple} />}
           {screen === 'diary' && <Diary entries={diary} onChange={value => setField('diary', value)} onLoadExample={() => setField('diary', exampleDiary)} />}
           {screen === 'trends' && <Trends diary={diary} answers={answers} />}
@@ -453,6 +459,7 @@ function App() {
               <fieldset>
                 <legend>Include in your brief</legend>
                 <label className="check-option"><input type="checkbox" checked={options.details} onChange={event => setOptions({ ...options, details: event.target.checked })} /> Confirmed details and up to two guided-history answers</label>
+                <label className="check-option"><input type="checkbox" checked={options.visits} onChange={event => setOptions({ ...options, visits: event.target.checked })} /> Previous visits and what was tried</label>
                 <label className="check-option"><input type="checkbox" checked={options.patterns} onChange={event => setOptions({ ...options, patterns: event.target.checked })} /> Patterns to discuss, with their limits</label>
                 <label className="check-option"><input type="checkbox" checked={options.diary} onChange={event => setOptions({ ...options, diary: event.target.checked })} /> Diary summary</label>
                 {options.diary && <>
@@ -467,7 +474,7 @@ function App() {
             </div>
           </section><Prep checked={prep} onChange={value => setField('prep', value)} /></>}
         </div>
-        {showBrief && <Brief concern={concern} details={details} diary={diary} questions={questions} answers={answers} options={options}
+        {showBrief && <Brief concern={concern} details={details} diary={diary} questions={questions} answers={answers} visits={visits} options={options}
           onEdit={screen === 'brief' ? undefined : () => navigate('brief')} />}
       </div>
       </div>

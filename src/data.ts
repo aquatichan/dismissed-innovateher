@@ -1,6 +1,7 @@
 import { defaultQuestions, exampleDiary, symptomKinds, type Detail, type DiaryEntry } from './model';
 import type { HistoryAnswers } from './History';
 import { findPatterns } from './patternRules';
+import { exampleVisits, parseVisits, type Visit } from './visitLog';
 
 export type Draft = {
   note: string;
@@ -10,6 +11,7 @@ export type Draft = {
   diary: DiaryEntry[];
   answers: HistoryAnswers;
   prep: string[];
+  visits: Visit[];
 };
 
 export const draftKey = 'dismissed.demo.v2';
@@ -30,8 +32,9 @@ export const exampleDraft: Draft = {
   diary: exampleDiary,
   answers: { onset: 'Around two years ago', firstPeriod: '4', school: 'Left soccer practice early' },
   prep: [],
+  visits: exampleVisits,
 };
-export const blankDraft: Draft = { note: '', concern: '', details: [], questions: ['', '', ''], diary: [], answers: {}, prep: [] };
+export const blankDraft: Draft = { note: '', concern: '', details: [], questions: ['', '', ''], diary: [], answers: {}, prep: [], visits: [] };
 
 export function readDraft(): Draft | null {
   try {
@@ -59,6 +62,8 @@ export function parseDraft(input: unknown): Draft | null {
   if (!str(data.note, 700) || !str(data.concern, 180) ||
       !list(data.details, symptomKinds.length) || !list(data.questions, 3) || data.questions.length !== 3 ||
       !list(data.diary, 4000) || !obj(data.answers) || Array.isArray(data.answers) || !list(data.prep, 20)) return null;
+  const visits = parseVisits(data.visits);
+  if (!visits) return null;
   const details = data.details as Draft['details'];
   if (!details.every(detail => obj(detail) && symptomKinds.some(kind => kind.id === detail.kind) && str(detail.value, 120)) ||
       new Set(details.map(detail => detail.kind)).size !== details.length || !data.questions.every(q => str(q, 120))) return null;
@@ -74,7 +79,7 @@ export function parseDraft(input: unknown): Draft | null {
       !data.prep.every(item => str(item, 40))) return null;
   return {
     note: data.note!, concern: data.concern!, details, questions: data.questions as string[],
-    diary: [...diary].sort((left, right) => left.date.localeCompare(right.date)), answers: Object.fromEntries(answers), prep: data.prep as string[],
+    diary: [...diary].sort((left, right) => left.date.localeCompare(right.date)), answers: Object.fromEntries(answers), prep: data.prep as string[], visits,
   };
 }
 
