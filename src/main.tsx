@@ -245,7 +245,7 @@ function App() {
     <header className="site-header">
       <div className="shell header-inner">
         <button className="brand" type="button" aria-label="Dismissed home" onClick={() => navigate('note', false)}>
-          <img className="brand-mark" src={logoMark} alt="" width={32} height={32} />
+          <img className="brand-mark" src={logoMark} alt="" width={36} height={36} />
           Dismissed<span className="brand-period" aria-hidden="true">.</span>
         </button>
         <span className="demo-label"><span aria-hidden="true" /> {example ? 'Example' : remember ? 'Saved on this device' : 'Not saved'}</span>
