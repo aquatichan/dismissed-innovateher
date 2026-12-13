@@ -1,0 +1,59 @@
+nnoaham2012      2012 | Nnoaham | Developing symptom-based predictive models of endometriosis as a clini | 10.1016/j.fertnstert.2012.04.022
+nnoaham2011      2011 | Nnoaham | Impact of endometriosis on quality of life and work productivity: a mu | 10.1016/j.fertnstert.2011.05.090
+zondervan2020    2020 | Zondervan | Endometriosis | 10.1056/nejmra1810764
+becker2022       2022 | Becker | ESHRE guideline: endometriosis | 10.1093/hropen/hoac009
+hudelist2012     2012 | Hudelist | Diagnostic delay for endometriosis in Austria and Germany: causes and  | 10.1093/humrep/des316
+ballard2006      2006 | Ballard | What’s the delay? A qualitative study of women’s experiences of reachi | 10.1016/j.fertnstert.2006.04.054
+greene2009       2009 | Greene | Diagnostic experience among 4,334 women reporting surgically diagnosed | 10.1016/j.fertnstert.2007.11.020
+staal2016        2016 | Staal | Diagnostic Delay of Endometriosis in the Netherlands | 10.1159/000441911
+hoffmann2001     2001 | Hoffmann | The Girl Who Cried Pain: A Bias against Women in the Treatment of Pain | 10.1111/j.1748-720x.2001.tb00037.x
+samulowitz2018   2018 | Samulowitz | “Brave Men” and “Emotional Women”: A Theory-Guided Literature Review o | 10.1155/2018/6358624
+chen2008         2008 | Chen | Gender Disparity in Analgesic Treatment of Emergency Department Patien | 10.1111/j.1553-2712.2008.00100.x
+carel2014        2014 | Carel | Epistemic injustice in healthcare: a philosophial analysis | 10.1007/s11019-014-9560-2
+sebring2021      2021 | Sebring | Towards a sociological understanding of medical gaslighting in western | 10.1111/1467-9566.13367
+acog760          2018 | ? | ACOG Committee Opinion No. 760: Dysmenorrhea and Endometriosis in the  | 10.1097/aog.0000000000002978
+acog651          2015 | ? | Committee Opinion No. 651 | 10.1097/aog.0000000000001215
+agarwal2019      2019 | Agarwal | Clinical diagnosis of endometriosis: a call to action | 10.1016/j.ajog.2018.12.039
+horne2022        2022 | Horne | Pathophysiology, diagnosis, and management of endometriosis | 10.1136/bmj-2022-070750
+teede2023        2023 | Teede | Recommendations from the 2023 International Evidence-based Guideline f | 10.1016/j.fertnstert.2023.07.025
+pena2025         2025 | Peña | International evidence-based recommendations for polycystic ovary synd | 10.1186/s12916-025-03901-w
+teede2026        2026 | Teede | Polyendocrine metabolic ovarian syndrome, the new name for polycystic  | 10.1016/S0140-6736(26)00717-8
+gibsonhelm2017   2016 | Gibson-Helm | Delayed diagnosis and a lack of information associated with dissatisfa | 10.1210/jc.2016-2963
+rotterdam2004    2004 | ? | Revised 2003 consensus on diagnostic criteria and long-term health ris | 10.1093/humrep/deh098
+bozdag2016       2016 | Bozdag | The prevalence and phenotypic features of polycystic ovary syndrome: a | 10.1093/humrep/dew218
+ju2014           2014 | Ju | The Prevalence and Risk Factors of Dysmenorrhea | 10.1093/epirev/mxt009
+armour2021       2021 | Armour | Menstrual Health Literacy and Management Strategies in Young Women in  | 10.1016/j.jpag.2020.11.007
+wong2011         2011 | Wong | Attitudes towards dysmenorrhoea, impact and treatment seeking among ad | 10.1111/j.1440-1584.2011.01213.x
+epstein2017      2017 | Epstein | Examining Menstrual Tracking to Inform the Design of Personal Informat | 10.1145/3025453.3025635
+epstein2020      2020 | Epstein | Mapping and Taking Stock of the Personal Informatics Literature | 10.1145/3432231
+li2010           2010 | Li | A stage-based model of personal informatics systems | 10.1145/1753326.1753409
+chung2016        2016 | Chung | Boundary Negotiating Artifacts in Personal Informatics | 10.1145/2818048.2819926
+west2018         2018 | West | Common Barriers to the Use of Patient-Generated Data Across Clinical S | 10.1145/3173574.3174058
+shipp2020        2020 | Shipp | How private is your period?: A systematic analysis of menstrual app pr | 10.2478/popets-2020-0083
+mehrnezhad2021   2021 | Mehrnezhad | Caring for Intimate Data in Fertility Technologies | 10.1145/3411764.3445132
+kleppmann2019    2019 | Kleppmann | Local-first software: you own your data, in spite of the cloud | 10.1145/3359591.3359737
+levy2019         2019 | Levy | “A good little tool to get to know yourself a bit better”: a qualitati | 10.1186/s12889-019-7549-8
+matthews2017     2017 | Matthews | Stories from Survivors | 10.1145/3025453.3025875
+chapman2001      2001 | Chapman | A Simple Algorithm for Identifying Negated Findings and Diseases in Di | 10.1006/jbin.2001.1029
+harkema2009      2009 | Harkema | ConText: An algorithm for determining negation, experiencer, and tempo | 10.1016/j.jbi.2009.05.002
+savova2010       2010 | Savova | Mayo clinical Text Analysis and Knowledge Extraction System (cTAKES):  | 10.1136/jamia.2009.001560
+wu2014           2014 | Wu | Negation’s Not Solved: Generalizability Versus Optimizability in Clini | 10.1371/journal.pone.0112774
+zeng2006         2006 | Zeng | Exploring and Developing Consumer Health Vocabularies | 10.1197/jamia.m1761
+hendrickx2024    2024 | Hendrickx | Machine learning with a reject option: a survey | 10.1007/s10994-024-06534-x
+perez2023        2023 | Perez | Discovering Language Model Behaviors with Model-Written Evaluations | 10.18653/v1/2023.findings-acl.847
+panickssery2024  2024 | Panickssery | LLM Evaluators Recognize and Favor Their Own Generations | 10.52202/079017-2197
+ribeiro2020      2020 | Ribeiro | Beyond Accuracy: Behavioral Testing of NLP Models with CheckList | 10.18653/v1/2020.acl-main.442
+dwork2015        2015 | Dwork | The reusable holdout: Preserving validity in adaptive data analysis | 10.1126/science.aaa9375
+kapoor2023       2023 | Kapoor | Leakage and the reproducibility crisis in machine-learning-based scien | 10.1016/j.patter.2023.100804
+amershi2019      2019 | Amershi | Guidelines for Human-AI Interaction | 10.1145/3290605.3300233
+vancalster2019   2019 | ? | Calibration: the Achilles heel of predictive analytics | 10.1186/s12916-019-1466-7
+ransohoff1978    1978 | Ransohoff | Problems of Spectrum and Bias in Evaluating the Efficacy of Diagnostic | 10.1056/nejm197810262991705
+collins2015      2015 | Collins | Transparent reporting of a multivariable prediction model for individu | 10.1136/bmj.g7594
+brandes2015      2015 | Brandes | The characteristics and effectiveness of Question Prompt List interven | 10.1002/pon.3637
+bendifallah2022  2022 | Bendifallah | Machine learning algorithms as new screening approach for patients wit | 10.1038/s41598-021-04637-2
+jones2001        2001 | Jones | Development of an Endometriosis Quality-of-Life Instrument | 10.1097/00006250-200108000-00014
+deal2010         2010 | Deal | The development and validation of the daily electronic Endometriosis P | 10.1186/1477-7525-8-64
+edgley2023       2023 | Edgley | Symptom tracking in endometriosis using digital technologies: Knowns,  | 10.1016/j.xcrm.2023.101192
+silveira2026     2026 | Silveira Bianchim | Use of symptom-reporting tools to support endometriosis identification | 10.1136/bmjopen-2025-114764
+ortoleva2025     2025 | Ortoleva Bucher | Symptom tracking for endometriosis: a systematic review protocol for m | 10.1136/bmjopen-2025-103140
+nice73sum        2017 | ? | Diagnosis and management of endometriosis: summary of NICE guidance | 10.1136/bmj.j4227

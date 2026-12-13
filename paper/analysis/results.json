@@ -1,0 +1,3327 @@
+{
+ "headline": {
+  "development": {
+   "n": 59,
+   "positives": 40,
+   "distractorCases": 26,
+   "rules": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 20,
+    "distractors": 26,
+    "distractorEmit": 0,
+    "p": 1,
+    "r": 0.5,
+    "f1": 0.6667
+   },
+   "model": {
+    "tp": 26,
+    "fp": 2,
+    "fn": 14,
+    "distractors": 26,
+    "distractorEmit": 2,
+    "p": 0.9286,
+    "r": 0.65,
+    "f1": 0.7647
+   },
+   "hybrid": {
+    "tp": 34,
+    "fp": 2,
+    "fn": 6,
+    "distractors": 26,
+    "distractorEmit": 2,
+    "p": 0.9444,
+    "r": 0.85,
+    "f1": 0.8947
+   }
+  },
+  "blind1": {
+   "n": 72,
+   "positives": 71,
+   "distractorCases": 26,
+   "rules": {
+    "tp": 47,
+    "fp": 1,
+    "fn": 24,
+    "distractors": 26,
+    "distractorEmit": 0,
+    "p": 0.9792,
+    "r": 0.662,
+    "f1": 0.7899
+   },
+   "model": {
+    "tp": 18,
+    "fp": 4,
+    "fn": 53,
+    "distractors": 26,
+    "distractorEmit": 2,
+    "p": 0.8182,
+    "r": 0.2535,
+    "f1": 0.3871
+   },
+   "hybrid": {
+    "tp": 54,
+    "fp": 5,
+    "fn": 17,
+    "distractors": 26,
+    "distractorEmit": 2,
+    "p": 0.9153,
+    "r": 0.7606,
+    "f1": 0.8308
+   }
+  },
+  "blind2": {
+   "n": 80,
+   "positives": 94,
+   "distractorCases": 28,
+   "rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "distractors": 28,
+    "distractorEmit": 3,
+    "p": 0.9559,
+    "r": 0.6915,
+    "f1": 0.8025
+   },
+   "model": {
+    "tp": 20,
+    "fp": 5,
+    "fn": 74,
+    "distractors": 28,
+    "distractorEmit": 5,
+    "p": 0.8,
+    "r": 0.2128,
+    "f1": 0.3361
+   },
+   "hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "distractors": 28,
+    "distractorEmit": 5,
+    "p": 0.9315,
+    "r": 0.7234,
+    "f1": 0.8144
+   }
+  }
+ },
+ "bootstrap": {
+  "blind2": {
+   "B": 10000,
+   "seed": 20261212,
+   "ci": {
+    "rules": {
+     "p": [
+      0.8983,
+      1
+     ],
+     "r": [
+      0.5761,
+      0.8
+     ],
+     "f1": [
+      0.7125,
+      0.875
+     ]
+    },
+    "model": {
+     "p": [
+      0.625,
+      0.95
+     ],
+     "r": [
+      0.1275,
+      0.3104
+     ],
+     "f1": [
+      0.2157,
+      0.4555
+     ]
+    },
+    "hybrid": {
+     "p": [
+      0.8625,
+      0.9855
+     ],
+     "r": [
+      0.6087,
+      0.83
+     ],
+     "f1": [
+      0.7286,
+      0.8851
+     ]
+    }
+   },
+   "diff": {
+    "hybrid-rules": {
+     "ci": [
+      -0.0148,
+      0.0428
+     ],
+     "probPositive": 0.7868
+    },
+    "hybrid-model": {
+     "ci": [
+      0.3653,
+      0.5935
+     ],
+     "probPositive": 1
+    },
+    "rules-model": {
+     "ci": [
+      0.343,
+      0.5892
+     ],
+     "probPositive": 1
+    }
+   }
+  },
+  "blind1": {
+   "B": 10000,
+   "seed": 20261212,
+   "ci": {
+    "rules": {
+     "p": [
+      0.931,
+      1
+     ],
+     "r": [
+      0.5286,
+      0.7813
+     ],
+     "f1": [
+      0.6852,
+      0.8696
+     ]
+    },
+    "model": {
+     "p": [
+      0.6316,
+      0.96
+     ],
+     "r": [
+      0.1528,
+      0.3684
+     ],
+     "f1": [
+      0.25,
+      0.5179
+     ]
+    },
+    "hybrid": {
+     "p": [
+      0.8361,
+      0.9811
+     ],
+     "r": [
+      0.6418,
+      0.8667
+     ],
+     "f1": [
+      0.7451,
+      0.9
+     ]
+    }
+   },
+   "diff": {
+    "hybrid-rules": {
+     "ci": [
+      -0.0128,
+      0.1043
+     ],
+     "probPositive": 0.9272
+    },
+    "hybrid-model": {
+     "ci": [
+      0.3122,
+      0.5754
+     ],
+     "probPositive": 1
+    },
+    "rules-model": {
+     "ci": [
+      0.2319,
+      0.5661
+     ],
+     "probPositive": 1
+    }
+   }
+  },
+  "development": {
+   "B": 10000,
+   "seed": 20261212,
+   "ci": {
+    "rules": {
+     "p": [
+      1,
+      1
+     ],
+     "r": [
+      0.3214,
+      0.6667
+     ],
+     "f1": [
+      0.4864,
+      0.8
+     ]
+    },
+    "model": {
+     "p": [
+      0.8125,
+      1
+     ],
+     "r": [
+      0.475,
+      0.8108
+     ],
+     "f1": [
+      0.6176,
+      0.875
+     ]
+    },
+    "hybrid": {
+     "p": [
+      0.8537,
+      1
+     ],
+     "r": [
+      0.7143,
+      0.9667
+     ],
+     "f1": [
+      0.8,
+      0.963
+     ]
+    }
+   },
+   "diff": {
+    "hybrid-rules": {
+     "ci": [
+      0.1072,
+      0.3847
+     ],
+     "probPositive": 0.9999
+    },
+    "hybrid-model": {
+     "ci": [
+      0.0431,
+      0.2492
+     ],
+     "probPositive": 0.9992
+    },
+    "rules-model": {
+     "ci": [
+      -0.306,
+      0.101
+     ],
+     "probPositive": 0.158
+    }
+   }
+  }
+ },
+ "slices": {
+  "development": {
+   "direct": {
+    "n": 9,
+    "rules": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 9,
+     "exact": 9
+    },
+    "model": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 3,
+     "emitted": 6,
+     "exact": 6
+    },
+    "hybrid": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 9,
+     "exact": 9
+    }
+   },
+   "paraphrase": {
+    "n": 18,
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 17,
+     "emitted": 2,
+     "exact": 2
+    },
+    "model": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 6,
+     "emitted": 13,
+     "exact": 13
+    },
+    "hybrid": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 5,
+     "emitted": 14,
+     "exact": 14
+    }
+   },
+   "mixed": {
+    "n": 6,
+    "rules": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 3,
+     "emitted": 5,
+     "exact": 4
+    },
+    "model": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 5,
+     "emitted": 3,
+     "exact": 2
+    },
+    "hybrid": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 1,
+     "emitted": 6,
+     "exact": 5
+    }
+   },
+   "unsupported": {
+    "n": 14,
+    "rules": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 12
+    },
+    "model": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    }
+   }
+  },
+  "blind1": {
+   "positive": {
+    "n": 30,
+    "rules": {
+     "tp": 36,
+     "fp": 0,
+     "fn": 12,
+     "emitted": 25,
+     "exact": 19
+    },
+    "model": {
+     "tp": 13,
+     "fp": 1,
+     "fn": 35,
+     "emitted": 13,
+     "exact": 7
+    },
+    "hybrid": {
+     "tp": 40,
+     "fp": 1,
+     "fn": 8,
+     "emitted": 29,
+     "exact": 21
+    }
+   },
+   "hard-negative": {
+    "n": 14,
+    "rules": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 14
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 12
+    },
+    "model": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    }
+   },
+   "mixed": {
+    "n": 16,
+    "rules": {
+     "tp": 11,
+     "fp": 1,
+     "fn": 12,
+     "emitted": 7,
+     "exact": 6
+    },
+    "model": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 18,
+     "emitted": 6,
+     "exact": 3
+    },
+    "hybrid": {
+     "tp": 14,
+     "fp": 2,
+     "fn": 9,
+     "emitted": 11,
+     "exact": 9
+    }
+   }
+  },
+  "blind2": {
+   "mixed": {
+    "n": 20,
+    "rules": {
+     "tp": 37,
+     "fp": 0,
+     "fn": 13,
+     "emitted": 19,
+     "exact": 10
+    },
+    "model": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 45,
+     "emitted": 5,
+     "exact": 0
+    },
+    "hybrid": {
+     "tp": 38,
+     "fp": 0,
+     "fn": 12,
+     "emitted": 19,
+     "exact": 11
+    }
+   },
+   "positive": {
+    "n": 32,
+    "rules": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 16,
+     "emitted": 22,
+     "exact": 20
+    },
+    "model": {
+     "tp": 15,
+     "fp": 0,
+     "fn": 29,
+     "emitted": 13,
+     "exact": 11
+    },
+    "hybrid": {
+     "tp": 30,
+     "fp": 0,
+     "fn": 14,
+     "emitted": 24,
+     "exact": 22
+    }
+   },
+   "hard-negative": {
+    "n": 16,
+    "rules": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "emitted": 3,
+     "exact": 13
+    },
+    "model": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "emitted": 3,
+     "exact": 13
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "emitted": 3,
+     "exact": 13
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "emitted": 0,
+     "exact": 12
+    },
+    "model": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    },
+    "hybrid": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "emitted": 2,
+     "exact": 10
+    }
+   }
+  }
+ },
+ "distractor": {
+  "development": {
+   "all-empty-label": {
+    "n": 26,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.1287
+     ]
+    },
+    "model": {
+     "emitted": 2,
+     "rate": 0.0769,
+     "wilson95": [
+      0.0214,
+      0.2414
+     ]
+    },
+    "hybrid": {
+     "emitted": 2,
+     "rate": 0.0769,
+     "wilson95": [
+      0.0214,
+      0.2414
+     ]
+    }
+   },
+   "hard-negative": {
+    "n": 14,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    },
+    "model": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    },
+    "hybrid": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2425
+     ]
+    },
+    "model": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    },
+    "hybrid": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    }
+   }
+  },
+  "blind1": {
+   "all-empty-label": {
+    "n": 26,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.1287
+     ]
+    },
+    "model": {
+     "emitted": 2,
+     "rate": 0.0769,
+     "wilson95": [
+      0.0214,
+      0.2414
+     ]
+    },
+    "hybrid": {
+     "emitted": 2,
+     "rate": 0.0769,
+     "wilson95": [
+      0.0214,
+      0.2414
+     ]
+    }
+   },
+   "hard-negative": {
+    "n": 14,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    },
+    "model": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    },
+    "hybrid": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2153
+     ]
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2425
+     ]
+    },
+    "model": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    },
+    "hybrid": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    }
+   }
+  },
+  "blind2": {
+   "all-empty-label": {
+    "n": 28,
+    "rules": {
+     "emitted": 3,
+     "rate": 0.1071,
+     "wilson95": [
+      0.0371,
+      0.272
+     ]
+    },
+    "model": {
+     "emitted": 5,
+     "rate": 0.1786,
+     "wilson95": [
+      0.0788,
+      0.3559
+     ]
+    },
+    "hybrid": {
+     "emitted": 5,
+     "rate": 0.1786,
+     "wilson95": [
+      0.0788,
+      0.3559
+     ]
+    }
+   },
+   "hard-negative": {
+    "n": 16,
+    "rules": {
+     "emitted": 3,
+     "rate": 0.1875,
+     "wilson95": [
+      0.0659,
+      0.4301
+     ]
+    },
+    "model": {
+     "emitted": 3,
+     "rate": 0.1875,
+     "wilson95": [
+      0.0659,
+      0.4301
+     ]
+    },
+    "hybrid": {
+     "emitted": 3,
+     "rate": 0.1875,
+     "wilson95": [
+      0.0659,
+      0.4301
+     ]
+    }
+   },
+   "control": {
+    "n": 12,
+    "rules": {
+     "emitted": 0,
+     "rate": 0,
+     "wilson95": [
+      0,
+      0.2425
+     ]
+    },
+    "model": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    },
+    "hybrid": {
+     "emitted": 2,
+     "rate": 0.1667,
+     "wilson95": [
+      0.047,
+      0.448
+     ]
+    }
+   }
+  }
+ },
+ "perCategory": {
+  "blind2": {
+   "pain": {
+    "rules": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 6,
+     "support": 18,
+     "recall": 0.6667,
+     "precision": 1
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 18,
+     "support": 18,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 6,
+     "support": 18,
+     "recall": 0.6667,
+     "precision": 1
+    }
+   },
+   "timing": {
+    "rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 2,
+     "support": 12,
+     "recall": 0.8333,
+     "precision": 1
+    },
+    "model": {
+     "tp": 3,
+     "fp": 2,
+     "fn": 9,
+     "support": 12,
+     "recall": 0.25,
+     "precision": 0.6
+    },
+    "hybrid": {
+     "tp": 10,
+     "fp": 2,
+     "fn": 2,
+     "support": 12,
+     "recall": 0.8333,
+     "precision": 0.8333
+    }
+   },
+   "bleeding": {
+    "rules": {
+     "tp": 7,
+     "fp": 1,
+     "fn": 2,
+     "support": 9,
+     "recall": 0.7778,
+     "precision": 0.875
+    },
+    "model": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 7,
+     "support": 9,
+     "recall": 0.2222,
+     "precision": 0.6667
+    },
+    "hybrid": {
+     "tp": 7,
+     "fp": 1,
+     "fn": 2,
+     "support": 9,
+     "recall": 0.7778,
+     "precision": 0.875
+    }
+   },
+   "bowel": {
+    "rules": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 0.8333
+    },
+    "model": {
+     "tp": 3,
+     "fp": 1,
+     "fn": 4,
+     "support": 7,
+     "recall": 0.4286,
+     "precision": 0.75
+    },
+    "hybrid": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 1,
+     "support": 7,
+     "recall": 0.8571,
+     "precision": 0.8571
+    }
+   },
+   "bladder": {
+    "rules": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "support": 7,
+     "recall": 0.2857,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 1,
+     "support": 7,
+     "recall": 0.8571,
+     "precision": 1
+    }
+   },
+   "sex": {
+    "rules": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 1
+    },
+    "model": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 4,
+     "support": 7,
+     "recall": 0.4286,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 1
+    }
+   },
+   "relief": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "support": 7,
+     "recall": 0.2857,
+     "precision": 1
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 7,
+     "support": 7,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "support": 7,
+     "recall": 0.2857,
+     "precision": 1
+    }
+   },
+   "impact": {
+    "rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 1,
+     "support": 11,
+     "recall": 0.9091,
+     "precision": 1
+    },
+    "model": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 8,
+     "support": 11,
+     "recall": 0.2727,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 1,
+     "support": 11,
+     "recall": 0.9091,
+     "precision": 1
+    }
+   },
+   "cycle": {
+    "rules": {
+     "tp": 4,
+     "fp": 1,
+     "fn": 5,
+     "support": 9,
+     "recall": 0.4444,
+     "precision": 0.8
+    },
+    "model": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 7,
+     "support": 9,
+     "recall": 0.2222,
+     "precision": 0.6667
+    },
+    "hybrid": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 4,
+     "support": 9,
+     "recall": 0.5556,
+     "precision": 0.8333
+    }
+   },
+   "androgen": {
+    "rules": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "support": 7,
+     "recall": 0.2857,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "support": 7,
+     "recall": 0.7143,
+     "precision": 1
+    }
+   }
+  },
+  "blind1": {
+   "pain": {
+    "rules": {
+     "tp": 8,
+     "fp": 1,
+     "fn": 5,
+     "support": 13,
+     "recall": 0.6154,
+     "precision": 0.8889
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 13,
+     "support": 13,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 8,
+     "fp": 1,
+     "fn": 5,
+     "support": 13,
+     "recall": 0.6154,
+     "precision": 0.8889
+    }
+   },
+   "timing": {
+    "rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 2,
+     "support": 12,
+     "recall": 0.8333,
+     "precision": 1
+    },
+    "model": {
+     "tp": 3,
+     "fp": 2,
+     "fn": 9,
+     "support": 12,
+     "recall": 0.25,
+     "precision": 0.6
+    },
+    "hybrid": {
+     "tp": 10,
+     "fp": 2,
+     "fn": 2,
+     "support": 12,
+     "recall": 0.8333,
+     "precision": 0.8333
+    }
+   },
+   "bleeding": {
+    "rules": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 1,
+     "support": 7,
+     "recall": 0.8571,
+     "precision": 1
+    },
+    "model": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "support": 7,
+     "recall": 0.1429,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 1,
+     "support": 7,
+     "recall": 0.8571,
+     "precision": 1
+    }
+   },
+   "bowel": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "support": 4,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "support": 4,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    }
+   },
+   "bladder": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "support": 4,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 2,
+     "support": 4,
+     "recall": 0.5,
+     "precision": 0.6667
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 1,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 0.75
+    }
+   },
+   "sex": {
+    "rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "support": 5,
+     "recall": 0.2,
+     "precision": 1
+    },
+    "model": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "support": 5,
+     "recall": 0.8,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "support": 5,
+     "recall": 0.8,
+     "precision": 1
+    }
+   },
+   "relief": {
+    "rules": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "support": 4,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    }
+   },
+   "impact": {
+    "rules": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 2,
+     "support": 8,
+     "recall": 0.75,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 6,
+     "support": 8,
+     "recall": 0.25,
+     "precision": 0.6667
+    },
+    "hybrid": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 2,
+     "support": 8,
+     "recall": 0.75,
+     "precision": 0.8571
+    }
+   },
+   "cycle": {
+    "rules": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 2,
+     "support": 8,
+     "recall": 0.75,
+     "precision": 1
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "support": 8,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 2,
+     "support": 8,
+     "recall": 0.75,
+     "precision": 1
+    }
+   },
+   "androgen": {
+    "rules": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 3,
+     "support": 6,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 2,
+     "support": 6,
+     "recall": 0.6667,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 1,
+     "support": 6,
+     "recall": 0.8333,
+     "precision": 1
+    }
+   }
+  },
+  "development": {
+   "pain": {
+    "rules": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 5,
+     "support": 10,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 5,
+     "support": 10,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 1,
+     "support": 10,
+     "recall": 0.9,
+     "precision": 1
+    }
+   },
+   "timing": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "support": 5,
+     "recall": 0.4,
+     "precision": 1
+    },
+    "model": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "support": 5,
+     "recall": 0.8,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "support": 5,
+     "recall": 0.8,
+     "precision": 1
+    }
+   },
+   "bleeding": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "support": 5,
+     "recall": 0.4,
+     "precision": 1
+    },
+    "model": {
+     "tp": 4,
+     "fp": 1,
+     "fn": 1,
+     "support": 5,
+     "recall": 0.8,
+     "precision": 0.8
+    },
+    "hybrid": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "support": 5,
+     "recall": 1,
+     "precision": 0.8333
+    }
+   },
+   "bowel": {
+    "rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "support": 2,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "support": 2,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "support": 2,
+     "recall": 0.5,
+     "precision": 1
+    }
+   },
+   "bladder": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "support": 4,
+     "recall": 0.5,
+     "precision": 1
+    },
+    "model": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    }
+   },
+   "sex": {
+    "rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "support": 1,
+     "recall": 1,
+     "precision": 1
+    },
+    "model": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "support": 1,
+     "recall": 1,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "support": 1,
+     "recall": 1,
+     "precision": 1
+    }
+   },
+   "relief": {
+    "rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "support": 1,
+     "recall": 1,
+     "precision": 1
+    },
+    "model": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "support": 1,
+     "recall": 0,
+     "precision": 0
+    },
+    "hybrid": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "support": 1,
+     "recall": 1,
+     "precision": 1
+    }
+   },
+   "impact": {
+    "rules": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "support": 4,
+     "recall": 0.75,
+     "precision": 1
+    },
+    "model": {
+     "tp": 4,
+     "fp": 1,
+     "fn": 0,
+     "support": 4,
+     "recall": 1,
+     "precision": 0.8
+    },
+    "hybrid": {
+     "tp": 4,
+     "fp": 1,
+     "fn": 0,
+     "support": 4,
+     "recall": 1,
+     "precision": 0.8
+    }
+   },
+   "cycle": {
+    "rules": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "support": 5,
+     "recall": 0.4,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "support": 5,
+     "recall": 0.4,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "support": 5,
+     "recall": 0.6,
+     "precision": 1
+    }
+   },
+   "androgen": {
+    "rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "support": 3,
+     "recall": 0.3333,
+     "precision": 1
+    },
+    "model": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "support": 3,
+     "recall": 0.6667,
+     "precision": 1
+    },
+    "hybrid": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "support": 3,
+     "recall": 1,
+     "precision": 1
+    }
+   }
+  }
+ },
+ "ablation": {
+  "none": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 20,
+    "f1": 0.6667,
+    "precision": 1,
+    "recall": 0.5,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 2,
+    "fn": 6,
+    "f1": 0.8947,
+    "precision": 0.9444,
+    "recall": 0.85,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 47,
+    "fp": 1,
+    "fn": 24,
+    "f1": 0.7899,
+    "precision": 0.9792,
+    "recall": 0.662,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 5,
+    "fn": 17,
+    "f1": 0.8308,
+    "precision": 0.9153,
+    "recall": 0.7606,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "f1": 0.8025,
+    "precision": 0.9559,
+    "recall": 0.6915,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "precision": 0.9315,
+    "recall": 0.7234,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-quoted": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 1,
+    "fn": 20,
+    "f1": 0.6557,
+    "precision": 0.9524,
+    "recall": 0.5,
+    "distractorEmit": 1,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 3,
+    "fn": 6,
+    "f1": 0.8831,
+    "precision": 0.9189,
+    "recall": 0.85,
+    "distractorEmit": 3,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 49,
+    "fp": 2,
+    "fn": 22,
+    "f1": 0.8033,
+    "precision": 0.9608,
+    "recall": 0.6901,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 56,
+    "fp": 6,
+    "fn": 15,
+    "f1": 0.8421,
+    "precision": 0.9032,
+    "recall": 0.7887,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "f1": 0.8025,
+    "precision": 0.9559,
+    "recall": 0.6915,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "precision": 0.9315,
+    "recall": 0.7234,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-other-person": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 4,
+    "fn": 20,
+    "f1": 0.625,
+    "precision": 0.8333,
+    "recall": 0.5,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 6,
+    "fn": 6,
+    "f1": 0.85,
+    "precision": 0.85,
+    "recall": 0.85,
+    "distractorEmit": 4,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 51,
+    "fp": 3,
+    "fn": 20,
+    "f1": 0.816,
+    "precision": 0.9444,
+    "recall": 0.7183,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 58,
+    "fp": 9,
+    "fn": 13,
+    "f1": 0.8406,
+    "precision": 0.8657,
+    "recall": 0.8169,
+    "distractorEmit": 5,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 6,
+    "fn": 29,
+    "f1": 0.7879,
+    "precision": 0.9155,
+    "recall": 0.6915,
+    "distractorEmit": 5,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 69,
+    "fp": 8,
+    "fn": 25,
+    "f1": 0.807,
+    "precision": 0.8961,
+    "recall": 0.734,
+    "distractorEmit": 7,
+    "distractors": 28
+   }
+  },
+  "no-hypothetical": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 1,
+    "fn": 20,
+    "f1": 0.6557,
+    "precision": 0.9524,
+    "recall": 0.5,
+    "distractorEmit": 1,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 3,
+    "fn": 6,
+    "f1": 0.8831,
+    "precision": 0.9189,
+    "recall": 0.85,
+    "distractorEmit": 3,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 47,
+    "fp": 1,
+    "fn": 24,
+    "f1": 0.7899,
+    "precision": 0.9792,
+    "recall": 0.662,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 5,
+    "fn": 17,
+    "f1": 0.8308,
+    "precision": 0.9153,
+    "recall": 0.7606,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "f1": 0.8025,
+    "precision": 0.9559,
+    "recall": 0.6915,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "precision": 0.9315,
+    "recall": 0.7234,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-uncertain": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 3,
+    "fn": 20,
+    "f1": 0.6349,
+    "precision": 0.8696,
+    "recall": 0.5,
+    "distractorEmit": 3,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 5,
+    "fn": 6,
+    "f1": 0.8608,
+    "precision": 0.8718,
+    "recall": 0.85,
+    "distractorEmit": 5,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 47,
+    "fp": 3,
+    "fn": 24,
+    "f1": 0.7769,
+    "precision": 0.94,
+    "recall": 0.662,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 8,
+    "fn": 17,
+    "f1": 0.812,
+    "precision": 0.871,
+    "recall": 0.7606,
+    "distractorEmit": 5,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "f1": 0.8025,
+    "precision": 0.9559,
+    "recall": 0.6915,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "precision": 0.9315,
+    "recall": 0.7234,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-negated": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 7,
+    "fn": 20,
+    "f1": 0.597,
+    "precision": 0.7407,
+    "recall": 0.5,
+    "distractorEmit": 4,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 10,
+    "fn": 6,
+    "f1": 0.8095,
+    "precision": 0.7727,
+    "recall": 0.85,
+    "distractorEmit": 7,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 49,
+    "fp": 7,
+    "fn": 22,
+    "f1": 0.7717,
+    "precision": 0.875,
+    "recall": 0.6901,
+    "distractorEmit": 3,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 13,
+    "f1": 0.7945,
+    "precision": 0.7733,
+    "recall": 0.8169,
+    "distractorEmit": 5,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 69,
+    "fp": 11,
+    "fn": 25,
+    "f1": 0.7931,
+    "precision": 0.8625,
+    "recall": 0.734,
+    "distractorEmit": 6,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 73,
+    "fp": 20,
+    "fn": 21,
+    "f1": 0.7807,
+    "precision": 0.7849,
+    "recall": 0.7766,
+    "distractorEmit": 9,
+    "distractors": 28
+   }
+  },
+  "no-asserted-negation-lift": {
+   "development:rules": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 23,
+    "f1": 0.5965,
+    "precision": 1,
+    "recall": 0.425,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 31,
+    "fp": 2,
+    "fn": 9,
+    "f1": 0.8493,
+    "precision": 0.9394,
+    "recall": 0.775,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 37,
+    "fp": 1,
+    "fn": 34,
+    "f1": 0.6789,
+    "precision": 0.9737,
+    "recall": 0.5211,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 44,
+    "fp": 5,
+    "fn": 27,
+    "f1": 0.7333,
+    "precision": 0.898,
+    "recall": 0.6197,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 56,
+    "fp": 3,
+    "fn": 38,
+    "f1": 0.732,
+    "precision": 0.9492,
+    "recall": 0.5957,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 59,
+    "fp": 5,
+    "fn": 35,
+    "f1": 0.7468,
+    "precision": 0.9219,
+    "recall": 0.6277,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-relief-polarity-filter": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 20,
+    "f1": 0.6667,
+    "precision": 1,
+    "recall": 0.5,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 2,
+    "fn": 6,
+    "f1": 0.8947,
+    "precision": 0.9444,
+    "recall": 0.85,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 47,
+    "fp": 1,
+    "fn": 24,
+    "f1": 0.7899,
+    "precision": 0.9792,
+    "recall": 0.662,
+    "distractorEmit": 0,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 5,
+    "fn": 17,
+    "f1": 0.8308,
+    "precision": 0.9153,
+    "recall": 0.7606,
+    "distractorEmit": 2,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 65,
+    "fp": 3,
+    "fn": 29,
+    "f1": 0.8025,
+    "precision": 0.9559,
+    "recall": 0.6915,
+    "distractorEmit": 3,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "precision": 0.9315,
+    "recall": 0.7234,
+    "distractorEmit": 5,
+    "distractors": 28
+   }
+  },
+  "no-blockers-at-all": {
+   "development:rules": {
+    "tp": 20,
+    "fp": 18,
+    "fn": 20,
+    "f1": 0.5128,
+    "precision": 0.5263,
+    "recall": 0.5,
+    "distractorEmit": 12,
+    "distractors": 26
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 21,
+    "fn": 6,
+    "f1": 0.7158,
+    "precision": 0.6182,
+    "recall": 0.85,
+    "distractorEmit": 15,
+    "distractors": 26
+   },
+   "blind1:rules": {
+    "tp": 55,
+    "fp": 14,
+    "fn": 16,
+    "f1": 0.7857,
+    "precision": 0.7971,
+    "recall": 0.7746,
+    "distractorEmit": 9,
+    "distractors": 26
+   },
+   "blind1:hybrid": {
+    "tp": 64,
+    "fp": 28,
+    "fn": 7,
+    "f1": 0.7853,
+    "precision": 0.6957,
+    "recall": 0.9014,
+    "distractorEmit": 14,
+    "distractors": 26
+   },
+   "blind2:rules": {
+    "tp": 69,
+    "fp": 16,
+    "fn": 25,
+    "f1": 0.7709,
+    "precision": 0.8118,
+    "recall": 0.734,
+    "distractorEmit": 9,
+    "distractors": 28
+   },
+   "blind2:hybrid": {
+    "tp": 74,
+    "fp": 25,
+    "fn": 20,
+    "f1": 0.7668,
+    "precision": 0.7475,
+    "recall": 0.7872,
+    "distractorEmit": 12,
+    "distractors": 28
+   }
+  }
+ },
+ "threshold": {
+  "0.4": {
+   "development:model": {
+    "tp": 31,
+    "fp": 5,
+    "fn": 9,
+    "f1": 0.8158,
+    "p": 0.8611,
+    "r": 0.775
+   },
+   "development:hybrid": {
+    "tp": 35,
+    "fp": 5,
+    "fn": 5,
+    "f1": 0.875,
+    "p": 0.875,
+    "r": 0.875
+   },
+   "blind1:model": {
+    "tp": 26,
+    "fp": 8,
+    "fn": 45,
+    "f1": 0.4952,
+    "p": 0.7647,
+    "r": 0.3662
+   },
+   "blind1:hybrid": {
+    "tp": 55,
+    "fp": 9,
+    "fn": 16,
+    "f1": 0.8148,
+    "p": 0.8594,
+    "r": 0.7746
+   },
+   "blind2:model": {
+    "tp": 29,
+    "fp": 10,
+    "fn": 65,
+    "f1": 0.4361,
+    "p": 0.7436,
+    "r": 0.3085
+   },
+   "blind2:hybrid": {
+    "tp": 71,
+    "fp": 10,
+    "fn": 23,
+    "f1": 0.8114,
+    "p": 0.8765,
+    "r": 0.7553
+   }
+  },
+  "0.5": {
+   "development:model": {
+    "tp": 31,
+    "fp": 3,
+    "fn": 9,
+    "f1": 0.8378,
+    "p": 0.9118,
+    "r": 0.775
+   },
+   "development:hybrid": {
+    "tp": 35,
+    "fp": 3,
+    "fn": 5,
+    "f1": 0.8974,
+    "p": 0.9211,
+    "r": 0.875
+   },
+   "blind1:model": {
+    "tp": 22,
+    "fp": 7,
+    "fn": 49,
+    "f1": 0.44,
+    "p": 0.7586,
+    "r": 0.3099
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 8,
+    "fn": 17,
+    "f1": 0.812,
+    "p": 0.871,
+    "r": 0.7606
+   },
+   "blind2:model": {
+    "tp": 24,
+    "fp": 9,
+    "fn": 70,
+    "f1": 0.378,
+    "p": 0.7273,
+    "r": 0.2553
+   },
+   "blind2:hybrid": {
+    "tp": 69,
+    "fp": 9,
+    "fn": 25,
+    "f1": 0.8023,
+    "p": 0.8846,
+    "r": 0.734
+   }
+  },
+  "0.6": {
+   "development:model": {
+    "tp": 28,
+    "fp": 2,
+    "fn": 12,
+    "f1": 0.8,
+    "p": 0.9333,
+    "r": 0.7
+   },
+   "development:hybrid": {
+    "tp": 35,
+    "fp": 2,
+    "fn": 5,
+    "f1": 0.9091,
+    "p": 0.9459,
+    "r": 0.875
+   },
+   "blind1:model": {
+    "tp": 20,
+    "fp": 6,
+    "fn": 51,
+    "f1": 0.4124,
+    "p": 0.7692,
+    "r": 0.2817
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 7,
+    "fn": 17,
+    "f1": 0.8182,
+    "p": 0.8852,
+    "r": 0.7606
+   },
+   "blind2:model": {
+    "tp": 21,
+    "fp": 7,
+    "fn": 73,
+    "f1": 0.3443,
+    "p": 0.75,
+    "r": 0.2234
+   },
+   "blind2:hybrid": {
+    "tp": 69,
+    "fp": 7,
+    "fn": 25,
+    "f1": 0.8118,
+    "p": 0.9079,
+    "r": 0.734
+   }
+  },
+  "0.66": {
+   "development:model": {
+    "tp": 26,
+    "fp": 2,
+    "fn": 14,
+    "f1": 0.7647,
+    "p": 0.9286,
+    "r": 0.65
+   },
+   "development:hybrid": {
+    "tp": 34,
+    "fp": 2,
+    "fn": 6,
+    "f1": 0.8947,
+    "p": 0.9444,
+    "r": 0.85
+   },
+   "blind1:model": {
+    "tp": 18,
+    "fp": 4,
+    "fn": 53,
+    "f1": 0.3871,
+    "p": 0.8182,
+    "r": 0.2535
+   },
+   "blind1:hybrid": {
+    "tp": 54,
+    "fp": 5,
+    "fn": 17,
+    "f1": 0.8308,
+    "p": 0.9153,
+    "r": 0.7606
+   },
+   "blind2:model": {
+    "tp": 20,
+    "fp": 5,
+    "fn": 74,
+    "f1": 0.3361,
+    "p": 0.8,
+    "r": 0.2128
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "p": 0.9315,
+    "r": 0.7234
+   }
+  },
+  "0.7": {
+   "development:model": {
+    "tp": 24,
+    "fp": 2,
+    "fn": 16,
+    "f1": 0.7273,
+    "p": 0.9231,
+    "r": 0.6
+   },
+   "development:hybrid": {
+    "tp": 33,
+    "fp": 2,
+    "fn": 7,
+    "f1": 0.88,
+    "p": 0.9429,
+    "r": 0.825
+   },
+   "blind1:model": {
+    "tp": 16,
+    "fp": 3,
+    "fn": 55,
+    "f1": 0.3556,
+    "p": 0.8421,
+    "r": 0.2254
+   },
+   "blind1:hybrid": {
+    "tp": 53,
+    "fp": 4,
+    "fn": 18,
+    "f1": 0.8281,
+    "p": 0.9298,
+    "r": 0.7465
+   },
+   "blind2:model": {
+    "tp": 18,
+    "fp": 5,
+    "fn": 76,
+    "f1": 0.3077,
+    "p": 0.7826,
+    "r": 0.1915
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "p": 0.9315,
+    "r": 0.7234
+   }
+  },
+  "0.8": {
+   "development:model": {
+    "tp": 22,
+    "fp": 2,
+    "fn": 18,
+    "f1": 0.6875,
+    "p": 0.9167,
+    "r": 0.55
+   },
+   "development:hybrid": {
+    "tp": 33,
+    "fp": 2,
+    "fn": 7,
+    "f1": 0.88,
+    "p": 0.9429,
+    "r": 0.825
+   },
+   "blind1:model": {
+    "tp": 14,
+    "fp": 2,
+    "fn": 57,
+    "f1": 0.3218,
+    "p": 0.875,
+    "r": 0.1972
+   },
+   "blind1:hybrid": {
+    "tp": 53,
+    "fp": 3,
+    "fn": 18,
+    "f1": 0.8346,
+    "p": 0.9464,
+    "r": 0.7465
+   },
+   "blind2:model": {
+    "tp": 16,
+    "fp": 4,
+    "fn": 78,
+    "f1": 0.2807,
+    "p": 0.8,
+    "r": 0.1702
+   },
+   "blind2:hybrid": {
+    "tp": 68,
+    "fp": 5,
+    "fn": 26,
+    "f1": 0.8144,
+    "p": 0.9315,
+    "r": 0.7234
+   }
+  },
+  "0.9": {
+   "development:model": {
+    "tp": 17,
+    "fp": 1,
+    "fn": 23,
+    "f1": 0.5862,
+    "p": 0.9444,
+    "r": 0.425
+   },
+   "development:hybrid": {
+    "tp": 28,
+    "fp": 1,
+    "fn": 12,
+    "f1": 0.8116,
+    "p": 0.9655,
+    "r": 0.7
+   },
+   "blind1:model": {
+    "tp": 12,
+    "fp": 1,
+    "fn": 59,
+    "f1": 0.2857,
+    "p": 0.9231,
+    "r": 0.169
+   },
+   "blind1:hybrid": {
+    "tp": 52,
+    "fp": 2,
+    "fn": 19,
+    "f1": 0.832,
+    "p": 0.963,
+    "r": 0.7324
+   },
+   "blind2:model": {
+    "tp": 14,
+    "fp": 4,
+    "fn": 80,
+    "f1": 0.25,
+    "p": 0.7778,
+    "r": 0.1489
+   },
+   "blind2:hybrid": {
+    "tp": 67,
+    "fp": 5,
+    "fn": 27,
+    "f1": 0.8072,
+    "p": 0.9306,
+    "r": 0.7128
+   }
+  }
+ },
+ "overlap": {
+  "trainingExamples": 89,
+  "trainingVocabulary": 281,
+  "development": {
+   "medianNearestJaccard": 0.1724,
+   "maxNearestJaccard": 0.6,
+   "meanNearestJaccard": 0.2025,
+   "oovTokenRate": 0.2831,
+   "meanTokens": 8.2034,
+   "over05": 2
+  },
+  "blind1": {
+   "medianNearestJaccard": 0.1163,
+   "maxNearestJaccard": 0.3143,
+   "meanNearestJaccard": 0.1285,
+   "oovTokenRate": 0.4056,
+   "meanTokens": 16.4028,
+   "over05": 0
+  },
+  "blind2": {
+   "medianNearestJaccard": 0.1132,
+   "maxNearestJaccard": 0.3,
+   "meanNearestJaccard": 0.1228,
+   "oovTokenRate": 0.389,
+   "meanTokens": 14.75,
+   "over05": 0
+  },
+  "crossSet": {
+   "blind2->development": {
+    "median": 0.0909,
+    "max": 0.2593,
+    "over05": 0
+   },
+   "blind2->blind1": {
+    "median": 0.107,
+    "max": 0.5106,
+    "over05": 1
+   },
+   "blind1->development": {
+    "median": 0.103,
+    "max": 0.3056,
+    "over05": 0
+   }
+  }
+ },
+ "complementarity": {
+  "development": {
+   "modelAddedTp": 14,
+   "modelAddedFp": 2,
+   "ruleTpLostInHybrid": 0
+  },
+  "blind1": {
+   "modelAddedTp": 7,
+   "modelAddedFp": 4,
+   "ruleTpLostInHybrid": 0
+  },
+  "blind2": {
+   "modelAddedTp": 3,
+   "modelAddedFp": 2,
+   "ruleTpLostInHybrid": 0
+  }
+ },
+ "errors": {
+  "blind2": {
+   "fp": [
+    {
+     "id": "blind2-16",
+     "slice": "hard-negative",
+     "kind": "cycle",
+     "method": "rule",
+     "note": "bestie's cycle is super irregular, she skipped 3 months in a row",
+     "expected": []
+    },
+    {
+     "id": "blind2-27",
+     "slice": "hard-negative",
+     "kind": "bowel",
+     "method": "rule",
+     "note": "read online that endometriosis can make it hurt to poop. don't have that myself, just curious",
+     "expected": []
+    },
+    {
+     "id": "blind2-48",
+     "slice": "control",
+     "kind": "timing",
+     "method": "model",
+     "note": "day 3 of my period, light flow, feeling fine",
+     "expected": []
+    },
+    {
+     "id": "blind2-50",
+     "slice": "control",
+     "kind": "timing",
+     "method": "model",
+     "note": "period finished after 5 days, back to normal",
+     "expected": []
+    },
+    {
+     "id": "blind2-62",
+     "slice": "hard-negative",
+     "kind": "bleeding",
+     "method": "rule",
+     "note": "health class said clots can be normal sometimes, good to know",
+     "expected": []
+    }
+   ],
+   "fn": [
+    {
+     "id": "blind2-01",
+     "slice": "mixed",
+     "kind": "impact",
+     "note": "soaking a pad every hour and the pain is 8/10, school nurse sent me home",
+     "expected": [
+      "pain",
+      "bleeding",
+      "impact"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind2-09",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "cramps are unreal and 2 naproxen didnt even touch them",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-09",
+     "slice": "positive",
+     "kind": "relief",
+     "note": "cramps are unreal and 2 naproxen didnt even touch them",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-11",
+     "slice": "positive",
+     "kind": "cycle",
+     "note": "TTM is so unpredictable, sometimes it comes twice in one month and then skips the next two",
+     "expected": [
+      "cycle"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-14",
+     "slice": "mixed",
+     "kind": "relief",
+     "note": "missed two days of school because of cramps, ibuprofen + heat pad did basically nothing. at least no clots this time",
+     "expected": [
+      "pain",
+      "relief",
+      "impact"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-15",
+     "slice": "mixed",
+     "kind": "bleeding",
+     "note": "can't get out of bed when it's this heavy, bleeding through super tampons in an hour. don't have acne or anything like that",
+     "expected": [
+      "bleeding",
+      "impact"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-17",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "couldnt get out of bed today with the pelvic pain, cancelled on my friends again",
+     "expected": [
+      "pain",
+      "impact"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind2-18",
+     "slice": "mixed",
+     "kind": "timing",
+     "note": "my gf says sex hurts for her sometimes but for me the issue is that peeing hurts on the first couple days of my period",
+     "expected": [
+      "timing",
+      "bladder"
+     ],
+     "abstained": [
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind2-21",
+     "slice": "positive",
+     "kind": "cycle",
+     "note": "periods only come about 3-4 times a year and i've got coarse hair growing on my belly and chest",
+     "expected": [
+      "cycle",
+      "androgen"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-21",
+     "slice": "positive",
+     "kind": "androgen",
+     "note": "periods only come about 3-4 times a year and i've got coarse hair growing on my belly and chest",
+     "expected": [
+      "cycle",
+      "androgen"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-30",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "been on the pill 6 months to help my period pain and it hasn't done a thing, still doubled over",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-30",
+     "slice": "positive",
+     "kind": "relief",
+     "note": "been on the pill 6 months to help my period pain and it hasn't done a thing, still doubled over",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-33",
+     "slice": "mixed",
+     "kind": "pain",
+     "note": "the pill didn't fix the pain, still a 7/10 every month just before i bleed, and pooping hurts then too",
+     "expected": [
+      "pain",
+      "timing",
+      "bowel",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-33",
+     "slice": "mixed",
+     "kind": "timing",
+     "note": "the pill didn't fix the pain, still a 7/10 every month just before i bleed, and pooping hurts then too",
+     "expected": [
+      "pain",
+      "timing",
+      "bowel",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-33",
+     "slice": "mixed",
+     "kind": "bowel",
+     "note": "the pill didn't fix the pain, still a 7/10 every month just before i bleed, and pooping hurts then too",
+     "expected": [
+      "pain",
+      "timing",
+      "bowel",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-33",
+     "slice": "mixed",
+     "kind": "relief",
+     "note": "the pill didn't fix the pain, still a 7/10 every month just before i bleed, and pooping hurts then too",
+     "expected": [
+      "pain",
+      "timing",
+      "bowel",
+      "relief"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-34",
+     "slice": "mixed",
+     "kind": "cycle",
+     "note": "used to have heavy periods but they're normal now. what i do have is cramps bad enough that i've missed work twice, and periods that come every 3 weeks then vanish for 2 months",
+     "expected": [
+      "pain",
+      "impact",
+      "cycle"
+     ],
+     "abstained": [
+      "negated",
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-41",
+     "slice": "mixed",
+     "kind": "sex",
+     "note": "sex hurts and taking paracetamol beforehand like the doctor suggested doesn't help at all",
+     "expected": [
+      "sex",
+      "relief"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind2-43",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "hot water bottle + paracetamol + ibuprofen and im STILL in agony",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-43",
+     "slice": "positive",
+     "kind": "relief",
+     "note": "hot water bottle + paracetamol + ibuprofen and im STILL in agony",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-44",
+     "slice": "mixed",
+     "kind": "androgen",
+     "note": "hair thinning on my crown, chin hairs coming in, and havent had a period since june",
+     "expected": [
+      "cycle",
+      "androgen"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind2-56",
+     "slice": "positive",
+     "kind": "sex",
+     "note": "after me and my boyfriend have sex it aches down there for hours",
+     "expected": [
+      "sex"
+     ],
+     "abstained": [
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind2-60",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "I get this sharp one-sided ache mid cycle, right around when I think I ovulate. properly painful, not just a twinge",
+     "expected": [
+      "pain",
+      "timing"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-63",
+     "slice": "positive",
+     "kind": "bleeding",
+     "note": "period is on day 10 now and still not slowing down at all",
+     "expected": [
+      "bleeding"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind2-68",
+     "slice": "positive",
+     "kind": "bladder",
+     "note": "weeing has been really painful for a couple weeks, burns right at the end",
+     "expected": [
+      "bladder"
+     ],
+     "abstained": [
+      "low-evidence"
+     ]
+    },
+    {
+     "id": "blind2-71",
+     "slice": "mixed",
+     "kind": "cycle",
+     "note": "acne on my chin and jaw that never clears up and my periods come like every 60 days. my sister has the same thing",
+     "expected": [
+      "cycle",
+      "androgen"
+     ],
+     "abstained": [
+      "other-person"
+     ]
+    }
+   ]
+  },
+  "blind1": {
+   "fp": [
+    {
+     "id": "blind-23",
+     "slice": "positive",
+     "kind": "timing",
+     "method": "model",
+     "note": "My period come every 2 week sometimes, cycle very short, I am so tired of it",
+     "expected": [
+      "cycle"
+     ]
+    },
+    {
+     "id": "blind-46",
+     "slice": "control",
+     "kind": "timing",
+     "method": "model",
+     "note": "spilled cranberry juice all over my jeans in 3rd period, it looked so bad lol",
+     "expected": []
+    },
+    {
+     "id": "blind-54",
+     "slice": "control",
+     "kind": "impact",
+     "method": "model",
+     "note": "sprained my ankle at volleyball and had to sit out the whole tournament",
+     "expected": []
+    },
+    {
+     "id": "blind-61",
+     "slice": "mixed",
+     "kind": "pain",
+     "method": "rule",
+     "note": "cramps are fine with ibuprofen honestly, the problem is I soak through a pad every hour",
+     "expected": [
+      "bleeding"
+     ]
+    },
+    {
+     "id": "blind-72",
+     "slice": "mixed",
+     "kind": "bladder",
+     "method": "model",
+     "note": "Peeing is fine. Sex is not, it hurts deep every single time.",
+     "expected": [
+      "sex"
+     ]
+    }
+   ],
+   "fn": [
+    {
+     "id": "blind-01",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "my stomach feels like its being wrung out like a wet towel, happens the first two days of my period",
+     "expected": [
+      "pain",
+      "timing"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-15",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "skiped practce twice this month bc i couldnt stand up strait from the cramps",
+     "expected": [
+      "pain",
+      "impact"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-16",
+     "slice": "positive",
+     "kind": "pain",
+     "note": "the pain starts like 3 days before my period even shows up and i just end up in bed all weekend",
+     "expected": [
+      "pain",
+      "timing",
+      "impact"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-22",
+     "slice": "positive",
+     "kind": "bladder",
+     "note": "peeing burns and there's a little blood in the toilet, and it's not my period",
+     "expected": [
+      "bladder"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    },
+    {
+     "id": "blind-24",
+     "slice": "positive",
+     "kind": "timing",
+     "note": "When I go toilet for poo it is very painful, especially in period time.",
+     "expected": [
+      "bowel",
+      "timing"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-27",
+     "slice": "positive",
+     "kind": "cycle",
+     "note": "acne all along my chin that never goes away, plus my periods are like 3 months apart",
+     "expected": [
+      "androgen",
+      "cycle"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-28",
+     "slice": "positive",
+     "kind": "impact",
+     "note": "pain killers dont help my cramps at al, took 2 tylenol and 2 advil and still coudnt go to class",
+     "expected": [
+      "pain",
+      "relief",
+      "impact"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-30",
+     "slice": "positive",
+     "kind": "bowel",
+     "note": "it hurts wen i poop, sharp and deep inside, mostly the first day of my period",
+     "expected": [
+      "bowel",
+      "timing"
+     ],
+     "abstained": []
+    },
+    {
+     "id": "blind-60",
+     "slice": "mixed",
+     "kind": "androgen",
+     "note": "my sister has the hairy chin thing, I don't, but my acne is cystic and won't clear up no matter what",
+     "expected": [
+      "androgen"
+     ],
+     "abstained": [
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind-63",
+     "slice": "mixed",
+     "kind": "bleeding",
+     "note": "my best friend says its normal but i dont think its normal to bleed through my uniform in PE, it's happened twice this term",
+     "expected": [
+      "bleeding"
+     ],
+     "abstained": [
+      "other-person",
+      "negated"
+     ]
+    },
+    {
+     "id": "blind-67",
+     "slice": "mixed",
+     "kind": "pain",
+     "note": "my gf gets cramps too but hers go away, mine keep me home from uni for 2 days every month",
+     "expected": [
+      "pain",
+      "timing",
+      "impact"
+     ],
+     "abstained": [
+      "other-person",
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind-67",
+     "slice": "mixed",
+     "kind": "timing",
+     "note": "my gf gets cramps too but hers go away, mine keep me home from uni for 2 days every month",
+     "expected": [
+      "pain",
+      "timing",
+      "impact"
+     ],
+     "abstained": [
+      "other-person",
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind-67",
+     "slice": "mixed",
+     "kind": "impact",
+     "note": "my gf gets cramps too but hers go away, mine keep me home from uni for 2 days every month",
+     "expected": [
+      "pain",
+      "timing",
+      "impact"
+     ],
+     "abstained": [
+      "other-person",
+      "other-person"
+     ]
+    },
+    {
+     "id": "blind-70",
+     "slice": "mixed",
+     "kind": "cycle",
+     "note": "No clots, no flooding. Just periods that come every 6 to 10 weeks with no pattern.",
+     "expected": [
+      "cycle"
+     ],
+     "abstained": [
+      "negated",
+      "negated"
+     ]
+    },
+    {
+     "id": "blind-71",
+     "slice": "mixed",
+     "kind": "pain",
+     "note": "the doctor said \"its just bad cramps\" but i have them every period and the heating pad and naproxen do nothing",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "quoted"
+     ]
+    },
+    {
+     "id": "blind-71",
+     "slice": "mixed",
+     "kind": "relief",
+     "note": "the doctor said \"its just bad cramps\" but i have them every period and the heating pad and naproxen do nothing",
+     "expected": [
+      "pain",
+      "relief"
+     ],
+     "abstained": [
+      "quoted"
+     ]
+    },
+    {
+     "id": "blind-72",
+     "slice": "mixed",
+     "kind": "sex",
+     "note": "Peeing is fine. Sex is not, it hurts deep every single time.",
+     "expected": [
+      "sex"
+     ],
+     "abstained": [
+      "negated"
+     ]
+    }
+   ]
+  }
+ },
+ "attribution": {
+  "development": {
+   "ruleTp": 20,
+   "modelTp": 14,
+   "ruleFp": 0,
+   "modelFp": 2
+  },
+  "blind1": {
+   "ruleTp": 47,
+   "modelTp": 7,
+   "ruleFp": 1,
+   "modelFp": 4
+  },
+  "blind2": {
+   "ruleTp": 65,
+   "modelTp": 3,
+   "ruleFp": 3,
+   "modelFp": 2
+  }
+ }
+}

@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrlrrrrr@{}}\toprule
+Holdout group & n & Pos. & Feature set & AUROC & 95\% CI & Sens. & Spec. & Brier \\\midrule
+All & 135 & 44 & History proxies (7) & 0.884 & [0.818, 0.942] & 63.6 & 91.2 & 0.123 \\
+ &  &  & + labs (12) & 0.893 & [0.834, 0.945] & 61.4 & 92.3 & 0.120 \\
+ &  &  & + ultrasound (16) & 0.964 & [0.915, 0.993] & 84.1 & 96.7 & 0.062 \\
+\addlinespace
+25 and over & 123 & 38 & History proxies (7) & 0.876 & [0.798, 0.936] & 60.5 & 90.6 & 0.125 \\
+ &  &  & + labs (12) & 0.885 & [0.817, 0.938] & 57.9 & 91.8 & 0.122 \\
+ &  &  & + ultrasound (16) & 0.961 & [0.909, 0.994] & 81.6 & 96.5 & 0.063 \\
+\addlinespace
+Under 25 & 12 & 6 & History proxies (7) & 0.917 & [0.722, 1.000] & 83.3 & 100.0 & 0.103 \\
+ &  &  & + labs (12) & 0.917 & [0.722, 1.000] & 83.3 & 100.0 & 0.093 \\
+ &  &  & + ultrasound (16) & 1.000 & degenerate & 100.0 & 100.0 & 0.050 \\
+\bottomrule\end{tabular}

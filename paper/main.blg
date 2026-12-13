@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: refs.bib
+Warning--can't use both volume and number fields in epstein2020
+Warning--can't use both volume and number fields in shipp2020
+You've used 62 entries,
+            2773 wiz_defined-function locations,
+            993 strings with 18457 characters,
+and the built_in function-call counts, 33018 in all, are:
+= -- 3025
+> -- 1976
+< -- 34
++ -- 671
+- -- 609
+* -- 2862
+:= -- 5040
+add.period$ -- 242
+call.type$ -- 62
+change.case$ -- 370
+chr.to.int$ -- 62
+cite$ -- 126
+duplicate$ -- 1388
+empty$ -- 2594
+format.name$ -- 692
+if$ -- 6936
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 56
+newline$ -- 374
+num.names$ -- 248
+pop$ -- 664
+preamble$ -- 1
+purify$ -- 308
+quote$ -- 0
+skip$ -- 1123
+stack$ -- 0
+substring$ -- 1463
+swap$ -- 181
+text.length$ -- 14
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 682
+warning$ -- 2
+while$ -- 291
+width$ -- 0
+write$ -- 920
+(There were 2 warnings)

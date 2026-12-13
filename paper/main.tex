@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{array}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.08}
+
+\title{\textbf{Dismissed}: A Local-First Visit-Preparation Tool for Menstrual\\and Pelvic Symptoms, with an Evidence-Calibrated\\Evaluation of Its Abstention-First Extractor}
+\author{Aaron Qin}% TODO: add co-authors and affiliations before submission
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Studies report that people with recurrent period or pelvic symptoms often wait years for a diagnosis, and surveys find that many young people regard such symptoms as normal. Dismissed is a local-first web application that helps a patient organize a symptom history before an appointment. It proposes structured details from free text with the source wording attached, matches confirmed details against published symptom lists without producing a risk score, restates patient wording in clinical language with its source, and exports a one-page brief. We describe how each design commitment answers a specific finding in the literatures on diagnostic delay, symptom-based prediction, personal informatics, and clinical language processing. This is an engineering and design case study: we evaluate only the parts that can be measured offline, on synthetic notes, with no patients or clinicians involved. On its single clean blind run (80 notes), the extractor reaches 80.7\% micro-F1; after later fixes the same set gives 81.4\% (95\% bootstrap CI 72.9 to 88.5). The logistic-regression component adds 22.8 F1 points over the phrase rules on development notes but only 1.2 points (CI $-$1.5 to $+$4.3) on fresh text, so the rules carry nearly all of the performance. Two mechanisms account for the largest ablation effects: removing the negation blocker adds 15 false positives, and removing the asserted-negation exception loses 9 true positives. Half of the missed labels (13 of 26) trace to one error, a negation cue suppressing affirmative symptoms in the same clause. A re-reading of the app's PCOS feature benchmark notes that its headline AUROC of 0.884 uses inputs that overlap with diagnostic criteria, and that its under-25 subgroup contains 12 people. The encoded adolescent cycle thresholds agree with the guideline at all 143 grid points we tested. We report no patient or clinician outcomes, and NICE-derived content was not verifiable; a clinician-vignette protocol is included for the next step.
+\end{abstract}
+
+\section{Introduction}
+Dysmenorrhea is common in young people \citep{ju2014}, and the conditions behind the most severe pelvic pain, such as endometriosis, as well as polycystic ovary syndrome (PCOS), are often diagnosed late. Studies in several countries document diagnostic delays measured in years for endometriosis \citep{hudelist2012,staal2016,greene2009,ballard2006}, and women with PCOS report delayed diagnosis and a lack of information \citep{gibsonhelm2017}. Part of the delay starts before the appointment. In an Australian survey of 4202 young women, about half of those with significant dysmenorrhea thought their period was normal, and most did not seek medical advice \citep{armour2021}; in a rural Malaysian school survey, 76.1\% of 1295 girls believed dysmenorrhoea was a normal part of the cycle and 14.8\% sought treatment \citep{wong2011}. Part of it happens in the room, where research on pain care describes gendered norms and bias toward patients with pain \citep{hoffmann2001,samulowitz2018,chen2008} and where the experience of not being believed has been analyzed as epistemic injustice and ``medical gaslighting'' \citep{carel2014,sebring2021}.
+
+Clinical guidance says what a history should contain. NICE lists symptom groups that should prompt clinicians to consider endometriosis \citep{nice73}, ESHRE and others describe symptom-led diagnosis \citep{becker2022,agarwal2019}, and the PCOS guideline defines irregular cycles by years since the first period \citep{teede2023,pena2025}. Our design hypothesis is that a young person who has never seen those lists has no easy way to arrive with a history in that form. Dismissed is our attempt to close that gap: a browser application that helps someone assemble a history, see which parts of it match published lists, and take a one-page brief and a few sourced questions into the visit.
+
+\paragraph{Scope.} This is an engineering and design case study with an offline, synthetic evaluation. It does not test whether Dismissed helps patients or clinicians, and its clinical content has not been reviewed by a clinician.
+
+\paragraph{What this paper does.} The project shipped as a working prototype with an extraction pipeline, a frozen blind test set, and a documented offline benchmark. This paper (i) explains the design as a response to specific prior findings (Sections~\ref{sec:related}--\ref{sec:system}); (ii) reports a commit-resolved, uncertainty-aware evaluation of the extractor that the project's own documentation did not include: bootstrap intervals, component ablations, a lexical-overlap check, an error taxonomy and a threshold sensitivity analysis (Section~\ref{sec:results}); (iii) re-reads the PCOS benchmark for circularity, base-rate and subgroup problems; and (iv) audits the encoded guideline rules against primary sources where access allowed.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A design analysis that links six commitments of Dismissed to prior findings and states what evidence exists for each (Table~\ref{tab:map}).
+\item A reproducible evaluation of the extractor on three note sets, replayed across all 16 commits of the repository. The rule layer accounts for nearly all of the fresh-text performance; the learned layer does not measurably add to it.
+\item A quantified account of why the extractor is conservative: ablating each context blocker changes false positives and recall in different directions, and the largest residual error is one negation-scope failure.
+\item A critique of the PCOS feature experiment and a conformance check of the app's age-staged cycle thresholds.
+\item A runnable protocol for a clinician-vignette pilot. We have not run it, and we make no claim about clinical utility.
+\end{enumerate}
+
+\section{Background and Related Work}\label{sec:related}
+\paragraph{Diagnostic delay and dismissal.} Reviews of endometriosis describe symptom-based clinical suspicion as the entry point to care \citep{zondervan2020,horne2022,agarwal2019}, and adolescent-specific guidance exists for dysmenorrhea and endometriosis \citep{acog760}, including a position that the menstrual cycle be treated as a vital sign \citep{acog651}. The impact on quality of life and work productivity has been quantified across ten countries \citep{nnoaham2011}. The quantitative evidence on normalization comes from surveys of young people \citep{armour2021,wong2011}; qualitative, philosophical and sociological work examines how delay and disbelief arise in interactions with clinicians \citep{ballard2006,carel2014,sebring2021}. \emph{What we take from this:} the first thing a tool can do is let the person see their own words next to how a clinician would read them, with the source, and be candid that self-advocacy cannot repair a system problem.
+
+\paragraph{Symptom-based prediction.} The best-known symptom model for endometriosis was developed and validated in 1396 symptomatic women scheduled for laparoscopy; menstrual dyschezia and a history of benign ovarian cysts were the strongest predictors, and any-stage disease was predicted relatively poorly (AUC 0.683) \citep{nnoaham2012}. Machine-learning screening approaches have since been proposed \citep{bendifallah2022}, and public PCOS datasets exist for classifier development \citep{kaggle_pcos}. Two methodological points matter for a consumer tool. Diagnostic accuracy measured in a referred, surgically scheduled population may not transfer to self-selected users \citep{ransohoff1978}, and risk outputs need calibration before they mean much to an individual \citep{vancalster2019}; reporting standards for prediction models exist for these reasons \citep{collins2015}. \emph{What we take from this:} show patterns with evidence, not a probability.
+
+\paragraph{Personal informatics, patient-generated data, and privacy.} Menstrual tracking has been studied as a form of self-tracking \citep{epstein2017,levy2019}, and the personal-informatics literature gives stage-based accounts of why people track and where tracking fails \citep{li2010,epstein2020}. Patient-generated data have been analyzed as boundary-negotiating artifacts that mediate patient-provider collaboration \citep{chung2016}, and clinicians face recurring barriers in using them \citep{west2018}. Question prompt lists, which give patients prepared questions to bring to a visit, have been evaluated in oncology \citep{brandes2015}. Non-peer-reviewed visit-preparation worksheets for teens exist \citep{swhr2024}, and consumer symptom diaries that export clinician-facing reports exist as app-store products; we found no published evaluation of either kind. In endometriosis, validated diaries exist for trials \citep{deal2010}, a review covers digital symptom tracking \citep{edgley2023}, a 2026 realist synthesis examines symptom-reporting tools in primary care \citep{silveira2026}, and a protocol for a systematic review of tracking apps has been registered \citep{ortoleva2025}. Intimate data in fertility technologies raise acute privacy concerns \citep{shipp2020,mehrnezhad2021}, and local-first designs keep the primary copy of data on the user's own device \citep{kleppmann2019}; survivors of intimate partner abuse describe privacy and security practices that shape how they use technology \citep{matthews2017}. \emph{What we take from this:} start empty, store locally, offer a quick exit, and make the output a one-page artifact designed for a clinician to read.
+
+\paragraph{Clinical language processing.} Negation, experiencer, and temporality are classic problems; NegEx addresses negation and ConText adds experiencer and temporal status in clinician-written text \citep{chapman2001,harkema2009}, large pipelines such as cTAKES package them \citep{savova2010}, and negation generalizes less well across corpora than benchmarks suggest \citep{wu2014}. Consumer health vocabularies document the gap between patient and professional wording \citep{zeng2006}. Recent work extracts menstrual characteristics from clinical notes \citep{shopova2025} and structured fields from endometriosis ultrasound reports with a human in the loop \citep{li2026endoextract}. We did not find prior evaluated work that extracts structured symptom suggestions from \emph{patient-written} menstrual notes with explicit abstention classes (negated, uncertain, attributed to another person, hypothetical, quoted), though our search (PubMed, Crossref, arXiv and general web search, December 2026) was not a systematic review. \emph{What we take from this:} use the experiencer and negation distinctions from ConText as abstention classes, and always show the source span.
+
+\paragraph{Evaluation practice.} Selective prediction, or learning with a reject option, trades coverage for reliability \citep{geifman2017,hendrickx2024}. Adapting a system to errors seen in a held-out set compromises that set as an independent final test \citep{dwork2015}, and leakage is a common source of inflated results in applied machine learning \citep{kapoor2023}. Behavioral test suites expose capability gaps that aggregate accuracy hides \citep{ribeiro2020}, and model-written evaluations are useful but carry artifacts \citep{perez2023}. Human-AI interaction guidelines ask systems to show uncertainty and support correction \citep{amershi2019}. \emph{What we take from this:} freeze test sets by hash, retire a blind set once its errors are read, and report uncertainty on every comparison.
+
+\begin{table}[t]
+\centering\small
+\caption{How prior findings map to design commitments and to the evidence reported here. ``Offline'' means measured in this paper without participants.}\label{tab:map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Prior finding & Design commitment in Dismissed & Evidence status \\\midrule
+Young people normalize pain; clinicians dismiss \citep{armour2021,wong2011,hoffmann2001} & Show the person's words beside the clinical phrase and source; eight sourced ``when they say\dots'' cards; visit log of what was tried & Offline: 8/8 cards sourced, 118-character maximum question; reading level measured. No user data. \\
+Symptom models were validated in surgical cohorts; external performance is uncertain \citep{nnoaham2012,ransohoff1978} & Patterns matched to published lists; no probability shown & Offline: limits statement; PCOS benchmark critiqued (Sec.~\ref{sec:pcos}). \\
+Negation and experiencer errors in clinical NLP \citep{chapman2001,harkema2009,wu2014} & Five abstention classes; user confirms every suggestion; source span always shown & Offline: ablations and error taxonomy (Sec.~\ref{sec:blockers}--\ref{sec:errors}). \\
+Selective prediction \citep{hendrickx2024} & Abstain when context is unsafe; report held-back clauses & Offline: 5/28 empty-label notes yield output (hybrid). \\
+Intimate data are sensitive \citep{shipp2020,mehrnezhad2021,kleppmann2019} & No account, local storage, on-device OCR and extraction, quick exit & Not measured; design review only. \\
+Patient data must fit the clinic \citep{chung2016,west2018} & One-page brief with trimmed sections & Not measured; vignette protocol written, not run. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Dismissed System}\label{sec:system}
+Dismissed is a React and TypeScript single-page application that runs in the browser (about 4.9 thousand lines across the application, relay, and tests; 27 automated tests). It opens empty and saves to local storage; an example record made of fictional notes is opt-in and never overwrites user data. Figure~\ref{fig:arch} gives the data flow.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, text width=2.45cm, inner sep=2pt, fill=white}, arr/.style={-{Stealth[length=1.8mm]}, thick}]
+\node[box] (in) at (0,0) {Free-text note\\(typed, dictated, or screenshot OCR)};
+\node[box] (clause) at (3.1,0) {Clause splitter\\(sentences, ``but'')};
+\node[box] (block) at (6.2,0) {Context blockers: negated, uncertain, other person, hypothetical, quoted};
+\node[box, minimum height=7mm] (rules) at (9.3,0.75) {Phrase rules\\(10 categories)};
+\node[box, minimum height=7mm] (model) at (9.3,-0.75) {Logistic model\\(threshold 0.66)};
+\node[box] (sug) at (12.4,0) {Suggestions with source span};
+\node[box, fill=black!8] (conf) at (12.4,-2.5) {User confirms, edits, or skips};
+\node[box] (diary) at (9.3,-2.5) {Diary, guided history, visit log};
+\node[box] (pat) at (6.2,-2.5) {Patterns and PMOS checklist (no score)};
+\node[box] (brief) at (3.1,-2.5) {One-page brief (PDF) with sourced questions};
+\node[box] (dis) at (0,-2.5) {``When they say\dots'' clinical-language cards};
+\draw[arr] (in)--(clause); \draw[arr] (clause)--(block);
+\draw[arr] (block.east)--++(0.35,0)|-(rules.west); \draw[arr] (block.east)--++(0.35,0)|-(model.west);
+\draw[arr] (rules.east)--++(0.35,0)|-(sug.west); \draw[arr] (model.east)--++(0.35,0)|-(sug.west);
+\draw[arr] (sug)--(conf); \draw[arr] (conf)--(diary); \draw[arr] (diary)--(pat); \draw[arr] (pat)--(brief); \draw[arr] (dis)--(brief);
+\end{tikzpicture}}
+\caption{Data flow. Extraction, OCR and storage run on the device; dictation uses an on-device speech pack where the browser has one, and otherwise only on explicit opt-in the browser's own speech service. Urgent-care and crisis wording is detected on the same clauses and shown separately; it is not part of the evaluated labels.}\label{fig:arch}
+\end{figure}
+
+\subsection{Abstention-first extraction}
+A web worker splits a note into clauses at sentence punctuation and at ``but''/``however'' (unless the sentence contains a quotation, a question, or an asserted negation). Each clause first meets five blockers, tested in this order: quoted or referenced text (``TikTok says\dots''), mention of another person (``my sister has\dots''), hypothetical wording (``what if\dots''), uncertainty (a question mark, ``maybe'', ``not sure''), and negation or past-only wording (``no'', ``never'', ``used to'', contractions in \emph{n't}, ``fine now''). A blocked clause is recorded as an abstention with a reason. An \emph{asserted-negation exception} handles statements that are grammatically negative but describe a symptom (``naproxen didn't help'', ``haven't had a period in five months'', ``can't get out of bed''): such clauses lift the negation blocker only, and only for the categories the exception pattern asserts (the relief exception also permits a pain suggestion); the learned model is not consulted for them.
+
+Unblocked clauses are scored by two components. Ten phrase-rule regular expressions cover pain, timing, bleeding, bowel pain, bladder pain, pain with sex, pain relief not helping, daily impact, cycle regularity, and skin or hair changes. The categories follow NICE symptom groups \citep{nice73,nice88} and the PCOS guideline features \citep{teede2023}; bowel and bladder are separate because only bowel pain held up in the Nnoaham models \citep{nnoaham2012}. A one-vs-rest logistic regression is trained deterministically on 89 hand-written synthetic snippets, with token, concept-cue, bigram, character-trigram and concept-pair features, 52 epochs, an L2 weight of 0.007 and a positive-class weight of 1.45. A category is suggested when its probability reaches 0.66, an engineering choice. In hybrid mode, a rule hit takes precedence and the higher-scoring model hit fills the remaining categories; a relief suggestion from the model is dropped if the clause says the medicine helps. Every suggestion keeps its character offsets, and the person confirms, edits or skips it.
+
+\subsection{Patterns, translation, visits, and the brief}
+\textbf{Patterns, not scores.} Nine pattern entries (for example pain with daily impact, pain with bowel movements during periods, deep pain with sex, heavy bleeding, pain relief not helping, history of ovarian cysts) match what the person confirmed, answered or logged against published lists, and each shows the person's own evidence, a reason a clinician may ask, a source, and a question. A PMOS checklist (the renamed PCOS \citep{teede2026}) stages irregular-cycle thresholds by years since first period and marks every criterion that needs an examination or test as such.
+\textbf{Translation.} Each confirmed detail is paired with the guideline phrase for it and its source; eight common brush-offs (for example ``it's just a bad period'', ``you're too young'') each carry what the guidance says and one question that fits the brief's 120-character field.
+\textbf{Visits.} A log records who was seen, which brush-offs were heard, what was tried, and whether it helped. When painkillers or hormonal treatment are logged as no change or worse and there has been no referral, the screen cites the NICE advice to consider referral when first treatment is not effective, and the brief states only the facts.
+\textbf{Brief and safety.} A one-page PDF includes a pain-by-cycle-day chart, patterns, visits, and questions, shrinking the chart and trimming sections before anything spills past the footer. Urgent-care wording (fainting, fever or possible pregnancy with pain) and self-harm wording trigger separate guidance, with crisis lines shown beneath a set of 40 supportive notes. An encrypted relay and read-only clinician links, and a counterbalanced clinician-review module, exist behind a build flag and are not evaluated here.
+
+\section{Evaluation Method}\label{sec:method}
+\paragraph{Note sets.} Table~\ref{tab:sets} describes the three sets. The \emph{development} set (59 notes) was used while building the extractor, and some cue words were chosen after seeing it. \emph{Blind set 1} (72 notes) was written by a separate language-model agent without access to the code, run once, then retired when its errors were inspected and the rules were edited. \emph{Blind set 2} (80 notes) was written the same way, frozen by SHA-256 (checked by a test), and run once before any further change. After that run the author fixed several holes found with hand-written probe notes, so the current code no longer gives the frozen result. The training snippets (89) are disjoint from all evaluation notes by a normalized-text test in the repository.
+
+\paragraph{Label provenance.} Gold labels are category-presence labels per note, assigned by the same agent that wrote each blind note, with no independent annotator, annotation guideline beyond the category definitions, or adjudication; notes that deny, attribute, hypothesize or place a symptom in the past carry empty labels. We therefore treat label noise as unmeasured. The set 2 file and its hash are in the repository; the writing prompt is not.
+
+\paragraph{Metrics.} Each note has a set of gold categories and a set of predicted categories; precision, recall and F1 are micro-averaged over (note, category) decisions. An \emph{empty-label note} has no gold categories (controls and hard negatives such as denied, attributed, hypothetical or past-only symptoms); a prediction on such a note is an unsupported emission. We resample \emph{notes} with replacement 10,000 times (seed 20261212) to obtain percentile intervals, which respects the correlation among labels within a note, and we compute paired differences from the same resamples. Single-run results on 59 to 80 notes cannot support fine distinctions, and we say so where it matters.
+
+\paragraph{Replay and ablation.} We extracted every one of the 16 commits to a scratch directory and ran the repository's own evaluator at each (48 runs). For ablations we built a parameterized copy of the extractor with switches for each blocker, the asserted-negation exception, the relief-polarity filter and the model threshold; with all switches at their defaults it reproduces the repository's counts exactly on all nine set-by-mode combinations. The repository source was not modified. Lexical overlap is the maximum Jaccard similarity between a note's word and bigram sets and any training snippet.
+
+\begin{table}[t]
+\centering\small
+\caption{Evaluation sets. OOV is the share of note tokens absent from the 281-word training vocabulary; NN-Jaccard is the similarity to the nearest training snippet.}\label{tab:sets}
+\resizebox{\linewidth}{!}{\input{tables/sets}}
+\end{table}
+
+\section{Results}\label{sec:results}
+\subsection{Headline extraction performance}
+Table~\ref{tab:headline} gives counts and intervals, and Figure~\ref{fig:traj} shows how the numbers moved as the project did. On the one clean blind run (set 2 at commit \texttt{9d6005e}) the hybrid scored 67 true positives, 5 false positives and 27 misses, giving 93.1\% precision, 71.3\% recall and 80.7\% F1 (rules 79.5\%, model 33.6\%). The current code scores 81.4\% on the same notes (Table~\ref{tab:headline}), but this is no longer a blind number. The bootstrap interval for the hybrid on set 2 is 72.9 to 88.5, which is wide, so differences of a few points between systems on this set should be read cautiously.
+
+\begin{table}[t]
+\centering\small
+\caption{Micro-averaged extraction results for the current code. Blind set 2 numbers are post-fix; the frozen run is in Appendix Table~\ref{tab:replay}.}\label{tab:headline}
+\input{tables/headline}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\linewidth]{figs/trajectory.pdf}
+\caption{Micro-F1 at the five measurement states. Gray bands mark sets whose errors had been read when measured. The learned model scores highest on the notes closest to its training text.}\label{fig:traj}
+\end{figure}
+
+\subsection{The learned component does not measurably help on fresh text}\label{sec:model}
+On development notes the hybrid beats rules by 22.8 F1 points (89.5 vs.\ 66.7; paired bootstrap interval 10.7 to 38.5), and the model alone reaches 76.5. On blind set 1 the same comparison is 83.1 vs.\ 79.0 (interval $-$1.3 to $+$10.4), and on blind set 2 it is 81.4 vs.\ 80.2, a difference of 1.2 points (interval $-$1.5 to $+$4.3; positive in 79\% of resamples). Alone, the model falls from 76.5 to 33.6 F1 from development to set 2 (Figure~\ref{fig:ci}). Of the hybrid's 73 predictions on set 2, 68 are correct; 65 true positives and 3 false positives come from rules and 3 true positives and 2 false positives from the model, and the hybrid loses no true positive that rules found. The model's two set-2 false positives are the benign statements ``day 3 of my period, light flow, feeling fine'' and ``period finished after 5 days, back to normal'', each read as the \emph{timing} category.
+
+Two properties of the data explain part of the gap. Notes written for the blind sets are longer (14.8 and 16.4 tokens per note for sets 2 and 1, against 8.2) and less lexically close to the training snippets (sets 2 and 1 respectively: median nearest-neighbor Jaccard 0.11 and 0.12 against 0.17; out-of-vocabulary tokens 38.9\% and 40.6\% against 28.3\%; Table~\ref{tab:sets}). Two development notes have a training neighbor at Jaccard $\ge$ 0.5; no blind note does. Note length, lexical distance, writer and difficulty all differ between the sets, so these figures are possible explanations, not a causal account; what the data do show is that the development set overstates the learned component. Between the two blind sets, one note pair has Jaccard 0.51, a single near-duplicate we regard as immaterial.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.52\linewidth]{figs/blind2_ci.pdf}
+\caption{Blind set 2 micro-F1 with 95\% note-level bootstrap intervals (current code). The rules and hybrid intervals overlap almost completely.}\label{fig:ci}
+\end{figure}
+
+\subsection{What the context blockers buy}\label{sec:blockers}
+Table~\ref{tab:ablation} and Figure~\ref{fig:abl} switch off one component at a time. The negation blocker and the asserted-negation exception are the two mechanisms with large, opposite effects. Removing the blocker adds 15 false positives on set 2 (and 12 on set 1) for a gain of 5 true positives, and 4 more empty-label notes yield output (9 instead of 5). Removing the exception loses 9 true positives on set 2 and 10 on set 1 with no change in false positives, reducing F1 by 6.8 and 9.8 points; much of the system's recall on phrases such as ``didn't even touch them'' and ``haven't had a period in 5 months'' depends on it. The other-person blocker mostly protects precision on development notes ($-$4.5 F1 when removed) and has small, mixed effects on blind sets. The quote and hypothetical blockers change nothing on set 2, which has few such notes, so these data do not show that they work; they are retained on the strength of the development set and of the unit tests. On set 1, removing the quote or other-person blocker \emph{raises} F1 by about one point, at the price of 1 and 4 additional false positives, and the other-person change takes output on empty-label notes from 2 to 5 (Table~\ref{tab:ablation}). F1 therefore under-weights what the blockers are for, and a safety-oriented metric such as output on empty-label notes should be reported next to it. Hybrid output on set 2's 28 empty-label notes is 5 notes (17.9\%, Wilson interval 7.9\% to 35.6\%); 3 of the 16 hard negatives and 2 of the 12 controls. Rules alone output on 3 of the 28 (10.7\%). The closest thing we have to a keyword baseline is the rule layer with all five blockers off: on set 2 it scores 77.1 F1 (81.2 precision, 73.4 recall) with 16 false positives and output on 9 of the 28 empty-label notes, against 80.2 F1, 3 false positives and 3 notes for the rules with blockers. The F1 gap is small; the difference in unsupported output is not. A NegEx-style or ConText-style baseline was not run.
+
+\begin{table}[t]
+\centering\small
+\caption{Component ablations of the hybrid. $\Delta$FP and $\Delta$FN are changes in counts relative to the full extractor on set 2. ``Notes with output'' counts empty-label notes on which at least one suggestion appears.}\label{tab:ablation}
+\input{tables/ablation}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.9\linewidth]{figs/ablation.pdf}
+\caption{Change in hybrid F1 when each component is removed.}\label{fig:abl}
+\end{figure}
+
+\subsection{Where it still fails}\label{sec:errors}
+Set 2 leaves 26 missed labels across 19 notes and 5 false positives (Table~\ref{tab:errors}; per-category recall in Table~\ref{tab:category}). The largest group, 13 labels in 8 notes, is a single mechanism: a negation or past-only cue (\emph{didn't}, \emph{hasn't}, \emph{not}, \emph{used to}, \emph{don't}) appears in a clause that also asserts symptoms, and the clause-level blocker has no notion of scope. ``The pill didn't fix the pain, still a 7/10 every month just before i bleed, and pooping hurts then too'' loses all four of its labels. The asserted-negation exception only covers phrasings it lists; ``didn't fix'' is not one of them. A second group (3 labels) is a symmetric over-trigger of the other-person blocker, where a partner or relative is mentioned in an otherwise first-person sentence. Six labels have no rule or model coverage (``TTM'' for time to menstruation, ``weeing'') and four are plain rule gaps. The three rule false positives all involve third-party or reported wording that the quote and other-person patterns do not list (``bestie's cycle'', ``read online that\dots'', ``health class said\dots''). Pain relief not helping is the weakest category (2 of 7), which matches the project's own report.
+
+As a headroom calculation, not a result: if the 13 negation-scope labels were recovered with no new false positives, set 2 would have 81 true positives, 5 false positives and 13 misses, a precision of 94.2\%, recall of 86.2\% and F1 of 90.0\%. A scope-aware negation step in the manner of NegEx and ConText \citep{chapman2001,harkema2009} is therefore the most valuable next change, and because we have already read set 2's errors, its effect has to be measured on a new blind set.
+
+\begin{table}[t]
+\centering\small
+\caption{Failure modes on blind set 2 (hybrid, current code). The first four rows partition the 26 missed labels; the last two rows partition the 5 false positives.}\label{tab:errors}
+\input{tables/errors}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Blind set 2 recall by category (current code).}\label{tab:category}
+\input{tables/category}
+\end{table}
+
+\subsection{Adaptive analysis and the cost of reading errors}
+The replay (Appendix Table~\ref{tab:replay}) shows what reading a blind set's errors does. At its first run, blind set 1 gave rules 55.8, model 39.6, and hybrid 65.0 (10 false positives, 32 misses). A 37-line change to the rules and the negation and other-person checks (23 insertions, 14 deletions in two files) followed; the rules rose by 23.2 points and the hybrid by 18.1, while the model, which was not retrained, moved by $-$0.9. Set 1 is then development data, and its 83.1 is optimistic by construction. The informative check came next: a new blind set scored 80.7 for the hybrid and 79.5 for the rules, within 2.4 and 0.5 points of the post-edit set-1 scores. The two sets differ in content, so this does not prove the edits generalized, but it suggests the edits did not simply memorize set 1. The project's rule of thumb, that any change made after looking at blind-set errors turns the set into development data, is the right one, and the repository's SHA-256 check on set 2 makes accidental editing hard \citep{dwork2015}.
+
+\subsection{Threshold sensitivity}
+The shipped threshold of 0.66 was an engineering choice. Table~\ref{tab:threshold} varies it for the model alone and for the hybrid on set 2. This is a sensitivity analysis on a set whose errors we have read, not a tuning exercise. Across the seven thresholds tested (0.40 to 0.90) hybrid F1 stays between 80.2 and 81.4, because rules supply most of the output; the model alone peaks at 43.6 when the threshold is lowered to 0.40, still far below the rules.
+
+\begin{table}[t]
+\centering\small
+\caption{Threshold sensitivity on blind set 2 (current code).}\label{tab:threshold}
+\input{tables/threshold}
+\end{table}
+
+\subsection{The PCOS feature experiment}\label{sec:pcos}
+The app's research view reports an offline experiment on a public 541-record PCOS dataset \citep{kaggle_pcos}. The committed aggregate (the repository holds no patient-level rows) gives a fixed 135-record holdout with 44 positives, trained on 406, with a seed of 417 and a stratification by diagnosis and age under 25. We take the results as reported (Table~\ref{tab:pcos}, Figure~\ref{fig:pcos}); we did not rerun the experiment because the dataset is not in the repository and we did not obtain it, and we could not verify the dataset's provenance beyond its Kaggle listing. Three points follow from reading it against the guideline and the prediction-model literature.
+
+\emph{Circularity.} The seven ``history proxy'' inputs include cycle regularity, cycle length, and excess hair growth. Irregular cycles (oligo- or anovulation) and clinical or biochemical hyperandrogenism are two of the three Rotterdam criteria, and the adolescent recommendations require both \citep{rotterdam2004,teede2023,pena2025}. A history-only AUROC of 0.884 (CI 0.818 to 0.942) therefore plausibly measures in part how well a classifier recovers the definition of the label, not how well a diary predicts a diagnosis; the degree depends on how this dataset's labels were assigned, which we could not verify, and the proxies are not identical to confirmed criteria. Adding laboratory values and ultrasound features raises the AUROC to 0.964, a paired gain over history of 0.079 (CI 0.032 to 0.133), which is expected since polycystic morphology is the third criterion.
+
+\emph{Base rate.} At the history model's operating point (sensitivity 63.6\%, specificity 91.2\%), the positive predictive value depends on prevalence (Table~\ref{tab:ppv}). With the 2026 consensus statement's figure of one in eight women \citep{teede2026}, it is 50.8\%; at the cohort's own 32.7\%, it is 77.9\%. Accuracy measured in a cohort enriched for the condition could overstate what a user would see \citep{ransohoff1978}. These PPV values are an illustration under stated assumptions, not estimates for any population.
+
+\emph{Subgroups.} The cohort's youngest member is 20 and the oldest 48, so there are no adolescents at all. The ``under 25'' group has 12 people (6 positives) and an interval of 0.722 to 1.000 for the history model; the experiment gives no estimate for teenagers. The authors' own documentation says this; we repeat it because the headline figure is easy to quote without it. The app uses aggregate figures only to explain how clinical features change what a model can learn, and does not use the classifier.
+
+\begin{table}[t]
+\centering\small
+\caption{Reported PCOS holdout results (aggregate JSON committed to the repository). Intervals are from the repository's paired bootstrap within diagnosis labels; ``degenerate'' means the resampled AUROC was 1.000 in every resample.}\label{tab:pcos}
+\input{tables/pcos}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.52\linewidth]{figs/pcos_auc.pdf}
+\caption{Holdout AUROC by group and feature set, with 95\% bootstrap intervals. The under-25 ultrasound model separates all 12 people, so its interval collapses to a point and is omitted; with six positives and six negatives this is not evidence of certainty.}\label{fig:pcos}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Illustrative PPV and NPV of the history-only model at its holdout sensitivity and specificity, at assumed prevalences.}\label{tab:ppv}
+\input{tables/ppv}
+\end{table}
+
+\subsection{Fidelity of encoded guideline content}
+We checked the content that can be tested mechanically or against sources we could read. (1) \emph{Cycle thresholds.} Against the adolescent recommendations' table (normal in the first year after the first period; 1 to under 3 years, shorter than 21 or longer than 45 days; 3 years onward, shorter than 21 or longer than 35 days; any cycle over 90 days from the first year) \citep{pena2025}, the app's function agrees at all 143 combinations of eleven years-since-menarche values and thirteen cycle lengths, including every boundary value. The guideline's additional criterion of fewer than 8 cycles per year for the adult range is not encoded. (2) \emph{Adolescent logic.} The app treats a single feature as a possible increased risk with reassessment, and keeps ultrasound and AMH out of adolescent criteria; both statements are consistent with the adolescent text we could read. The app ties the ultrasound and AMH exclusion to ``8 years since a first period'', a framing that the adolescent text we retrieved uses for reassessment; we did not verify the eight-year ultrasound statement verbatim. (3) \emph{NICE statements.} The NICE pages (NG73 and NG88) returned an access error to our automated reader, so we could not verify the dismissal cards' paraphrases of NICE advice (for example that a normal scan does not rule out endometriosis, or the full blood count and bleeding-disorder recommendations). These are not independently verified in this study and need a clinician or a manual check; wherever this paper describes NICE content, it reports what the app encodes. (4) \emph{Wording to recheck.} The documentation states that the Nnoaham model's 0.683 AUC is ``without ultrasound''; the abstract we read reports 68.3 for any-stage disease while noting that ultrasound evidence improves prediction, so the qualifier should be checked against the full text. We quote the 0.683 figure without the qualifier.
+
+\paragraph{Readability.} The eight card explanations average a Flesch-Kincaid grade of 10.4 (range 7.7 to 13.9; heuristic syllable counts), and the ten clinical-language phrases average 9.9, while the eight bring-to-the-visit questions average 3.6 and the 40 supportive notes 3.1. For an application aimed at teens and young adults, the card explanations are the least accessible of the four text sets we measured and the first candidate for plain-language revision and user testing.
+
+\section{Discussion}
+\paragraph{What the evidence supports.} On fresh synthetic text, a transparent rule layer with explicit abstention reaches precision around 93\% and recall around 72\% (the clean run missed 27 of 94 labels), and produces no output on most empty-label notes (23 of 28 for the current hybrid). The learned component is not needed to explain that result, and its apparent value on development notes disappears on blind notes. We would not claim the logistic regression is useless, since its three true positives on set 2 are real and the interval on its contribution includes a plausible benefit of about four points, but the burden of proof has moved. A larger and more varied training set, or a pretrained encoder, would have to show a gain on a new blind set to be worth shipping.
+
+\paragraph{What it does not support.} Nothing here shows that the brief improves a visit, that people understand the patterns, or that clinicians find the output faithful. No human subject data were collected. The ground truth for the blind sets came from a language-model agent's notion of how a young person writes; it was independent of the extractor's code, but model-written evaluations carry their own artifacts \citep{perez2023}, and the extractor was also written with model assistance, so shared idioms are possible. Text from real teenagers, including other languages and dialects, is the central missing test. The clinical content has not been reviewed by a clinician, and NICE-derived paraphrases are unchecked here.
+
+\paragraph{Safety and scope.} Recall of about 72\% means that roughly one expressed symptom in four is not suggested; because the person confirms what is shown, a missing suggestion can look like reassurance, and the interface has to make manual addition easy and say so. An unsupported suggestion could anchor a user on a pattern; the source span and the confirmation step reduce this but are untested. Trimming a one-page brief drops content, and the order of trimming has not been evaluated. The urgent-care and crisis wording detectors were not part of the evaluation, so their misses are unmeasured. Local storage reduces exposure but does not establish privacy: browser profiles, backups, exports and the optional speech service all define the boundary, and a shared or monitored device is a threat the quick-exit control only partly addresses \citep{matthews2017}. Any study with minors and intimate health data needs ethics review, assent and consent, a distress procedure and clinical escalation before recruitment.
+
+\paragraph{Design implications.} First, a patient-facing extractor should treat abstention as a measured outcome, with a rate on empty-label notes reported next to F1, since ablating the blockers can raise F1 while making the system less safe (Table~\ref{tab:ablation}). Second, negation needs scope, not just a clause-level flag; ConText-style trigger and scope handling is the obvious upgrade. Third, a tool that refuses to score risk can still be useful if it is clear about why; the PCOS experiment shows how easy it is to produce an impressive AUROC from inputs that encode the definition. Fourth, the card explanations should be rewritten for the audience and tested with it. Fifth, the self-advocacy framing carries a risk that a tool placing the work on the patient reproduces the burden it aims to reduce; the brief should therefore stay factual and the product should say so.
+
+\paragraph{Planned pilot.} The repository includes a counterbalanced fictional-vignette protocol (six cases, each shown once as written and once in a prepared brief, with three yes/no/unclear questions on usefulness, fidelity to source, and safety-relevant additions or omissions, plus time to rating). It treats the six scenarios as a feasibility set and has no diagnostic-accuracy endpoint. A prospective study needs a clinical partner, an ethics determination, consent and assent where applicable, and a statistical analysis plan. The pilot has not been run.
+
+\paragraph{Limitations.} (1) Sets of 59 to 80 notes give wide intervals. (2) Only English text and one writer-agent per blind set. (3) Set 2 is no longer blind for the current code. (4) The ablation harness is a copy of the extractor with switches, verified to reproduce all counts, but ablations are sequential single-component changes and do not capture interactions. (5) The PCOS results are read from an aggregate we could not rerun. (6) Our literature search was targeted, not systematic. (7) The Flesch-Kincaid estimates use a heuristic syllable counter.
+
+\section{Ethics and Reproducibility}
+No human participants took part. The example record and all evaluation notes are fictional. Dismissed provides organization and information, not diagnosis or advice, and says so in the product. The analyses were run on the working tree at repository commit \texttt{3c242f2} (source files unmodified). The repository is local, with no public URL at the time of writing; an archived copy with this commit hash is needed before submission. The extraction evaluation can be reproduced from the repository with \texttt{npm test} and \texttt{npm run evaluate} (adding \texttt{-{}-blind} or \texttt{-{}-blind-1}); our scripts for the bootstrap, ablations, overlap, replay, and tables are in \texttt{paper/analysis}, and every number in the tables and figures is generated from their JSON outputs. The replay reads the evaluator at each commit, so the frozen-run figures can be re-derived from the repository history.
+
+\section{Conclusion}
+Dismissed packages a set of defensible design choices (local storage, sourced translation, patterns instead of scores, abstention-first extraction) around a problem with a long literature of delay and dismissal. On fresh synthetic text the extractor reaches roughly 93\% precision and 72\% recall, and almost all of that comes from its rules. The honest evaluation also finds an avoidable negation-scope error, a learned component without demonstrated benefit, a benchmark that cannot speak to teenagers, and readability that does not yet match the audience. The next evidence has to come from people: real notes, readers, and clinicians.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Replay of extractor scores by commit}
+\begin{table}[h]
+\centering\small
+\caption{Rules / hybrid micro-F1 (\%) at the commits that changed an evaluation state. Each cell shows the score of that set at that commit. Set 2 was added at \texttt{9d6005e}.}\label{tab:replay}
+\input{tables/replay}
+\end{table}
+
+\end{document}

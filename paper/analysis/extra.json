@@ -1,0 +1,43 @@
+{
+ "cycleConformance": {
+  "grid": 143,
+  "mismatches": []
+ },
+ "readability": {
+  "dismissalAnswers": {
+   "n": 8,
+   "mean": 10.36,
+   "median": 10.36,
+   "min": 7.67,
+   "max": 13.91
+  },
+  "dismissalQuestions": {
+   "n": 8,
+   "mean": 3.55,
+   "median": 3.72,
+   "min": 1.54,
+   "max": 5.62
+  },
+  "clinicalReadingPhrases": {
+   "n": 10,
+   "mean": 9.93,
+   "median": 9.05,
+   "min": 6.42,
+   "max": 14.68
+  },
+  "supportNotes": {
+   "n": 40,
+   "mean": 3.12,
+   "median": 3.47,
+   "min": -1.25,
+   "max": 7.19
+  }
+ },
+ "dismissals": {
+  "cards": 8,
+  "withSources": 8,
+  "maxAskLen": 118,
+  "distinctSources": 3,
+  "supportNotes": 40
+ }
+}

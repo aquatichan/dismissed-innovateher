@@ -1,0 +1,8 @@
+epbd|development and validation of the daily electronic Endometriosis Pain and Bleeding Diary
+epdd|The endometriosis daily diary: qualitative research to explore the patient experience of endometriosis and inform the development of a patient-reported outcome for endometriosis-related pain
+tracking2023|Symptom tracking in endometriosis using digital technologies: Knowns, unknowns, and future prospects
+bmjopen2026|realist synthesis symptom reporting tools endometriosis primary care BMJ Open
+armour2021|Armour Menstrual Health Literacy and Management Strategies in Young Women in Australia
+wong2011|Wong Attitudes towards dysmenorrhoea, impact and treatment seeking among adolescent girls: a rural school-based survey
+oliveira2024|Oliveira Understanding AI's Role in Endometriosis Patient Education
+ortoleva2025|Ortoleva Bucher Symptom tracking for endometriosis: a systematic review protocol for mobile applications

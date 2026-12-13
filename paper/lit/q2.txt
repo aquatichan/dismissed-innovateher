@@ -1,0 +1,37 @@
+becker2022|doi:10.1093/hropen/hoac009
+teede2023a|doi:10.1016/j.fertnstert.2023.07.025
+teede2023b|doi:10.1210/clinem/dgad463
+adol2025|doi:10.1186/s12916-025-03901-w
+epstein2017|Epstein Examining Menstrual Tracking to Inform the Design of Personal Informatics Tools CHI 2017
+epstein2020|Epstein Mapping and Taking Stock of the Personal Informatics Literature
+li2010|Li Dey Forlizzi A stage-based model of personal informatics systems
+chung2016|Chung Boundary Negotiating Artifacts in Personal Informatics: Patient-Provider Collaboration with Patient-Generated Data
+west2018|West Common Barriers to the Use of Patient-Generated Data Across Clinical Settings
+shipp2020|Shipp Blasco How private is your period? A systematic analysis of Android menstruation apps
+almeida2021|Almeida Shipp Mehrnezhad Toreini Caring for intimate data in fertility technologies
+kleppmann2019|Kleppmann Local-first software: you own your data, in spite of the cloud
+levy2019|Levy Romo-Aviles A good little tool to get to know yourself a bit better: users' experiences of app-supported menstrual tracking in Europe
+chapman2001|Chapman A simple algorithm for identifying negated findings and diseases in discharge summaries
+harkema2009|Harkema ConText: an algorithm for determining negation, experiencer, and temporal status from clinical reports
+savova2010|Savova Mayo clinical Text Analysis and Knowledge Extraction System (cTAKES): architecture, component evaluation and applications
+wu2014|Wu Negation's not solved: generalizability versus optimizability in clinical natural language processing
+zeng2006|Zeng Tse Exploring and developing consumer health vocabularies
+geifman2017|Geifman El-Yaniv Selective classification for deep neural networks
+hendrickx2024|Hendrickx Machine learning with a reject option: a survey
+perez2023|Perez Discovering language model behaviors with model-written evaluations
+panickssery2024|Panickssery LLM evaluators recognize and favor their own generations
+ribeiro2020|Ribeiro Beyond accuracy: behavioral testing of NLP models with CheckList
+dwork2015|Dwork The reusable holdout: Preserving validity in adaptive data analysis
+roelofs2019|Roelofs A meta-analysis of overfitting in machine learning
+kapoor2023|Kapoor Narayanan Leakage and the reproducibility crisis in machine-learning-based science
+amershi2019|Amershi Guidelines for Human-AI Interaction CHI 2019
+vancalster2019|Van Calster Calibration: the Achilles heel of predictive analytics
+ransohoff1978|Ransohoff Feinstein Problems of spectrum and bias in evaluating the efficacy of diagnostic tests
+collins2015|Collins Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD)
+brandes2015|Brandes Linn Butow van Weert The characteristics and effectiveness of Question Prompt List interventions in oncology
+matthews2017|Matthews Stories from survivors: privacy and security practices when coping with intimate partner abuse
+jones2004|Jones Fitzgerald Endometriosis Health Profile Questionnaire EHP-30 Jones Jenkinson Kennedy Obstetrics Gynecology 2004
+ju2014|Ju Jones Mishra The prevalence and risk factors of dysmenorrhea Epidemiologic Reviews
+bendifallah2022|Bendifallah Machine learning algorithms as new screening approach for patients with endometriosis
+sivajohan2022|Sivajohan Machine learning for endometriosis diagnosis systematic review
+pcosml|machine learning polycystic ovary syndrome diagnosis systematic review

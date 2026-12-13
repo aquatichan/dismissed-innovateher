@@ -1,0 +1,374 @@
+\begin{thebibliography}{62}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2019)Agarwal, Chapron, Giudice, et~al.]{agarwal2019}
+Sanjay~K. Agarwal, Charles Chapron, Linda~C. Giudice, et~al.
+\newblock Clinical diagnosis of endometriosis: a call to action.
+\newblock \emph{American Journal of Obstetrics and Gynecology}, 220\penalty0 (4):\penalty0 354.e1--354.e12, 2019.
+\newblock \doi{10.1016/j.ajog.2018.12.039}.
+
+\bibitem[{American College of Obstetricians and Gynecologists}(2015)]{acog651}
+{American College of Obstetricians and Gynecologists}.
+\newblock Committee opinion no. 651: Menstruation in girls and adolescents: using the menstrual cycle as a vital sign.
+\newblock \emph{Obstetrics \& Gynecology}, 126\penalty0 (6):\penalty0 e143--e146, 2015.
+\newblock \doi{10.1097/aog.0000000000001215}.
+
+\bibitem[{American College of Obstetricians and Gynecologists}(2018)]{acog760}
+{American College of Obstetricians and Gynecologists}.
+\newblock Acog committee opinion no. 760: Dysmenorrhea and endometriosis in the adolescent.
+\newblock \emph{Obstetrics \& Gynecology}, 132\penalty0 (6):\penalty0 e249--e258, 2018.
+\newblock \doi{10.1097/aog.0000000000002978}.
+
+\bibitem[Amershi et~al.(2019)Amershi, Weld, Vorvoreanu, et~al.]{amershi2019}
+Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, et~al.
+\newblock Guidelines for human-ai interaction.
+\newblock In \emph{Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems}, pages 1--13, 2019.
+\newblock \doi{10.1145/3290605.3300233}.
+
+\bibitem[Armour et~al.(2021)Armour, Hyman, Al-Dabbas, et~al.]{armour2021}
+Mike Armour, Mikayla~S. Hyman, Mahmoud Al-Dabbas, et~al.
+\newblock Menstrual health literacy and management strategies in young women in australia: A national online survey of young women aged 13-25 years.
+\newblock \emph{Journal of Pediatric and Adolescent Gynecology}, 34\penalty0 (2):\penalty0 135--143, 2021.
+\newblock \doi{10.1016/j.jpag.2020.11.007}.
+
+\bibitem[Ballard et~al.(2006)Ballard, Lowton, and Wright]{ballard2006}
+Karen Ballard, Karen Lowton, and Jeremy Wright.
+\newblock What’s the delay? a qualitative study of women’s experiences of reaching a diagnosis of endometriosis.
+\newblock \emph{Fertility and Sterility}, 86\penalty0 (5):\penalty0 1296--1301, 2006.
+\newblock \doi{10.1016/j.fertnstert.2006.04.054}.
+
+\bibitem[Becker et~al.(2022)Becker, Bokor, Heikinheimo, et~al.]{becker2022}
+Christian~M Becker, Attila Bokor, Oskari Heikinheimo, et~al.
+\newblock Eshre guideline: endometriosis.
+\newblock \emph{Human Reproduction Open}, 2022\penalty0 (2), 2022.
+\newblock \doi{10.1093/hropen/hoac009}.
+
+\bibitem[Bendifallah et~al.(2022)Bendifallah, Puchar, Suisse, et~al.]{bendifallah2022}
+Sofiane Bendifallah, Anne Puchar, Stéphane Suisse, et~al.
+\newblock Machine learning algorithms as new screening approach for patients with endometriosis.
+\newblock \emph{Scientific Reports}, 12\penalty0 (1), 2022.
+\newblock \doi{10.1038/s41598-021-04637-2}.
+
+\bibitem[Brandes et~al.(2015)Brandes, Linn, Butow, and van Weert]{brandes2015}
+Kim Brandes, Annemiek~J. Linn, Phyllis~N. Butow, and Julia C.~M. van Weert.
+\newblock The characteristics and effectiveness of question prompt list interventions in oncology: a systematic review of the literature.
+\newblock \emph{Psycho-Oncology}, 24\penalty0 (3):\penalty0 245--252, 2015.
+\newblock \doi{10.1002/pon.3637}.
+
+\bibitem[Carel and Kidd(2014)]{carel2014}
+Havi Carel and Ian~James Kidd.
+\newblock Epistemic injustice in healthcare: a philosophial analysis.
+\newblock \emph{Medicine, Health Care and Philosophy}, 17\penalty0 (4):\penalty0 529--540, 2014.
+\newblock \doi{10.1007/s11019-014-9560-2}.
+
+\bibitem[Chapman et~al.(2001)Chapman, Bridewell, Hanbury, Cooper, and Buchanan]{chapman2001}
+Wendy~W. Chapman, Will Bridewell, Paul Hanbury, Gregory~F. Cooper, and Bruce~G. Buchanan.
+\newblock A simple algorithm for identifying negated findings and diseases in discharge summaries.
+\newblock \emph{Journal of Biomedical Informatics}, 34\penalty0 (5):\penalty0 301--310, 2001.
+\newblock \doi{10.1006/jbin.2001.1029}.
+
+\bibitem[Chen et~al.(2008)Chen, Shofer, Dean, et~al.]{chen2008}
+Esther~H. Chen, Frances~S. Shofer, Anthony~J. Dean, et~al.
+\newblock Gender disparity in analgesic treatment of emergency department patients with acute abdominal pain.
+\newblock \emph{Academic Emergency Medicine}, 15\penalty0 (5):\penalty0 414--418, 2008.
+\newblock \doi{10.1111/j.1553-2712.2008.00100.x}.
+
+\bibitem[Chung et~al.(2016)Chung, Dew, Cole, et~al.]{chung2016}
+Chia-Fang Chung, Kristin Dew, Allison Cole, et~al.
+\newblock Boundary negotiating artifacts in personal informatics: Patient-provider collaboration with patient-generated data.
+\newblock In \emph{Proceedings of the 19th ACM Conference on Computer-Supported Cooperative Work \& Social Computing}, pages 770--786, 2016.
+\newblock \doi{10.1145/2818048.2819926}.
+
+\bibitem[Collins et~al.(2015)Collins, Reitsma, Altman, and Moons]{collins2015}
+G.~S. Collins, J.~B. Reitsma, D.~G. Altman, and K.~G.~M. Moons.
+\newblock Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (tripod): the tripod statement.
+\newblock \emph{BMJ}, 350\penalty0 (jan07 4):\penalty0 g7594--g7594, 2015.
+\newblock \doi{10.1136/bmj.g7594}.
+
+\bibitem[Deal et~al.(2010)Deal, DiBenedetti, Williams, and Fehnel]{deal2010}
+Linda~S Deal, Dana DiBenedetti, Valerie~SL Williams, and Sheri~E Fehnel.
+\newblock The development and validation of the daily electronic endometriosis pain and bleeding diary.
+\newblock \emph{Health and Quality of Life Outcomes}, 8\penalty0 (1):\penalty0 64, 2010.
+\newblock \doi{10.1186/1477-7525-8-64}.
+
+\bibitem[Dwork et~al.(2015)Dwork, Feldman, Hardt, Pitassi, Reingold, and Roth]{dwork2015}
+Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold, and Aaron Roth.
+\newblock The reusable holdout: Preserving validity in adaptive data analysis.
+\newblock \emph{Science}, 349\penalty0 (6248):\penalty0 636--638, 2015.
+\newblock \doi{10.1126/science.aaa9375}.
+
+\bibitem[Edgley et~al.(2023)Edgley, Horne, Saunders, and Tsanas]{edgley2023}
+Katherine Edgley, Andrew~W. Horne, Philippa~T.K. Saunders, and Athanasios Tsanas.
+\newblock Symptom tracking in endometriosis using digital technologies: Knowns, unknowns, and future prospects.
+\newblock \emph{Cell Reports Medicine}, 4\penalty0 (9):\penalty0 101192, 2023.
+\newblock \doi{10.1016/j.xcrm.2023.101192}.
+
+\bibitem[Epstein et~al.(2017)Epstein, Lee, Kang, et~al.]{epstein2017}
+Daniel~A. Epstein, Nicole~B. Lee, Jennifer~H. Kang, et~al.
+\newblock Examining menstrual tracking to inform the design of personal informatics tools.
+\newblock In \emph{Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems}, pages 6876--6888, 2017.
+\newblock \doi{10.1145/3025453.3025635}.
+
+\bibitem[Epstein et~al.(2020)Epstein, Caldeira, Figueiredo, et~al.]{epstein2020}
+Daniel~A. Epstein, Clara Caldeira, Mayara~Costa Figueiredo, et~al.
+\newblock Mapping and taking stock of the personal informatics literature.
+\newblock In \emph{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}, volume~4, pages 1--38, 2020.
+\newblock \doi{10.1145/3432231}.
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 30}, 2017.
+\newblock arXiv:1705.08500.
+
+\bibitem[Gibson-Helm et~al.(2017)Gibson-Helm, Teede, Dunaif, and Dokras]{gibsonhelm2017}
+Melanie Gibson-Helm, Helena Teede, Andrea Dunaif, and Anuja Dokras.
+\newblock Delayed diagnosis and a lack of information associated with dissatisfaction in women with polycystic ovary syndrome.
+\newblock \emph{The Journal of Clinical Endocrinology \& Metabolism}, 102\penalty0 (2):\penalty0 604--612, 2017.
+\newblock \doi{10.1210/jc.2016-2963}.
+
+\bibitem[Greene et~al.(2009)Greene, Stratton, Cleary, Ballweg, and Sinaii]{greene2009}
+Rebecca Greene, Pamela Stratton, Sean~D. Cleary, Mary~Lou Ballweg, and Ninet Sinaii.
+\newblock Diagnostic experience among 4,334 women reporting surgically diagnosed endometriosis.
+\newblock \emph{Fertility and Sterility}, 91\penalty0 (1):\penalty0 32--39, 2009.
+\newblock \doi{10.1016/j.fertnstert.2007.11.020}.
+
+\bibitem[Harkema et~al.(2009)Harkema, Dowling, Thornblade, and Chapman]{harkema2009}
+Henk Harkema, John~N. Dowling, Tyler Thornblade, and Wendy~W. Chapman.
+\newblock Context: An algorithm for determining negation, experiencer, and temporal status from clinical reports.
+\newblock \emph{Journal of Biomedical Informatics}, 42\penalty0 (5):\penalty0 839--851, 2009.
+\newblock \doi{10.1016/j.jbi.2009.05.002}.
+
+\bibitem[Hendrickx et~al.(2024)Hendrickx, Perini, Van~der Plas, Meert, and Davis]{hendrickx2024}
+Kilian Hendrickx, Lorenzo Perini, Dries Van~der Plas, Wannes Meert, and Jesse Davis.
+\newblock Machine learning with a reject option: a survey.
+\newblock \emph{Machine Learning}, 113\penalty0 (5):\penalty0 3073--3110, 2024.
+\newblock \doi{10.1007/s10994-024-06534-x}.
+
+\bibitem[Hoffmann and Tarzian(2001)]{hoffmann2001}
+Diane~E. Hoffmann and Anita~J. Tarzian.
+\newblock The girl who cried pain: A bias against women in the treatment of pain.
+\newblock \emph{Journal of Law, Medicine \& Ethics}, 29\penalty0 (1):\penalty0 13--27, 2001.
+\newblock \doi{10.1111/j.1748-720x.2001.tb00037.x}.
+
+\bibitem[Horne and Missmer(2022)]{horne2022}
+Andrew~W Horne and Stacey~A Missmer.
+\newblock Pathophysiology, diagnosis, and management of endometriosis.
+\newblock \emph{BMJ}, 379:\penalty0 e070750, 2022.
+\newblock \doi{10.1136/bmj-2022-070750}.
+
+\bibitem[Hudelist et~al.(2012)Hudelist, Fritzer, Thomas, et~al.]{hudelist2012}
+G.~Hudelist, N.~Fritzer, A.~Thomas, et~al.
+\newblock Diagnostic delay for endometriosis in austria and germany: causes and possible consequences.
+\newblock \emph{Human Reproduction}, 27\penalty0 (12):\penalty0 3412--3416, 2012.
+\newblock \doi{10.1093/humrep/des316}.
+
+\bibitem[Ju et~al.(2014)Ju, Jones, and Mishra]{ju2014}
+Hong Ju, Mark Jones, and Gita Mishra.
+\newblock The prevalence and risk factors of dysmenorrhea.
+\newblock \emph{Epidemiologic Reviews}, 36\penalty0 (1):\penalty0 104--113, 2014.
+\newblock \doi{10.1093/epirev/mxt009}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock Leakage and the reproducibility crisis in machine-learning-based science.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Kleppmann et~al.(2019)Kleppmann, Wiggins, van Hardenberg, and McGranaghan]{kleppmann2019}
+Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.
+\newblock Local-first software: you own your data, in spite of the cloud.
+\newblock In \emph{Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software}, pages 154--178, 2019.
+\newblock \doi{10.1145/3359591.3359737}.
+
+\bibitem[Kottarathil(n.d.)]{kaggle_pcos}
+Prasoon Kottarathil.
+\newblock Polycystic ovary syndrome ({PCOS}), public dataset.
+\newblock Kaggle, \url{https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos}, n.d.
+
+\bibitem[Levy and Romo-Avilés(2019)]{levy2019}
+Johanna Levy and Nuria Romo-Avilés.
+\newblock “a good little tool to get to know yourself a bit better”: a qualitative study on users’ experiences of app-supported menstrual tracking in europe.
+\newblock \emph{BMC Public Health}, 19\penalty0 (1), 2019.
+\newblock \doi{10.1186/s12889-019-7549-8}.
+
+\bibitem[Li et~al.(2026)]{li2026endoextract}
+Haiyi Li et~al.
+\newblock {EndoExtract}: Co-designing structured text extraction from endometriosis ultrasound reports, 2026.
+\newblock arXiv:2601.18154.
+
+\bibitem[Li et~al.(2010)Li, Dey, and Forlizzi]{li2010}
+Ian Li, Anind Dey, and Jodi Forlizzi.
+\newblock A stage-based model of personal informatics systems.
+\newblock In \emph{Proceedings of the SIGCHI Conference on Human Factors in Computing Systems}, pages 557--566, 2010.
+\newblock \doi{10.1145/1753326.1753409}.
+
+\bibitem[Matthews et~al.(2017)Matthews, O'Leary, Turner, et~al.]{matthews2017}
+Tara Matthews, Kathleen O'Leary, Anna Turner, et~al.
+\newblock Stories from survivors: Privacy \& security practices when coping with intimate partner abuse.
+\newblock In \emph{Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems}, pages 2189--2201, 2017.
+\newblock \doi{10.1145/3025453.3025875}.
+
+\bibitem[Mehrnezhad and Almeida(2021)]{mehrnezhad2021}
+Maryam Mehrnezhad and Teresa Almeida.
+\newblock Caring for intimate data in fertility technologies.
+\newblock In \emph{Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems}, pages 1--11, 2021.
+\newblock \doi{10.1145/3411764.3445132}.
+
+\bibitem[{National Institute for Health and Care Excellence}(2017)]{nice73}
+{National Institute for Health and Care Excellence}.
+\newblock Endometriosis: diagnosis and management ({NG73}).
+\newblock \url{https://www.nice.org.uk/guidance/ng73}, 2017.
+
+\bibitem[{National Institute for Health and Care Excellence}(2018)]{nice88}
+{National Institute for Health and Care Excellence}.
+\newblock Heavy menstrual bleeding: assessment and management ({NG88}).
+\newblock \url{https://www.nice.org.uk/guidance/ng88}, 2018.
+
+\bibitem[Nnoaham et~al.(2011)Nnoaham, Hummelshoj, Webster, et~al.]{nnoaham2011}
+Kelechi~E. Nnoaham, Lone Hummelshoj, Premila Webster, et~al.
+\newblock Impact of endometriosis on quality of life and work productivity: a multicenter study across ten countries.
+\newblock \emph{Fertility and Sterility}, 96\penalty0 (2):\penalty0 366--373.e8, 2011.
+\newblock \doi{10.1016/j.fertnstert.2011.05.090}.
+
+\bibitem[Nnoaham et~al.(2012)Nnoaham, Hummelshoj, Kennedy, Jenkinson, and Zondervan]{nnoaham2012}
+Kelechi~E. Nnoaham, Lone Hummelshoj, Stephen~H. Kennedy, Crispin Jenkinson, and Krina~T. Zondervan.
+\newblock Developing symptom-based predictive models of endometriosis as a clinical screening tool: results from a multicenter study.
+\newblock \emph{Fertility and Sterility}, 98\penalty0 (3):\penalty0 692--701.e5, 2012.
+\newblock \doi{10.1016/j.fertnstert.2012.04.022}.
+
+\bibitem[Ortoleva~Bucher et~al.(2025)Ortoleva~Bucher, Martin, De~Santo, Pluchino, and Rio]{ortoleva2025}
+Claudia Ortoleva~Bucher, Line~Aude Martin, Alessio De~Santo, Nicola Pluchino, and Laura Rio.
+\newblock Symptom tracking for endometriosis: a systematic review protocol for mobile applications focused on content, inclusivity and features.
+\newblock \emph{BMJ Open}, 15\penalty0 (10):\penalty0 e103140, 2025.
+\newblock \doi{10.1136/bmjopen-2025-103140}.
+
+\bibitem[Perez et~al.(2023)Perez, Ringer, Lukosiute, et~al.]{perez2023}
+Ethan Perez, Sam Ringer, Kamile Lukosiute, et~al.
+\newblock Discovering language model behaviors with model-written evaluations.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pages 13387--13434, 2023.
+\newblock \doi{10.18653/v1/2023.findings-acl.847}.
+
+\bibitem[Peña et~al.(2025)Peña, Witchel, Boivin, et~al.]{pena2025}
+Alexia~S Peña, Selma~Feldman Witchel, Jacky Boivin, et~al.
+\newblock International evidence-based recommendations for polycystic ovary syndrome in adolescents.
+\newblock \emph{BMC Medicine}, 23\penalty0 (1), 2025.
+\newblock \doi{10.1186/s12916-025-03901-w}.
+
+\bibitem[Ransohoff and Feinstein(1978)]{ransohoff1978}
+David~F. Ransohoff and Alvan~R. Feinstein.
+\newblock Problems of spectrum and bias in evaluating the efficacy of diagnostic tests.
+\newblock \emph{New England Journal of Medicine}, 299\penalty0 (17):\penalty0 926--930, 1978.
+\newblock \doi{10.1056/nejm197810262991705}.
+
+\bibitem[Ribeiro et~al.(2020)Ribeiro, Wu, Guestrin, and Singh]{ribeiro2020}
+Marco~Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin, and Sameer Singh.
+\newblock Beyond accuracy: Behavioral testing of nlp models with checklist.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, pages 4902--4912, 2020.
+\newblock \doi{10.18653/v1/2020.acl-main.442}.
+
+\bibitem[Samulowitz et~al.(2018)Samulowitz, Gremyr, Eriksson, and Hensing]{samulowitz2018}
+Anke Samulowitz, Ida Gremyr, Erik Eriksson, and Gunnel Hensing.
+\newblock “brave men” and “emotional women”: A theory-guided literature review on gender bias in health care and gendered norms towards patients with chronic pain.
+\newblock \emph{Pain Research and Management}, 2018:\penalty0 1--14, 2018.
+\newblock \doi{10.1155/2018/6358624}.
+
+\bibitem[Savova et~al.(2010)Savova, Masanz, Ogren, et~al.]{savova2010}
+Guergana~K Savova, James~J Masanz, Philip~V Ogren, et~al.
+\newblock Mayo clinical text analysis and knowledge extraction system (ctakes): architecture, component evaluation and applications.
+\newblock \emph{Journal of the American Medical Informatics Association}, 17\penalty0 (5):\penalty0 507--513, 2010.
+\newblock \doi{10.1136/jamia.2009.001560}.
+
+\bibitem[Sebring(2021)]{sebring2021}
+Jennifer C.~H. Sebring.
+\newblock Towards a sociological understanding of medical gaslighting in western health care.
+\newblock \emph{Sociology of Health \& Illness}, 43\penalty0 (9):\penalty0 1951--1964, 2021.
+\newblock \doi{10.1111/1467-9566.13367}.
+
+\bibitem[Shipp and Blasco(2020)]{shipp2020}
+Laura Shipp and Jorge Blasco.
+\newblock How private is your period?: A systematic analysis of menstrual app privacy policies.
+\newblock In \emph{Proceedings on Privacy Enhancing Technologies}, volume 2020, pages 491--510, 2020.
+\newblock \doi{10.2478/popets-2020-0083}.
+
+\bibitem[Shopova et~al.(2025)Shopova, Lippert, Shaw, and Alleva]{shopova2025}
+Anna Shopova, Cristoph Lippert, Leslee~J. Shaw, and Eugenia Alleva.
+\newblock Multi-task learning for extracting menstrual characteristics from clinical notes, 2025.
+\newblock arXiv:2503.24116.
+
+\bibitem[Silveira~Bianchim et~al.(2026)Silveira~Bianchim, Joseph, Boivin, and Noyes]{silveira2026}
+Mayara Silveira~Bianchim, Rachel Joseph, Jacky Boivin, and Jane Noyes.
+\newblock Use of symptom-reporting tools to support endometriosis identification and management in primary care: a realist synthesis.
+\newblock \emph{BMJ Open}, 16\penalty0 (9):\penalty0 e114764, 2026.
+\newblock \doi{10.1136/bmjopen-2025-114764}.
+
+\bibitem[{Society for Women's Health Research}(2024)]{swhr2024}
+{Society for Women's Health Research}.
+\newblock Health visit worksheet for teens.
+\newblock \url{https://swhr.org/wp-content/uploads/2024/03/SWHR-Health-Visit-Worksheet-for-Teens-2024Jan-ENGLISH.pdf}, 2024.
+
+\bibitem[Staal et~al.(2016)Staal, van~der Zanden, and Nap]{staal2016}
+A.H.J. Staal, M.~van~der Zanden, and A.W. Nap.
+\newblock Diagnostic delay of endometriosis in the netherlands.
+\newblock \emph{Gynecologic and Obstetric Investigation}, 81\penalty0 (4):\penalty0 321--324, 2016.
+\newblock \doi{10.1159/000441911}.
+
+\bibitem[Teede et~al.(2023)Teede, Tay, Laven, et~al.]{teede2023}
+Helena~J. Teede, Chau~Thien Tay, Joop Laven, et~al.
+\newblock Recommendations from the 2023 international evidence-based guideline for the assessment and management of polycystic ovary syndrome.
+\newblock \emph{Fertility and Sterility}, 120\penalty0 (4):\penalty0 767--793, 2023.
+\newblock \doi{10.1016/j.fertnstert.2023.07.025}.
+
+\bibitem[Teede et~al.(2026)Teede, Khomami, Morman, et~al.]{teede2026}
+Helena~J Teede, Mahnaz~Bahri Khomami, Rachel Morman, et~al.
+\newblock Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process.
+\newblock \emph{The Lancet}, 407\penalty0 (10545):\penalty0 2329--2339, 2026.
+\newblock \doi{10.1016/S0140-6736(26)00717-8}.
+
+\bibitem[{The Rotterdam ESHRE/ASRM-Sponsored PCOS Consensus Workshop Group}(2004)]{rotterdam2004}
+{The Rotterdam ESHRE/ASRM-Sponsored PCOS Consensus Workshop Group}.
+\newblock Revised 2003 consensus on diagnostic criteria and long-term health risks related to polycystic ovary syndrome (pcos).
+\newblock \emph{Human Reproduction}, 19\penalty0 (1):\penalty0 41--47, 2004.
+\newblock \doi{10.1093/humrep/deh098}.
+
+\bibitem[Van~Calster et~al.(2019)Van~Calster, McLernon, van Smeden, Wynants, and Steyerberg]{vancalster2019}
+Ben Van~Calster, David~J. McLernon, Maarten van Smeden, Laure Wynants, and Ewout~W. Steyerberg.
+\newblock Calibration: the achilles heel of predictive analytics.
+\newblock \emph{BMC Medicine}, 17\penalty0 (1), 2019.
+\newblock \doi{10.1186/s12916-019-1466-7}.
+
+\bibitem[West et~al.(2018)West, Van~Kleek, Giordano, Weal, and Shadbolt]{west2018}
+Peter West, Max Van~Kleek, Richard Giordano, Mark~J. Weal, and Nigel Shadbolt.
+\newblock Common barriers to the use of patient-generated data across clinical settings.
+\newblock In \emph{Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems}, pages 1--13, 2018.
+\newblock \doi{10.1145/3173574.3174058}.
+
+\bibitem[Wong(2011)]{wong2011}
+Li~Ping Wong.
+\newblock Attitudes towards dysmenorrhoea, impact and treatment seeking among adolescent girls: A rural school-based survey.
+\newblock \emph{Australian Journal of Rural Health}, 19\penalty0 (4):\penalty0 218--223, 2011.
+\newblock \doi{10.1111/j.1440-1584.2011.01213.x}.
+
+\bibitem[Wu et~al.(2014)Wu, Miller, Masanz, et~al.]{wu2014}
+Stephen Wu, Timothy Miller, James Masanz, et~al.
+\newblock Negation’s not solved: Generalizability versus optimizability in clinical natural language processing.
+\newblock \emph{PLoS ONE}, 9\penalty0 (11):\penalty0 e112774, 2014.
+\newblock \doi{10.1371/journal.pone.0112774}.
+
+\bibitem[Zeng and Tse(2006)]{zeng2006}
+Q.~T. Zeng and T.~Tse.
+\newblock Exploring and developing consumer health vocabularies.
+\newblock \emph{Journal of the American Medical Informatics Association}, 13\penalty0 (1):\penalty0 24--29, 2006.
+\newblock \doi{10.1197/jamia.m1761}.
+
+\bibitem[Zondervan et~al.(2020)Zondervan, Becker, and Missmer]{zondervan2020}
+Krina~T. Zondervan, Christian~M. Becker, and Stacey~A. Missmer.
+\newblock Endometriosis.
+\newblock \emph{New England Journal of Medicine}, 382\penalty0 (13):\penalty0 1244--1256, 2020.
+\newblock \doi{10.1056/nejmra1810764}.
+
+\end{thebibliography}
